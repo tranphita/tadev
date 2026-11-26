@@ -53,13 +53,13 @@ describe("RejectForm", () => {
     render(
       <RejectForm
         busy={false}
-        serverError={{ message: "Could not reach Kandev.", field: null }}
+        serverError={{ message: "Could not reach Tadev.", field: null }}
         onConfirm={vi.fn()}
         onCancel={vi.fn()}
       />,
     );
     const alert = screen.getByRole("alert");
-    expect(alert.textContent).toBe("Could not reach Kandev.");
+    expect(alert.textContent).toBe("Could not reach Tadev.");
     expect(document.activeElement).toBe(alert);
   });
 

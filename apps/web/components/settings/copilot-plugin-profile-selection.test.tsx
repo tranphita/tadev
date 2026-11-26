@@ -129,7 +129,7 @@ describe("CopilotPluginProfileSelection", () => {
     renderSelection([sparkPluginId]);
     expect(
       screen.getByText(
-        "The selected Copilot CLI returned an inventory format Kandev cannot read. Saved choices are unchanged. Refresh or repair the CLI.",
+        "The selected Copilot CLI returned an inventory format Tadev cannot read. Saved choices are unchanged. Refresh or repair the CLI.",
       ),
     ).toBeTruthy();
     expect(screen.getByText("Selected runtime: Copilot 1.0.88")).toBeTruthy();
@@ -323,7 +323,7 @@ it("does not label a legacy policy response as a runtime version rejection", () 
   };
   renderSelection([sparkPluginId]);
   expect(screen.getByTestId(unsupportedTestId).textContent).toContain(
-    "This Kandev version cannot verify plugin policy for this runtime.",
+    "This Tadev version cannot verify plugin policy for this runtime.",
   );
   expect(screen.queryByText(/plugin adapter unavailable/)).toBeNull();
 });

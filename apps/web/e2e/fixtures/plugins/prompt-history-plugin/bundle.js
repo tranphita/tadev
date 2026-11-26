@@ -1771,42 +1771,11 @@
           profileWorkspaceLabelDescription:
             "A long optional label that verifies narrow form layouts.",
         },
-        ko: {
-          formatterPreview: "예제 포매터 미리보기",
-          formatterActivate: "예제 포매터 활성화",
-          formatterActive: "예제 포매터 활성화됨",
-          formatterPrepared: "설정이 준비됐습니다. 명시적으로 활성화하세요.",
-        },
-        ja: {
-          formatterPreview: "サンプルフォーマッターをプレビュー",
-          formatterActivate: "サンプルフォーマッターを有効化",
-          formatterActive: "サンプルフォーマッターは有効です",
-          formatterPrepared: "設定を準備しました。明示的に有効化してください。",
-        },
-        "pt-pt": {
-          formatterPreview: "Pré-visualizar o formatador de exemplo",
-          formatterActivate: "Ativar o formatador de exemplo",
-          formatterActive: "Formatador de exemplo ativo",
-          formatterPrepared: "Configuração preparada. Ative-a explicitamente.",
-        },
-        "zh-cn": {
-          formatterPreview: "预览示例格式器",
-          formatterActivate: "启用示例格式器",
-          formatterActive: "示例格式器已启用",
-          formatterPrepared: "配置已准备。请明确启用。",
-        },
-        // Generated from zh-cn with the shared OpenCC/glossary converter.
-        "zh-tw": {
-          formatterPreview: "預覽示例格式器",
-          formatterActivate: "啟用示例格式器",
-          formatterActive: "示例格式器已啟用",
-          formatterPrepared: "設定已準備。請明確啟用。",
-        },
-        "zh-hk": {
-          formatterPreview: "預覽示例格式器",
-          formatterActivate: "啓用示例格式器",
-          formatterActive: "示例格式器已啓用",
-          formatterPrepared: "設定已準備。請明確啓用。",
+        vi: {
+          formatterPreview: "Xem trước formatter mẫu",
+          formatterActivate: "Kích hoạt formatter mẫu",
+          formatterActive: "Formatter mẫu đang hoạt động",
+          formatterPrepared: "Đã chuẩn bị cấu hình. Hãy kích hoạt nó một cách rõ ràng.",
         },
         pseudo: {
           formatterPreview: "Ƥřḗṽīḗẇ ƒīẋŧŭřḗ ƒǿřḿȧŧŧḗř",

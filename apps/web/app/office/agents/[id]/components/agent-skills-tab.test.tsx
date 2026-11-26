@@ -33,7 +33,7 @@ const DATA_STATE = "data-state";
 const skill: Skill = {
   id: "skill-1",
   workspaceId: WORKSPACE_ID,
-  name: "Kandev Protocol",
+  name: "Tadev Protocol",
   slug: "kandev-protocol",
   sourceType: "system",
   isSystem: true,

@@ -9,13 +9,13 @@ const mockToast = vi.fn();
 const mockNativeIsAvailable = vi.fn(() => false);
 const mockNativeShow = vi.fn().mockResolvedValue("shown");
 const UPDATE_VERSION = "v1.2.3";
-const UPDATE_TITLE = "Kandev update available";
+const UPDATE_TITLE = "Tadev update available";
 
 function updateNotification(): UpdateAvailableNotification {
   return {
     version: UPDATE_VERSION,
     title: UPDATE_TITLE,
-    body: `Kandev ${UPDATE_VERSION} is available.`,
+    body: `Tadev ${UPDATE_VERSION} is available.`,
     occurrence_id: UPDATE_VERSION,
   };
 }
@@ -177,18 +177,17 @@ describe("useUpdateAvailableToast application locale", () => {
   beforeEach(resetUpdateToastHook);
 
   // @covers AC-PLATFORM-I18N-001.1, AC-PLATFORM-NOTIFICATIONS-001.16
-  it("localizes application release copy for toast and native delivery in Portuguese", async () => {
+  it("localizes application release copy for toast and native delivery in Vietnamese", async () => {
     const { activateLocale } = await import("@/lib/i18n");
-    await activateLocale("pt-pt");
+    await activateLocale("vi");
     mockNotification = {
       ...updateNotification(),
-      body: "Kandev v1.2.3 is available. Open Settings > System > Updates to review it.",
+      body: "Tadev v1.2.3 is available. Open Settings > System > Updates to review it.",
     };
     mockNativeIsAvailable.mockReturnValue(true);
     const { unmount } = renderHook(() => useUpdateAvailableToast());
-    const title = "Atualização do Kandev disponível";
-    const body =
-      "O Kandev v1.2.3 está disponível. Abra Definições > Sistema > Atualizações para o rever.";
+    const title = "Đã có bản cập nhật Tadev";
+    const body = "Đã có Tadev v1.2.3. Mở Cài đặt > Hệ thống > Cập nhật để xem.";
     try {
       expect(mockToast).toHaveBeenCalledWith(
         expect.objectContaining({ title, description: body, placement: "top" }),

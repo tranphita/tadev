@@ -441,7 +441,6 @@
     "scripts/check-i18n-keys.test.ts",
     "scripts/check-no-em-dash-ui.test.ts",
     "scripts/compact-runtime-fixture.test.ts",
-    "scripts/convert-zh-cn-to-zh-hant.test.mjs",
     "scripts/fix-trans-indices.test.ts",
     "scripts/generate-licenses-fallback.test.ts",
     "scripts/generate-licenses.test.ts",

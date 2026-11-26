@@ -50,8 +50,8 @@ func TestRegisteredIdentifiersMatchAC005_3(t *testing.T) {
 // LabelKey resolves in every supported backend locale and every supported web
 // locale. The backend half asserts the key is defined in the `en` catalog;
 // i18n's own TestCatalogsHaveMatchingKeys already asserts every other backend
-// locale carries an identical key set, so that transitively covers pt-pt,
-// zh-cn, zh-tw, zh-hk, and pseudo. The web half reads the `startup` namespace's
+// locale carries an identical key set, so that transitively covers vi and
+// pseudo. The web half reads the `startup` namespace's
 // `en` catalog directly (the LabelKey with its leading "startup." stripped,
 // matching the web resolution convention `t(key, { ns: "startup" })`); the
 // repo's own i18n:check gate transitively covers the other web locales the

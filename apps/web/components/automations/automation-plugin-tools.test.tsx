@@ -18,7 +18,7 @@ const CHECKED_ATTR = "aria-checked";
 const groups: AutomationPluginToolGroup[] = [
   {
     plugin_id: PLUGIN_ID,
-    display_name: "Kandev Security",
+    display_name: "Tadev Security",
     version: "1.2.0",
     installation_id: INSTALLATION_ID,
     policy_version: POLICY_VERSION,
@@ -142,7 +142,7 @@ describe("AutomationPluginTools", () => {
     const sibling: AutomationPluginToolGroup = {
       ...groups[0],
       plugin_id: "kandev-sibling",
-      display_name: "Kandev Sibling",
+      display_name: "Tadev Sibling",
       installation_id: "installation-2",
       policy_version: "policy-sibling",
       tools: [

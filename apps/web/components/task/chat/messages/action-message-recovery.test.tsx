@@ -14,7 +14,7 @@ import type { AppState } from "@/lib/state/store";
 import { WebSocketRequestError } from "@/lib/ws/client";
 
 import { i18n } from "@/lib/i18n";
-import ptTask from "@/src/locales/pt-pt/task.json";
+import viTask from "@/src/locales/vi/task.json";
 
 const requestMock = vi.fn().mockResolvedValue({});
 
@@ -475,18 +475,21 @@ it("redacts a workspace failure after a transcript recovery guard", async () => 
 
 describe("recovery description localization", () => {
   it.each([
-    ["sessionRecoveryResumeDescription", "Retomar mantém as mensagens e o contexto anteriores."],
+    [
+      "sessionRecoveryResumeDescription",
+      "Tiếp tục sẽ giữ các tin nhắn và ngữ cảnh trước đó của bạn.",
+    ],
     [
       "sessionRecoveryFreshDescription",
-      "Começar de novo utiliza o mesmo espaço de trabalho sem o contexto da conversa anterior.",
+      "Bắt đầu mới sẽ dùng cùng workspace nhưng không có ngữ cảnh hội thoại trước đó.",
     ],
     [
       "sessionRecoveryCorruptedDescription",
-      "É provável que retomar volte a falhar porque o estado guardado desta sessão está corrompido. Inicie uma nova sessão.",
+      "Tiếp tục có thể sẽ lại thất bại vì trạng thái đã lưu của session này bị hỏng. Hãy bắt đầu session mới.",
     ],
   ])("localizes %s instead of displaying the backend fallback", async (key, expected) => {
-    i18n.addResourceBundle("pt-pt", "task", ptTask, true, true);
-    await i18n.changeLanguage("pt-pt");
+    i18n.addResourceBundle("vi", "task", viTask, true, true);
+    await i18n.changeLanguage("vi");
     try {
       const message = recoveryMessage();
       const actions = message.metadata!.actions as Record<string, unknown>[];

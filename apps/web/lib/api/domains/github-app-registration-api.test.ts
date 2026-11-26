@@ -55,7 +55,7 @@ describe("workspace GitHub App registrations", () => {
           expires_at: "2026-07-20T22:00:00Z",
           revision: 1,
           registration_url: "https://github.com/organizations/acme/settings/apps/new",
-          manifest: { name: "Kandev acme" },
+          manifest: { name: "Tadev acme" },
         }),
       )
       .mockResolvedValueOnce(

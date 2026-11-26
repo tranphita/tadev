@@ -204,7 +204,7 @@ describe("useAllWorkflowSnapshots — workspace scoping", () => {
     unmount();
   });
 
-  it("refetches boot-hydrated snapshots when the Kandev window regains focus", async () => {
+  it("refetches boot-hydrated snapshots when the Tadev window regains focus", async () => {
     mockState.kanbanMulti.snapshots = {
       "wf-A": { workflowId: "wf-A", workflowName: "A", steps: [], tasks: [] },
     };

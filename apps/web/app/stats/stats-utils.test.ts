@@ -223,7 +223,7 @@ describe("toPanelState", () => {
 describe("buildStatsSummary", () => {
   it("includes completion %, top repo, and git line", () => {
     const summary = buildStatsSummary(sampleStats, "Last Month", 4);
-    expect(summary).toContain("*Kandev Stats - Last Month*");
+    expect(summary).toContain("*Tadev Stats - Last Month*");
     expect(summary).toContain("10 total (4 done, 2 in progress) · 40% completion");
     expect(summary).toContain("Completed (Last Month): 4");
     expect(summary).toContain("Top repo: kandev (6 tasks)");

@@ -64,7 +64,7 @@ it.each([
     attempts: 2,
     title: "npm could not prepare the runtime",
     summary:
-      "Kandev retried the same runtime once after a temporary npm failure (2 attempts total).",
+      "Tadev retried the same runtime once after a temporary npm failure (2 attempts total).",
   },
   {
     reason: "early_exit",
@@ -77,7 +77,7 @@ it.each([
     attempts: 1,
     title: "Agent process could not be stopped",
     summary:
-      "Kandev could not confirm that the first process had stopped. It did not start a replacement.",
+      "Tadev could not confirm that the first process had stopped. It did not start a replacement.",
   },
 ])(
   "shows accurate $reason recovery without exposing diagnostic prose",

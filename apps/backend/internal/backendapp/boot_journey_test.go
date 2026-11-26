@@ -55,11 +55,11 @@ func TestTaskDetailSidebarQueryUsesWorkspaceDraftAndPreferences(t *testing.T) {
 			SubtaskOrderByParentID: map[string][]string{"task-parent": {"task-child"}},
 		},
 	}
-	query, prefs := taskDetailSidebarQuery(settings, "workspace-1", "ja")
+	query, prefs := taskDetailSidebarQuery(settings, "workspace-1", "vi")
 	if err := query.Validate(); err != nil {
 		t.Fatalf("workspace sidebar query invalid: %v", err)
 	}
-	if query.Page != 1 || query.PageSize != 100 || query.Locale != "ja" || query.Group != "repository" {
+	if query.Page != 1 || query.PageSize != 100 || query.Locale != "vi" || query.Group != "repository" {
 		t.Fatalf("sidebar query scope = %#v", query)
 	}
 	if query.Sort.Key != "updatedAt" || query.Sort.Direction != "desc" || len(query.Filters) != 1 || query.Filters[0].Dimension != "state" {

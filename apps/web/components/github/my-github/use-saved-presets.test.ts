@@ -289,7 +289,7 @@ describe("useSavedPresets repository defaults", () => {
     await act(async () => {
       created = await result.current.save({
         kind: "pr",
-        label: "Kandev PRs",
+        label: "Tadev PRs",
         customQuery: "is:open",
         repoFilter: "kdlbs/kandev",
       });
@@ -305,7 +305,7 @@ describe("useSavedPresets repository defaults", () => {
           server,
           expect.objectContaining({
             kind: "pr",
-            label: "Kandev PRs",
+            label: "Tadev PRs",
             customQuery: "is:open",
             repoFilter: "kdlbs/kandev",
           }),

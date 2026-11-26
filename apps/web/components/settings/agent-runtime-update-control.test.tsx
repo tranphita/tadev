@@ -170,7 +170,7 @@ describe("AgentRuntimeUpdateControl OpenCode migration", () => {
     );
     expect(
       screen.getByText(
-        "This selects managed OpenCode v2 for future launches across every OpenCode profile in this Kandev installation. The standalone CLI remains unchanged.",
+        "This selects managed OpenCode v2 for future launches across every OpenCode profile in this Tadev installation. The standalone CLI remains unchanged.",
       ),
     ).toBeTruthy();
     fireEvent.click(screen.getByTestId("agent-update-confirm-opencode-acp"));
@@ -328,7 +328,7 @@ describe("AgentRuntimeUpdateControl", () => {
     await waitFor(() => expect(onPreview).toHaveBeenCalledWith(AGENT_NAME, undefined));
     fireEvent.click(await screen.findByTestId(`agent-update-version-${AGENT_NAME}`));
     expect(
-      screen.getByRole("option", { name: `Use Kandev default (${ACTIVE_VERSION})` }),
+      screen.getByRole("option", { name: `Use Tadev default (${ACTIVE_VERSION})` }),
     ).toBeTruthy();
   });
 });
@@ -365,7 +365,7 @@ describe("AgentRuntimeUpdateControl unknown active version", () => {
     await waitFor(() => expect(onPreview).toHaveBeenCalledWith(AGENT_NAME, undefined));
     fireEvent.click(await screen.findByTestId(`agent-update-version-${AGENT_NAME}`));
     expect(
-      screen.getByRole("option", { name: `Use Kandev default (${ACTIVE_VERSION})` }),
+      screen.getByRole("option", { name: `Use Tadev default (${ACTIVE_VERSION})` }),
     ).toBeTruthy();
   });
 });
@@ -424,7 +424,7 @@ describe("AgentRuntimeUpdateControl reset state", () => {
     render(<StatefulControl />);
     fireEvent.click(screen.getByTestId(`agent-update-trigger-${AGENT_NAME}`));
     fireEvent.click(await screen.findByTestId(`agent-update-version-${AGENT_NAME}`));
-    fireEvent.click(screen.getByRole("option", { name: `Use Kandev default (${defaultVersion})` }));
+    fireEvent.click(screen.getByRole("option", { name: `Use Tadev default (${defaultVersion})` }));
     await waitFor(() => expect(onPreview).toHaveBeenLastCalledWith(AGENT_NAME, undefined, true));
     fireEvent.click(screen.getByTestId(`agent-update-confirm-${AGENT_NAME}`));
 

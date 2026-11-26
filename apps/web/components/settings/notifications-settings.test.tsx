@@ -129,7 +129,7 @@ describe("NotificationsSettings", () => {
 
     const rescan = screen.getByRole("button", { name: "Rescan Apprise" });
     expect(rescan).toBeTruthy();
-    expect(screen.getByText(/Detection runs on the Kandev server/)).toBeTruthy();
+    expect(screen.getByText(/Detection runs on the Tadev server/)).toBeTruthy();
 
     fireEvent.click(rescan);
     expect(mocks.rescanApprise).toHaveBeenCalledOnce();

@@ -16,7 +16,7 @@ const groups: EntityReferenceSearchGroup[] = [
     source: "kandev_tasks",
     provider: "kandev",
     kind: "task",
-    display_name: "Kandev tasks",
+    display_name: "Tadev tasks",
     kind_label: "Task",
     status: "ok",
     results: [

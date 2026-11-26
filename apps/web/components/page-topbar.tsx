@@ -558,7 +558,7 @@ export const PageTopbar = forwardRef<HTMLElement, PageTopbarProps>(function Page
     subtitle,
     icon,
     backHref = "/",
-    backLabel = "Kandev",
+    backLabel = "Tadev",
     parents,
     titleSlot,
     leading,

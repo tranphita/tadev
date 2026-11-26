@@ -89,7 +89,7 @@ describe("KandevToolMessage rich output errors", () => {
       <KandevPermissionUIProvider value={permission}>
         <KandevRow
           Icon={IconChartBar}
-          title="Kandev: visual output"
+          title="Tadev: visual output"
           status="error"
           statusControl={<button type="button">Custom status</button>}
           hasExpandableContent={false}

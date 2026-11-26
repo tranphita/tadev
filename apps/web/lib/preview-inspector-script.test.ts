@@ -42,7 +42,7 @@ describe("inspector protocol 3", () => {
     expect(sentOfType(CAPTURE_MODE_CHANGED)).toHaveLength(0);
   });
 
-  it("leaves Kandev preview parameters out of the page route", () => {
+  it("leaves Tadev preview parameters out of the page route", () => {
     postMessage.mockClear();
 
     history.pushState({}, "", "/site/index.html?kandev_preview_version=7&tab=pro");
@@ -60,7 +60,7 @@ describe("inspector protocol 3", () => {
     expect(sentOfType(CAPTURE_MODE_CHANGED)).toHaveLength(0);
   });
 
-  it("routes Escape to Kandev only while annotation is active", () => {
+  it("routes Escape to Tadev only while annotation is active", () => {
     const outside = new KeyboardEvent("keydown", { key: "Escape", cancelable: true });
     document.dispatchEvent(outside);
     expect(sentOfType("escape")).toHaveLength(0);

@@ -12,7 +12,7 @@ async function taskRowTitles(page: Page): Promise<string[]> {
 }
 
 test.describe("Task List", () => {
-  test("Portuguese workflow step choice fits the closed grouping control", async ({
+  test("Vietnamese workflow step choice fits the closed grouping control", async ({
     testPage,
     backend,
     apiClient,
@@ -24,11 +24,11 @@ test.describe("Task List", () => {
     });
     await testPage
       .context()
-      .addCookies([{ name: "kandev_locale", value: "pt-pt", url: backend.frontendUrl }]);
+      .addCookies([{ name: "kandev_locale", value: "vi", url: backend.frontendUrl }]);
     await testPage.goto("/tasks");
-    await expect(testPage.locator("html")).toHaveAttribute("lang", "pt-pt");
+    await expect(testPage.locator("html")).toHaveAttribute("lang", "vi");
     const group = testPage.getByTestId("tasks-list-group");
-    await expect(group).toContainText("Etapa do fluxo de trabalho");
+    await expect(group).toContainText("Bước workflow");
     const size = await group.locator('[data-slot="select-value"]').evaluate((element) => ({
       content: element.scrollWidth,
       visible: element.clientWidth,
@@ -314,17 +314,15 @@ test.describe("Task List", () => {
     );
     await testPage
       .context()
-      .addCookies([{ name: "kandev_locale", value: "pt-pt", url: new URL(testPage.url()).origin }]);
+      .addCookies([{ name: "kandev_locale", value: "vi", url: new URL(testPage.url()).origin }]);
     await testPage.reload();
-    await expect(testPage.locator("html")).toHaveAttribute("lang", "pt-pt");
-    await expect(testPage.getByTestId("tasks-list-group")).toContainText(
-      "Etapa do fluxo de trabalho",
-    );
+    await expect(testPage.locator("html")).toHaveAttribute("lang", "vi");
+    await expect(testPage.getByTestId("tasks-list-group")).toContainText("Bước workflow");
     await expect(newSection).toContainText("Operations / Documentation");
     await expect(sections.nth(1)).toContainText("Delivery / Implementation");
     await expect(testPage.getByTestId("sidebar-task-item").first()).toBeVisible();
-    await prCapture.screenshot("desktop-portuguese-workflow-step", {
-      caption: "The Portuguese Workflow step label fits the desktop grouping selector.",
+    await prCapture.screenshot("desktop-vietnamese-workflow-step", {
+      caption: "The Vietnamese Workflow step label fits the desktop grouping selector.",
     });
   });
 

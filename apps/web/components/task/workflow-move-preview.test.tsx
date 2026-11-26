@@ -88,7 +88,7 @@ describe("CompactWorkflowMovePreview", () => {
   });
 
   it("renders localized loading and retryable error states", async () => {
-    await i18n.changeLanguage("pt-pt");
+    await i18n.changeLanguage("vi");
     const retry = vi.fn();
     const { rerender } = render(
       <CompactWorkflowMovePreview
@@ -99,7 +99,7 @@ describe("CompactWorkflowMovePreview", () => {
     );
 
     expect(screen.getByTestId("workflow-move-preview-loading").textContent).toContain(
-      "A verificar a sessão...",
+      "Đang kiểm tra session...",
     );
 
     rerender(
@@ -111,7 +111,7 @@ describe("CompactWorkflowMovePreview", () => {
     );
 
     expect(screen.getByTestId("workflow-move-preview-error").textContent).toContain(
-      "Pré-visualização indisponível",
+      "Không có bản xem trước",
     );
     fireEvent.click(screen.getByTestId("workflow-move-preview-retry"));
     expect(retry).toHaveBeenCalledOnce();
@@ -133,7 +133,7 @@ describe("CompactWorkflowMovePreview", () => {
   });
 
   it("reveals the full localized details when expanded", async () => {
-    await i18n.changeLanguage("pt-pt");
+    await i18n.changeLanguage("vi");
     render(
       <CompactWorkflowMovePreview state={makeSuccessState()} isTouchSurface={false} expanded />,
     );
@@ -141,8 +141,8 @@ describe("CompactWorkflowMovePreview", () => {
     expect(screen.getByTestId(PREVIEW_DETAILS_TEST_ID)).toBeTruthy();
     expect(screen.getByText("Analysis conversation")).toBeTruthy();
     expect(screen.getByText("Luna")).toBeTruthy();
-    expect(screen.getByText(/Esforço de raciocínio/)).toBeTruthy();
-    expect(screen.getByText(/Enviar o prompt do passo/)).toBeTruthy();
+    expect(screen.getByText(/Mức độ suy luận/)).toBeTruthy();
+    expect(screen.getByText(/Gửi prompt của bước/)).toBeTruthy();
   });
 });
 
@@ -273,7 +273,7 @@ describe("WorkflowMovePreviewDisclosure model and retry states", () => {
 
 describe("WorkflowMovePreviewDisclosure localization", () => {
   it("localizes backend field, value, and diagnostic codes", async () => {
-    await i18n.changeLanguage("pt-pt");
+    await i18n.changeLanguage("vi");
     render(
       <WorkflowMovePreviewDisclosure
         state={makeState(
@@ -300,14 +300,12 @@ describe("WorkflowMovePreviewDisclosure localization", () => {
 
     fireEvent.click(screen.getByTestId("workflow-move-preview-details-toggle"));
 
-    expect(screen.getByText(/Esforço de raciocínio/)).toBeTruthy();
-    expect(screen.getByText(/Médio/)).toBeTruthy();
-    expect(screen.getByText(/Máximo/)).toBeTruthy();
-    expect(screen.getByText("As definições da sessão original estão indisponíveis.")).toBeTruthy();
-    expect(
-      screen.getByText("Mais do que uma regra de definições da sessão corresponde."),
-    ).toBeTruthy();
-    expect(screen.getByText("A definição da sessão foi ignorada para esta conversa.")).toBeTruthy();
+    expect(screen.getByText(/Mức độ suy luận/)).toBeTruthy();
+    expect(screen.getByText(/Trung bình/)).toBeTruthy();
+    expect(screen.getByText(/Tối đa/)).toBeTruthy();
+    expect(screen.getByText("Cài đặt session ban đầu không khả dụng.")).toBeTruthy();
+    expect(screen.getByText("Có nhiều hơn một quy tắc cài đặt session khớp.")).toBeTruthy();
+    expect(screen.getByText("Cài đặt session đã bị bỏ qua cho cuộc hội thoại này.")).toBeTruthy();
   });
 });
 

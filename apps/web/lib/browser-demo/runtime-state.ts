@@ -303,7 +303,7 @@ export const DEMO_UTILITY_AGENTS: UtilityAgent[] = [
   {
     id: DEMO_SLACK_UTILITY_AGENT_ID,
     name: "Slack task triage",
-    description: "Turns Slack requests into scoped Kandev tasks.",
+    description: "Turns Slack requests into scoped Tadev tasks.",
     prompt: "Route this Slack request to the correct workspace and workflow.",
     agent_id: DEMO_IDS.agent,
     model: "gpt-5",

@@ -24,7 +24,7 @@ describe("useForegroundRefresh", () => {
     vi.restoreAllMocks();
   });
 
-  it("refreshes when the Kandev window regains focus", () => {
+  it("refreshes when the Tadev window regains focus", () => {
     const refresh = vi.fn();
     renderHook(() => useForegroundRefresh(refresh));
 

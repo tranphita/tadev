@@ -53,9 +53,9 @@ export function ExternalMcpSettings() {
         <h2 className="text-2xl font-bold">{t("common:externalMcp")}</h2>
         <p className="text-sm text-muted-foreground mt-1">
           <Trans i18nKey="settings:externalMcpIntro">
-            Use this if you want to manage Kandev from coding agents that run{" "}
-            <strong>outside</strong> Kandev (e.g. Claude Code, Cursor, or Codex on your host), or
-            from <strong>passthrough agents</strong> running inside Kandev.
+            Use this if you want to manage Tadev from coding agents that run{" "}
+            <strong>outside</strong> Tadev (e.g. Claude Code, Cursor, or Codex on your host), or
+            from <strong>passthrough agents</strong> running inside Tadev.
           </Trans>{" "}
           <br />
           {t("settings:externalMcpIntroPassthrough")}

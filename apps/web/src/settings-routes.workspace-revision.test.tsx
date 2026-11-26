@@ -139,7 +139,7 @@ describe("SettingsRouteBootstrap", () => {
 
   // The active-workspace cookie is shared by every tab on the origin, so a
   // sibling tab on another workspace rewrites it. Opening Settings must keep
-  // the workspace this tab already had, or "Kandev" home lands elsewhere.
+  // the workspace this tab already had, or "Tadev" home lands elsewhere.
   it("keeps this tab's active workspace when the shared cookie names another one", async () => {
     stubApis();
     const otherWorkspace = { ...SETTINGS_WORKSPACES_RESPONSE.workspaces[0], id: "ws-other" };

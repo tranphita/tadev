@@ -149,7 +149,7 @@ it("warns at 60 seconds without timing out or inventing Kotlin progress", () => 
     kind: "initializing",
     stage: "long_running",
     title: "Initialization is taking longer than usual",
-    description: "The server process is still running while Kandev waits for LSP initialize.",
+    description: "The server process is still running while Tadev waits for LSP initialize.",
     guidance:
       "Kotlin LSP may be importing the Gradle project. Cross-file features remain unavailable until initialization completes.",
     elapsed: "1 min 00 sec",

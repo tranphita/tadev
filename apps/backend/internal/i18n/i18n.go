@@ -46,12 +46,7 @@ const LocaleCookie = "kandev_locale"
 // with SUPPORTED_LOCALES in apps/web/lib/i18n/index.ts.
 var supportedLocales = map[string]bool{
 	"en":     true,
-	"pt-pt":  true,
-	"zh-cn":  true,
-	"zh-tw":  true,
-	"zh-hk":  true,
-	"ja":     true,
-	"ko":     true,
+	"vi":     true,
 	"pseudo": true,
 }
 
@@ -90,8 +85,7 @@ func Normalize(locale string) string {
 	if Supported(locale) {
 		return canonicalLocale(locale)
 	}
-	// A region-suffixed variant of a supported base collapses onto it when the
-	// base is unambiguous ("ja-JP" → "ja"). Multi-variant bases stay exact.
+	// A region-suffixed variant of a supported base collapses onto it ("vi-VN" → "vi").
 	if collapsed := normalizeRegion(locale); supportedLocales[collapsed] {
 		return collapsed
 	}
@@ -107,17 +101,15 @@ func canonicalLocale(locale string) string {
 	return strings.ToLower(strings.TrimSpace(locale))
 }
 
-// normalizeRegion collapses a region-suffixed locale onto its base when the base
-// is unambiguous: "ja-JP" → "ja", "pt-BR" → "pt" (unsupported here, falls
-// through to en via Normalize). Multi-variant bases like "zh" stay exact —
-// "zh-CN"/"zh-TW"/"zh-HK" must not collapse to a shared "zh".
+// normalizeRegion collapses a region-suffixed locale onto its base: "vi-VN" →
+// "vi", "pt-BR" → "pt" (unsupported here, falls through to en via Normalize).
 func normalizeRegion(locale string) string {
 	canonical := canonicalLocale(locale)
 	base, _, hasRegion := strings.Cut(canonical, "-")
 	if !hasRegion {
 		return canonical
 	}
-	if supportedLocales[base] && base != "zh" && base != "pt" {
+	if supportedLocales[base] {
 		return base
 	}
 	return canonical

@@ -29,7 +29,7 @@ const CONFIG_CHAT_COPY: Array<[key: string, english: string]> = [
   // The panel chrome.
   ["configChat:openInQuickChat", "Open in Quick Chat"],
   ["configChat:closePanel", "Close configuration chat"],
-  ["configChat:tagline", "Configure Kandev with natural language"],
+  ["configChat:tagline", "Configure Tadev with natural language"],
   ["configChat:restartSession", "Restart session"],
   ["configChat:restartTitle", "Restart session?"],
   ["configChat:restartingSession", "Restarting session..."],

@@ -138,7 +138,7 @@ describe("buildPipelineStepIndexOf", () => {
   });
 
   it("indexes an explicitly selected hidden workflow", () => {
-    const hiddenWorkflows = [{ id: "improve", name: "Improve Kandev", hidden: true }];
+    const hiddenWorkflows = [{ id: "improve", name: "Improve Tadev", hidden: true }];
     const hiddenSnapshots = {
       improve: { steps: [{ id: "improve-todo", position: 0 }] },
     };

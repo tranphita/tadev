@@ -111,7 +111,7 @@ describe("managed runtime update API", () => {
     expect(init?.body).toBe("{}");
   });
 
-  it("previews returning to the Kandev default with a structural query", async () => {
+  it("previews returning to the Tadev default with a structural query", async () => {
     await previewAgentUpdateUseDefault(AGENT_NAME, { cache: "no-store" });
 
     const [input, init] = fetchSpy.mock.calls[0] ?? [];

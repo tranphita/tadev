@@ -1,18 +1,7 @@
 import en from "./locales/en.json";
-import ja from "./locales/ja.json";
-import ptPt from "./locales/pt-pt.json";
-import zhCn from "./locales/zh-cn.json";
-import zhHk from "./locales/zh-hk.json";
-import zhTw from "./locales/zh-tw.json";
+import vi from "./locales/vi.json";
 
-const dictionaries = {
-  en,
-  "pt-pt": ptPt,
-  "zh-cn": zhCn,
-  "zh-hk": zhHk,
-  "zh-tw": zhTw,
-  ja,
-} as const;
+const dictionaries = { en, vi } as const;
 
 export type StartupLocale = keyof typeof dictionaries;
 export type StartupCopyKey = keyof typeof en;
@@ -33,14 +22,7 @@ export function getStartupText(
 function resolveStartupLocale(languages: readonly string[]): StartupLocale {
   for (const language of languages) {
     const normalized = language.toLowerCase().replaceAll("_", "-");
-    if (normalized.startsWith("pt")) return "pt-pt";
-    if (normalized.startsWith("ja")) return "ja";
-    if (normalized.startsWith("zh")) {
-      if (/^zh-(?:hant-)?(?:hk|mo)(-|$)/.test(normalized)) return "zh-hk";
-      if (/^zh-(?:hant-)?tw(-|$)/.test(normalized)) return "zh-tw";
-      if (/^zh-hant(?:-|$)/.test(normalized)) return "zh-tw";
-      return "zh-cn";
-    }
+    if (normalized === "vi" || normalized.startsWith("vi-")) return "vi";
   }
   return "en";
 }

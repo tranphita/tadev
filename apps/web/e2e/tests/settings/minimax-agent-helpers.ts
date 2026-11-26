@@ -45,14 +45,12 @@ export async function exerciseMiniMaxSetup({
   });
   let createdAgent = false;
   try {
-    await page
-      .context()
-      .addCookies([{ name: "kandev_locale", value: "pt-pt", url: backend.baseUrl }]);
+    await page.context().addCookies([{ name: "kandev_locale", value: "vi", url: backend.baseUrl }]);
     await page.goto("/settings/agents/browse");
     const installCard = page.getByTestId("install-card-minimax-acp");
     await expect(installCard).toBeVisible({ timeout: 15_000 });
     await expect(installCard).toContainText(
-      "MiniMax Code com o seu servidor ACP nativo e autenticação por subscrição.",
+      "MiniMax Code dùng ACP server gốc và đăng nhập theo gói đăng ký.",
     );
     await page.context().addCookies([{ name: "kandev_locale", value: "en", url: backend.baseUrl }]);
     await page.reload();
@@ -248,13 +246,11 @@ export async function exerciseMiniMaxSetup({
       ).toBe(true);
       await page
         .context()
-        .addCookies([{ name: "kandev_locale", value: "pt-pt", url: backend.baseUrl }]);
+        .addCookies([{ name: "kandev_locale", value: "vi", url: backend.baseUrl }]);
       await page.reload();
       const passthrough = page.getByTestId("cli-passthrough-toggle");
-      await expect(passthrough).toContainText("Modo terminal da CLI");
-      await expect(passthrough).toContainText(
-        "Mostrar o terminal diretamente em vez da interface de conversa",
-      );
+      await expect(passthrough).toContainText("Chế độ CLI passthrough");
+      await expect(passthrough).toContainText("Hiển thị terminal trực tiếp thay vì giao diện chat");
       await page
         .context()
         .addCookies([{ name: "kandev_locale", value: "en", url: backend.baseUrl }]);

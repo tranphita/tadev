@@ -47,16 +47,16 @@ describe("formatRelative (catalog buckets)", () => {
     await activateLocale("en");
   });
 
-  it.each([
-    ["ja", "たった今", "5分前", "3時間前", "2日前"],
-    ["ko", "방금", "5분 전", "3시간 전", "2일 전"],
-  ] as const)("uses the %s catalog buckets", async (locale, justNow, minutes, hours, days) => {
-    await activateLocale(locale);
-    expect(formatRelative(ago(30_000), now)).toBe(justNow);
-    expect(formatRelative(ago(5 * 60_000), now)).toBe(minutes);
-    expect(formatRelative(ago(3 * 3_600_000), now)).toBe(hours);
-    expect(formatRelative(ago(2 * 86_400_000), now)).toBe(days);
-  });
+  it.each([["vi", "vừa xong", "5 phút trước", "3 giờ trước", "2 ngày trước"]] as const)(
+    "uses the %s catalog buckets",
+    async (locale, justNow, minutes, hours, days) => {
+      await activateLocale(locale);
+      expect(formatRelative(ago(30_000), now)).toBe(justNow);
+      expect(formatRelative(ago(5 * 60_000), now)).toBe(minutes);
+      expect(formatRelative(ago(3 * 3_600_000), now)).toBe(hours);
+      expect(formatRelative(ago(2 * 86_400_000), now)).toBe(days);
+    },
+  );
 });
 
 describe("formatSidebarElapsedTime", () => {
@@ -92,12 +92,7 @@ describe("formatSidebarElapsedTime", () => {
 
   it.each([
     ["en", "3w"],
-    ["pt-pt", "3sem"],
-    ["zh-cn", "3周"],
-    ["zh-hk", "3週"],
-    ["zh-tw", "3週"],
-    ["ja", "3週間"],
-    ["ko", "3주"],
+    ["vi", "3 tuần"],
     ["pseudo", "3ŵ"],
   ] as const)("uses the %s compact unit catalog", async (locale, expected) => {
     await activateLocale(locale);
@@ -116,7 +111,7 @@ describe("formatCompactDuration", () => {
 
   it.each([
     ["en", "42s", "5m", "3h", "2d"],
-    ["ko", "42초", "5분", "3시간", "2일"],
+    ["vi", "42 giây", "5 phút", "3 giờ", "2 ngày"],
   ] as const)("formats compact units in %s", async (locale, seconds, minutes, hours, days) => {
     await activateLocale(locale);
     expect(formatCompactDuration(42, "second")).toBe(seconds);
@@ -169,20 +164,11 @@ describe("locale-aware Intl wrappers", () => {
     expect(formatDate(FORMAT_DATE, { year: "numeric" })).toBe("2026");
   });
 
-  it("passes pt-pt to number and date formatters", async () => {
-    await activateLocale("pt-pt");
-    expectLocaleFormatters("pt-pt");
-  });
-
-  it.each([
-    ["zh-cn", "CNY", "name"],
-    ["zh-tw", "TWD", "code"],
-    ["zh-hk", "HKD", "code"],
-    ["ja", "JPY", "code"],
-    ["ko", "KRW", "code"],
-  ] as const)("passes %s to number and date formatters", async (locale, currency, display) => {
-    await activateLocale(locale);
-    expectLocaleFormatters(locale, currencyOptions(currency, display));
+  it("passes vi to number and date formatters", async () => {
+    await activateLocale("vi");
+    expect(formatNumber(1234.5)).toBe("1.234,5");
+    expectLocaleFormatters("vi");
+    expectLocaleFormatters("vi", currencyOptions("VND", "name"));
   });
 });
 
@@ -283,7 +269,7 @@ describe("formatRelativeTime (en)", () => {
 /**
  * The reason this lives in the host rather than in each plugin. A hand-rolled
  * "3 hours ago" ladder is English-only by construction; Intl reads the active
- * locale, so the same call renders Portuguese for a pt-PT user.
+ * locale, so the same call renders Vietnamese for a vi user.
  */
 describe("formatRelativeTime (locale awareness)", () => {
   const now = new Date(FORMAT_NOW).getTime();
@@ -296,25 +282,11 @@ describe("formatRelativeTime (locale awareness)", () => {
   it("renders in the active locale, not English", async () => {
     const english = formatRelativeTime(threeHoursAgo, now);
 
-    await activateLocale("pt-pt");
-    const portuguese = formatRelativeTime(threeHoursAgo, now);
+    await activateLocale("vi");
+    const vietnamese = formatRelativeTime(threeHoursAgo, now);
 
-    expect(portuguese).not.toBe(english);
-    expect(portuguese).toContain("3");
-    expect(portuguese).toMatch(/horas/i);
-  });
-
-  it("renders Japanese relative time once ja is active", async () => {
-    await activateLocale("ja");
-    const japanese = formatRelativeTime(threeHoursAgo, now);
-    expect(japanese).toContain("3");
-    expect(japanese).toMatch(/時間/);
-  });
-
-  it("renders Korean relative time once ko is active", async () => {
-    await activateLocale("ko");
-    const korean = formatRelativeTime(threeHoursAgo, now);
-    expect(korean).toContain("3");
-    expect(korean).toMatch(/시간/);
+    expect(vietnamese).not.toBe(english);
+    expect(vietnamese).toContain("3");
+    expect(vietnamese).toMatch(/giờ/);
   });
 });

@@ -97,7 +97,7 @@
   "summaryGit": "- Git: {{git}}",
   "summaryGitActivity_one": "{{count}} commit, +{{insertions}}/-{{deletions}}",
   "summaryGitActivity_other": "{{count}} commits, +{{insertions}}/-{{deletions}}",
-  "summaryHeading": "*Kandev Stats - {{range}}*",
+  "summaryHeading": "*Tadev Stats - {{range}}*",
   "summaryRepos_one": "- Repos: {{count}} tracked · Top repo: {{topRepo}}",
   "summaryRepos_other": "- Repos: {{count}} tracked · Top repo: {{topRepo}}",
   "summaryTasks": "- Tasks: {{total}} total ({{done}} done, {{inProgress}} in progress) · {{completion}} completion",

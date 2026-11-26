@@ -544,7 +544,7 @@ describe("appSidebar actions", () => {
 });
 
 describe("appSidebar improve dialog flag", () => {
-  it("setImproveDialogOpen toggles the shared Improve Kandev dialog flag", () => {
+  it("setImproveDialogOpen toggles the shared Improve Tadev dialog flag", () => {
     const store = makeStore();
     expect(store.getState().appSidebar.improveDialogOpen).toBe(false);
 

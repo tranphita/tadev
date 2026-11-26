@@ -70,7 +70,7 @@ func TestBuildStartupPageViewByteProgressIsLocalized(t *testing.T) {
 			Total:    int64Ptr(2199023255552),
 		},
 	}
-	view := buildStartupPageView("zh-cn", snap)
+	view := buildStartupPageView("vi", snap)
 	if view.Step.Progress != "1.0 TB / 2.0 TB" {
 		t.Fatalf("localized counted byte progress = %q, want the translated template with display sizes", view.Step.Progress)
 	}

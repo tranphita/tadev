@@ -379,7 +379,7 @@ describe("MessageActions native conversation fork", () => {
     });
   });
 
-  it("does not offer a fork while the Kandev turn is active", () => {
+  it("does not offer a fork while the Tadev turn is active", () => {
     renderMessageActions(
       assistantMessage({ turn_id: "turn-1" }),
       turn({ metadata: { agent_type: "codex-app-server" } }),

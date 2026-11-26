@@ -484,7 +484,7 @@ it("keeps initial seeding pending across a real locale change without restarting
   const t = transport();
   render(tree());
   await act(async () => {
-    await i18n.changeLanguage("pt-pt");
+    await i18n.changeLanguage("vi");
   });
   expect(t.reads).toHaveLength(1);
   expect(input().disabled).toBe(true);
@@ -523,7 +523,7 @@ it("keeps an accepted Save authoritative across a real locale change", async () 
   edit("save across locale change");
   const saving = save();
   await act(async () => {
-    await i18n.changeLanguage("pt-pt");
+    await i18n.changeLanguage("vi");
   });
   expect(t.reads).toHaveLength(1);
   expect(input().disabled).toBe(false);
@@ -540,7 +540,7 @@ it("preserves a dirty draft and Reset baseline when the real locale changes", as
   const t = await mounted();
   edit("raw draft across locale");
   await act(async () => {
-    await i18n.changeLanguage("pt-pt");
+    await i18n.changeLanguage("vi");
   });
   const redundantRead = t.reads[1];
   if (redundantRead) await settle(redundantRead, json(accepted));
@@ -559,7 +559,7 @@ it("reports a pending initial failure in the current locale without restarting r
   const t = transport();
   render(tree());
   await act(async () => {
-    await i18n.changeLanguage("pt-pt");
+    await i18n.changeLanguage("vi");
   });
   expect(t.reads).toHaveLength(1);
   await settle(t.reads[0], failed());

@@ -82,13 +82,13 @@ describe("extractKandevStem", () => {
     expect(extractKandevStem("mcp.kandev.show_rich_output_kandev")).toBe("show_rich_output");
   });
 
-  it("handles the Cursor ACP title fallback only for suffixed Kandev tools", () => {
+  it("handles the Cursor ACP title fallback only for suffixed Tadev tools", () => {
     expect(extractKandevStem("kandev: show_rich_output_kandev")).toBe("show_rich_output");
     expect(extractKandevStem("kandev: Edit")).toBeNull();
     expect(extractKandevStem("kandev: mcp__github__list_issues_kandev")).toBeNull();
   });
 
-  it("recognizes the Copilot Kandev prefix", () => {
+  it("recognizes the Copilot Tadev prefix", () => {
     expect(extractKandevStem("kandev-show_rich_output_kandev")).toBe("show_rich_output");
     expect(extractKandevStem("kandev-mcp__github__list_issues_kandev")).toBeNull();
     expect(extractKandevStem("kandev-show_rich_output")).toBeNull();

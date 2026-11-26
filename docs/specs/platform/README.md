@@ -106,7 +106,6 @@ and repository-context identity.
 - [SQLite File Hygiene](requirements/sqlite-file-hygiene.md)
 - [Startup Configuration Parity](requirements/startup-configuration-parity.md)
 - [Prevent Host Sleep During Active Tasks](requirements/task-sleep-inhibition.md)
-- [Traditional Chinese locales (Taiwan and Hong Kong)](requirements/traditional-chinese-locales.md)
 - [Workspace Git Status](requirements/workspace-git-status.md)
 
 ### System design

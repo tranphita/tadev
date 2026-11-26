@@ -26,7 +26,7 @@ const (
 // script change (e.g. an ASCII plan rewritten in CJK) can retain a small
 // fraction of the document's characters while retaining most of its bytes —
 // silently defeating this guard on exactly the kind of loss it exists to
-// catch. Kandev ships zh-cn/zh-hk/zh-tw/pt-pt locales, so non-ASCII plan
+// catch. Kandev ships the vi locale, so non-ASCII plan
 // content is not hypothetical.
 //
 // This detector runs inside PlanService's per-task write lock (see

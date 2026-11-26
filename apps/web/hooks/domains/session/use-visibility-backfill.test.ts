@@ -93,7 +93,7 @@ describe("useVisibilityBackfill", () => {
     );
   });
 
-  it("fetches when the Kandev window regains focus", async () => {
+  it("fetches when the Tadev window regains focus", async () => {
     renderHook(() => useVisibilityBackfill(SESSION_ID, store as never));
 
     await act(async () => {

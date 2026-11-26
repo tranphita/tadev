@@ -205,7 +205,7 @@ describe("UpdatesCard self-update", () => {
     expect(screen.queryByTestId(APPLY_TESTID)).toBeNull();
     const progress = screen.getByTestId("system-updates-progress");
     expect(progress.getAttribute("data-phase")).toBe("restarting");
-    expect(progress.textContent).toContain("Restarting Kandev");
+    expect(progress.textContent).toContain("Restarting Tadev");
   });
 
   it("shows the updated confirmation when done", () => {

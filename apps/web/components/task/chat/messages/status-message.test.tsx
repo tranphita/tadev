@@ -394,10 +394,10 @@ function providerRestoredSuccessMessage(selectorMetadata: Record<string, unknown
 
 describe("StatusMessage detached turn notices", () => {
   it.each([
-    ["turn_ended_detached", "The turn ended while Kandev was unreachable."],
+    ["turn_ended_detached", "The turn ended while Tadev was unreachable."],
     [
       "paused_offline_budget",
-      "The turn was paused because Kandev stayed unreachable beyond the offline budget.",
+      "The turn was paused because Tadev stayed unreachable beyond the offline budget.",
     ],
   ])("renders the %s notice from its kind", (kind, text) => {
     const comment = modelSelectionWarningMessage();

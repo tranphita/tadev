@@ -32,7 +32,7 @@
   "suggestionCreateProfile": "Create a new agent profile with auto-approve enabled",
   "suggestionShowWorkflow": "Show me the current workflow configuration",
   "suggestionUpdateMcp": "Update the MCP servers for the default agent profile",
-  "tagline": "Configure Kandev with natural language",
+  "tagline": "Configure Tadev with natural language",
   "tryAsking": "Try asking",
   "unknownError": "Unknown error"
 }

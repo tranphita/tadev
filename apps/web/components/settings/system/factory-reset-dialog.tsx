@@ -82,7 +82,7 @@ function ConfirmView({
           <span className="block font-medium text-foreground">
             <Trans i18nKey="system:factoryResetTypeToConfirm" values={{ token: CONFIRM_TOKEN }}>
               Type <code>{CONFIRM_TOKEN}</code> to enable the confirm button. After the wipe
-              completes you&apos;ll be asked to quit and relaunch Kandev - the backend does not
+              completes you&apos;ll be asked to quit and relaunch Tadev - the backend does not
               auto-restart.
             </Trans>
           </span>

@@ -7,13 +7,13 @@ import { expectContentSizedBottomConfirmation } from "../../helpers/mobile-confi
 
 const presentations = [
   {
-    locale: "pt-pt",
+    locale: "vi",
     width: 320,
     height: 640,
     theme: "light",
-    more: "Mais opções",
-    archive: "Arquivar",
-    cancel: "Cancelar",
+    more: "Thêm tùy chọn",
+    archive: "Lưu trữ",
+    cancel: "Hủy",
   },
   {
     locale: "en",

@@ -21,7 +21,7 @@ export function SettingsLayoutClient({ children }: { children: React.ReactNode }
     <SettingsShell
       title={title}
       backHref="/"
-      backLabel="Kandev"
+      backLabel="Tadev"
       parents={parents}
       showIntegrationCopyAction={integrationFromPathname(pathname) !== null}
     >

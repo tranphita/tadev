@@ -80,10 +80,10 @@ describe("formatMessageTime", () => {
 });
 
 describe("resolveMessageTimeLocale", () => {
-  it("keeps regional interface locales authoritative", async () => {
-    await activateLocale("pt-PT");
-    vi.stubGlobal("navigator", { languages: ["pt-BR", "pt-PT"] });
-    expect(resolveMessageTimeLocale()).toBe("pt-pt");
+  it("borrows the browser region for the Vietnamese interface locale", async () => {
+    await activateLocale("vi");
+    vi.stubGlobal("navigator", { languages: ["en-US", "vi-VN"] });
+    expect(resolveMessageTimeLocale()).toBe("vi-VN");
   });
 
   it("uses the first matching browser region for regionless interface locales", async () => {

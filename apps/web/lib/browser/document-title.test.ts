@@ -7,11 +7,11 @@ function fakeDocument(title: string): Document {
 
 describe("composeTitle", () => {
   it.each([
-    ["TEST", "TEST Kandev"],
-    ["  staging  ", "staging Kandev"],
-    ["", "Kandev"],
-    ["   ", "Kandev"],
-    [undefined, "Kandev"],
+    ["TEST", "TEST Tadev"],
+    ["  staging  ", "staging Tadev"],
+    ["", "Tadev"],
+    ["   ", "Tadev"],
+    [undefined, "Tadev"],
   ])("composes %o as %s", (prefix, expected) => {
     expect(composeTitle(prefix)).toBe(expected);
   });
@@ -19,20 +19,20 @@ describe("composeTitle", () => {
 
 describe("applyTitlePrefix", () => {
   it("prefixes the document title", () => {
-    const doc = fakeDocument("Kandev");
+    const doc = fakeDocument("Tadev");
     applyTitlePrefix("TEST", doc);
-    expect(doc.title).toBe("TEST Kandev");
+    expect(doc.title).toBe("TEST Tadev");
   });
 
   it("trims surrounding whitespace from the prefix", () => {
-    const doc = fakeDocument("Kandev");
+    const doc = fakeDocument("Tadev");
     applyTitlePrefix("  TEST  ", doc);
-    expect(doc.title).toBe("TEST Kandev");
+    expect(doc.title).toBe("TEST Tadev");
   });
 
   it.each([undefined, "", "   "])("leaves the title alone for %o", (prefix) => {
-    const doc = fakeDocument("Kandev");
+    const doc = fakeDocument("Tadev");
     applyTitlePrefix(prefix, doc);
-    expect(doc.title).toBe("Kandev");
+    expect(doc.title).toBe("Tadev");
   });
 });

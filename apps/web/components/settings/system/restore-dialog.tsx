@@ -65,7 +65,7 @@ function ConfirmView({
             {/* `name` is the backup filename — a value, never translated. */}
             <Trans i18nKey="system:restoreBody" values={{ name }}>
               Restore <code className="font-mono">{name}</code> over the current database. After the
-              staged copy is in place you will be asked to quit and relaunch Kandev so the new data
+              staged copy is in place you will be asked to quit and relaunch Tadev so the new data
               is loaded fresh - the backend does not auto-restart.
             </Trans>
           </span>
@@ -140,8 +140,8 @@ function SuccessView({ name }: { name: string }) {
           <span>
             <Trans i18nKey="system:restoreCompleteBody" values={{ name }}>
               <code className="font-mono">{name}</code> has been written over the current database.
-              Restart Kandev before you continue. The database pool is closed until the restart. If
-              automatic restart is unavailable, quit and relaunch Kandev manually.
+              Restart Tadev before you continue. The database pool is closed until the restart. If
+              automatic restart is unavailable, quit and relaunch Tadev manually.
             </Trans>
           </span>
         </DialogDescription>

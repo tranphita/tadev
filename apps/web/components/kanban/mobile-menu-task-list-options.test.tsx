@@ -3,12 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { TASKS_LIST_GROUP_OPTIONS, TASKS_LIST_SORT_OPTIONS } from "@/lib/tasks/tasks-list-options";
 import { transform } from "@/scripts/lib/pseudo-locale.mjs";
 import en from "@/src/locales/en/kanban.json";
-import pt from "@/src/locales/pt-pt/kanban.json";
-import zhcn from "@/src/locales/zh-cn/kanban.json";
-import zhhk from "@/src/locales/zh-hk/kanban.json";
-import zhtw from "@/src/locales/zh-tw/kanban.json";
-import ja from "@/src/locales/ja/kanban.json";
-import ko from "@/src/locales/ko/kanban.json";
+import viKanban from "@/src/locales/vi/kanban.json";
 import pseudo from "@/src/locales/pseudo/kanban.json";
 import { MobileTasksListOptions } from "./mobile-menu-task-list-options";
 
@@ -58,12 +53,7 @@ describe("phone task-list options", () => {
   it("names plugin-provided values in every shipped locale including regenerated pseudo", () => {
     const expected = [
       [en, "plugin-provided values"],
-      [pt, "valores de plugin"],
-      [zhcn, "插件"],
-      [zhhk, "外掛"],
-      [zhtw, "外掛"],
-      [ja, "プラグイン"],
-      [ko, "플러그인"],
+      [viKanban, "giá trị do plugin cung cấp"],
     ] as const;
     for (const [catalog, phrase] of expected) {
       expect(catalog[CATALOG_KEY]).toContain(phrase);

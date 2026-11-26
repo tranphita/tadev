@@ -18,7 +18,7 @@ describe("AppStatusBarSettingsCard", () => {
     expect(toggle.className).toContain("data-[size=default]:w-11");
     expect(
       screen.getByText(
-        "Show status details along the bottom of Kandev. On phones, they appear in the Status drawer. Connection warnings remain visible when this is off.",
+        "Show status details along the bottom of Tadev. On phones, they appear in the Status drawer. Connection warnings remain visible when this is off.",
       ),
     ).toBeTruthy();
 

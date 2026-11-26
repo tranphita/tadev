@@ -13,7 +13,7 @@ import {
 } from "./kubernetes-config";
 
 describe("Kubernetes executor settings config", () => {
-  it("uses the multi-architecture Kandev image as the starter workload", () => {
+  it("uses the multi-architecture Tadev image as the starter workload", () => {
     expect(DEFAULT_KUBERNETES_IMAGE).toBe("ghcr.io/kdlbs/kandev:latest");
     expect(createDefaultKubernetesProfileConfig().podTemplateYaml).toContain(
       `image: ${DEFAULT_KUBERNETES_IMAGE}`,

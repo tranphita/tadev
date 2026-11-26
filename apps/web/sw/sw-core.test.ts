@@ -15,7 +15,7 @@ import {
 const ORIGIN = "https://kandev.example";
 const TASK_ONE = "/t/1";
 const TASK_ONE_SESSION = "/t/1?sessionId=s";
-const FALLBACK_TITLE = "Kandev";
+const FALLBACK_TITLE = "Tadev";
 const OFFLINE_PAGE = "/offline.html";
 const PRECACHE = new Set([OFFLINE_PAGE, "/icon.svg"]);
 

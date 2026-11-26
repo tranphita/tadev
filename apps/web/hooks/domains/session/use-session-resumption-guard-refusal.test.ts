@@ -54,7 +54,7 @@ describe("resumeWithSilentFallback recovery guard refusals", () => {
     expect(mockRequest).toHaveBeenCalledTimes(1);
     expect(calls.resumptionStates.at(-1)).toBe("error");
     expect(calls.errors.at(-1)).toBe(
-      "Kandev is checking the agent after a restart. Wait for this check to finish before resuming.",
+      "Tadev is checking the agent after a restart. Wait for this check to finish before resuming.",
     );
   });
 

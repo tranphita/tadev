@@ -143,7 +143,7 @@ describe("system type-to-confirm dialogs", () => {
     // anything else in the suite.
     expect(screen.getByText(/to enable the confirm button/).textContent).toBe(
       "Type RESET to enable the confirm button. After the wipe completes you'll be asked to " +
-        "quit and relaunch Kandev - the backend does not auto-restart.",
+        "quit and relaunch Tadev - the backend does not auto-restart.",
     );
 
     const input = screen.getByTestId(FACTORY_RESET_INPUT_TEST_ID);
@@ -164,7 +164,7 @@ describe("system type-to-confirm dialogs", () => {
     // The filename is a value; only the frame around it is copy.
     expect(screen.getByText(/over the current database/).textContent).toBe(
       "Restore kandev-20260803.db over the current database. After the staged copy is in place " +
-        "you will be asked to quit and relaunch Kandev so the new data is loaded fresh - the " +
+        "you will be asked to quit and relaunch Tadev so the new data is loaded fresh - the " +
         "backend does not auto-restart.",
     );
 

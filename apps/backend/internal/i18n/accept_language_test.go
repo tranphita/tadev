@@ -31,7 +31,7 @@ func TestParseAcceptLanguageExcludesNegativeQValue(t *testing.T) {
 
 func TestParseAcceptLanguageExcludesQValueAboveOne(t *testing.T) {
 	t.Parallel()
-	got := parseAcceptLanguage("zh-cn;q=2, en;q=1")
+	got := parseAcceptLanguage("vi;q=2, en;q=1")
 	if len(got) != 1 || got[0] != "en" {
 		t.Fatalf("parseAcceptLanguage = %v, want only [en]: q>1 is outside HTTP quality's [0,1] range and must not outrank a valid entry", got)
 	}
@@ -55,8 +55,8 @@ func TestParseAcceptLanguageExcludesNonFiniteQValue(t *testing.T) {
 
 func TestParseAcceptLanguageOrdersDescendingByQValue(t *testing.T) {
 	t.Parallel()
-	got := parseAcceptLanguage("en;q=0.3, zh-cn;q=0.9, pt-pt;q=0.6")
-	want := []string{"zh-cn", "pt-pt", "en"}
+	got := parseAcceptLanguage("en;q=0.3, vi;q=0.9, fr;q=0.6")
+	want := []string{"vi", "fr", "en"}
 	if len(got) != len(want) {
 		t.Fatalf("parseAcceptLanguage = %v, want %v", got, want)
 	}
@@ -69,8 +69,8 @@ func TestParseAcceptLanguageOrdersDescendingByQValue(t *testing.T) {
 
 func TestParseAcceptLanguageDefaultsMissingQTo1(t *testing.T) {
 	t.Parallel()
-	got := parseAcceptLanguage("en, zh-cn;q=0.5")
-	want := []string{"en", "zh-cn"}
+	got := parseAcceptLanguage("en, vi;q=0.5")
+	want := []string{"en", "vi"}
 	if len(got) != len(want) || got[0] != want[0] || got[1] != want[1] {
 		t.Fatalf("parseAcceptLanguage = %v, want %v", got, want)
 	}
@@ -79,8 +79,8 @@ func TestParseAcceptLanguageDefaultsMissingQTo1(t *testing.T) {
 func TestFromRequestFallsThroughAMalformedQValueToTheNextTag(t *testing.T) {
 	t.Parallel()
 	r := httptest.NewRequest("GET", "/", nil)
-	r.Header.Set("Accept-Language", "fr;q=bogus, zh-cn;q=0.8")
-	if got := FromRequest(r); got != "zh-cn" {
-		t.Fatalf("FromRequest = %q, want %q: a malformed q must not win priority", got, "zh-cn")
+	r.Header.Set("Accept-Language", "fr;q=bogus, vi;q=0.8")
+	if got := FromRequest(r); got != "vi" {
+		t.Fatalf("FromRequest = %q, want %q: a malformed q must not win priority", got, "vi")
 	}
 }

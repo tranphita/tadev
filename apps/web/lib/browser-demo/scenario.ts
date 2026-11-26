@@ -144,7 +144,7 @@ export const demoWorkflow: Workflow = {
   id: WORKFLOW_ID,
   workspace_id: WORKSPACE_ID,
   name: "Product delivery",
-  description: "A realistic Kandev workflow running entirely in this browser.",
+  description: "A realistic Tadev workflow running entirely in this browser.",
   sort_order: 0,
   style: "kanban",
   created_at: NOW,

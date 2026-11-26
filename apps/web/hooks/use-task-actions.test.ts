@@ -312,6 +312,6 @@ it("reports committed task removal with physical cleanup pending", async () => {
   expect(deleteTaskMock).toHaveBeenCalledWith("damaged", options);
   expect(toastMock).toHaveBeenCalledWith({
     title: "Task deleted. Cleanup pending.",
-    description: "Files that cannot be safely removed remain protected. Kandev will retry cleanup.",
+    description: "Files that cannot be safely removed remain protected. Tadev will retry cleanup.",
   });
 });

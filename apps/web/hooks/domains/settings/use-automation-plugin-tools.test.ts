@@ -19,7 +19,7 @@ const WORKSPACE_ID = "workspace-1";
 const groups: AutomationPluginToolGroup[] = [
   {
     plugin_id: "kandev-security",
-    display_name: "Kandev Security",
+    display_name: "Tadev Security",
     version: "1.0.0",
     installation_id: "installation-1",
     policy_version: "policy-1",

@@ -35,9 +35,8 @@ function renderToolbar(customQuery = "open", count = 3, loading = false) {
 describe("IntegrationListToolbar", () => {
   it.each([
     ["en", 1, "Result 1"],
-    ["pt-pt", 1, "Resultado 1"],
-    ["pt-pt", 3, "Resultados 3"],
-    ["zh-cn", 3, "共 3 项结果"],
+    ["vi", 1, "Kết quả 1"],
+    ["vi", 3, "Kết quả 3"],
   ])("localizes the whole result count in %s for %s", async (locale, count, expected) => {
     await i18n.changeLanguage(locale);
     renderToolbar("open", count);

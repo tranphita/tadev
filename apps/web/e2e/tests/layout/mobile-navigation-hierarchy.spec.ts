@@ -5,7 +5,7 @@ import { closeQuickTerminalTab } from "../terminal/terminal-test-helpers";
 import { watchWs } from "../../helpers/causal-waits";
 import type { AutomationRun } from "@/lib/types/automation";
 import { summaryHasRun } from "../../helpers/automation-summary-waits";
-import ptAutomations from "../../../src/locales/pt-pt/automations.json";
+import viAutomations from "../../../src/locales/vi/automations.json";
 
 function rightEdge(box: { x: number; width: number }): number {
   return box.x + box.width;
@@ -304,14 +304,14 @@ test("phone automation rows expose latest failure and keep row-tap navigation", 
   await testPage
     .context()
     .addCookies([
-      { name: "kandev_locale", value: "pt-pt", url: `${new URL(testPage.url()).origin}/` },
+      { name: "kandev_locale", value: "vi", url: `${new URL(testPage.url()).origin}/` },
     ]);
   await testPage.goto("/tasks");
-  await expect(testPage.locator("html")).toHaveAttribute("lang", "pt-pt");
+  await expect(testPage.locator("html")).toHaveAttribute("lang", "vi");
   await testPage.getByTestId("app-nav-trigger").tap();
-  await group.getByRole("button", { name: ptAutomations.automations, exact: true }).tap();
+  await group.getByRole("button", { name: viAutomations.automations, exact: true }).tap();
   const longRow = group.getByRole("link", { name: "Long localized retry outcome", exact: true });
-  const longStatus = longRow.getByText(ptAutomations.runStatusRetrySchedulingFailed, {
+  const longStatus = longRow.getByText(viAutomations.runStatusRetrySchedulingFailed, {
     exact: true,
   });
   await longRow.scrollIntoViewIfNeeded();
@@ -343,10 +343,10 @@ test("phone automation rows expose latest failure and keep row-tap navigation", 
     true,
   );
   await group
-    .getByRole("link", { name: ptAutomations.openAutomations, exact: true })
+    .getByRole("link", { name: viAutomations.openAutomations, exact: true })
     .scrollIntoViewIfNeeded();
-  await prCapture.screenshot("automation-latest-failure-phone-pt", {
-    caption: "UI-03: long Portuguese retry failure wraps within the phone row",
+  await prCapture.screenshot("automation-latest-failure-phone-vi", {
+    caption: "UI-03: long Vietnamese retry failure wraps within the phone row",
   });
 });
 

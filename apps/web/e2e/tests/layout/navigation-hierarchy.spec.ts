@@ -162,33 +162,33 @@ test("primary action, disclosure, destination and footer have distinct behavior"
   ).toBeVisible();
 });
 
-test("Portuguese action labels remain contained in the compact desktop row", async ({
+test("Vietnamese action labels remain contained in the compact desktop row", async ({
   testPage,
 }) => {
   await testPage.setViewportSize({ width: 1280, height: 900 });
   await testPage.goto("/tasks");
   await testPage.evaluate(() => {
-    document.cookie = "kandev_locale=pt-pt; path=/; SameSite=Lax";
+    document.cookie = "kandev_locale=vi; path=/; SameSite=Lax";
   });
   await testPage.reload();
-  await expect(testPage.locator("html")).toHaveAttribute("lang", "pt-pt");
+  await expect(testPage.locator("html")).toHaveAttribute("lang", "vi");
 
   const sidebar = testPage.getByTestId("app-sidebar");
   const create = sidebar.getByTestId("create-task-button");
   const terminal = sidebar.getByTestId("sidebar-quick-terminal-shortcut");
   const chat = sidebar.getByTestId("sidebar-quick-chat-shortcut");
-  await expect(create).toHaveAccessibleName("Nova tarefa");
-  await expect(terminal).toHaveAccessibleName("Terminal rápido");
-  await expect(chat).toHaveAccessibleName("Chat rápido");
+  await expect(create).toHaveAccessibleName("Task mới");
+  await expect(terminal).toHaveAccessibleName("Terminal nhanh");
+  await expect(chat).toHaveAccessibleName("Chat nhanh");
   const boxes = await Promise.all([create, terminal, chat].map((control) => control.boundingBox()));
   expect(boxes.every(Boolean)).toBe(true);
   expect(centerY(boxes[0]!)).toBe(centerY(boxes[1]!));
   expect(centerY(boxes[1]!)).toBe(centerY(boxes[2]!));
   expect(rightEdge(boxes[2]!)).toBeLessThanOrEqual(rightEdge((await sidebar.boundingBox())!));
   await chat.hover();
-  await expect(testPage.getByRole("tooltip")).toHaveText("Chat rápido");
+  await expect(testPage.getByRole("tooltip")).toHaveText("Chat nhanh");
   await testPage.screenshot({
-    path: test.info().outputPath("navigation-portuguese-long-label.png"),
+    path: test.info().outputPath("navigation-vietnamese-long-label.png"),
   });
 });
 

@@ -28,7 +28,7 @@ describe("classifyDesktopLink", () => {
     expect(classifyDesktopLink(url, BASE_URL)).toBe("webview");
   });
 
-  it.each([EXTERNAL_URL, "http://example.com/docs", "mailto:support@example.com?subject=Kandev"])(
+  it.each([EXTERNAL_URL, "http://example.com/docs", "mailto:support@example.com?subject=Tadev"])(
     "routes %s to the system handler",
     (url) => {
       expect(classifyDesktopLink(url, BASE_URL)).toBe("external");

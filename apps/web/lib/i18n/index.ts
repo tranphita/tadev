@@ -18,28 +18,14 @@ import { writeLocaleCookie } from "./cookie";
  */
 export const DEFAULT_LOCALE = "en";
 export const DEFAULT_NAMESPACE = "common";
-export const SUPPORTED_LOCALES = [
-  "en",
-  "pt-pt",
-  "zh-cn",
-  "zh-tw",
-  "zh-hk",
-  "ja",
-  "ko",
-  "pseudo",
-] as const;
+export const SUPPORTED_LOCALES = ["en", "vi", "pseudo"] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
 /** Human-readable labels for the language switcher. */
 // i18n-exempt: fixed endonyms: each locale names itself in its own language, in every UI locale.
 export const LOCALE_LABELS: Record<SupportedLocale, string> = {
   en: "English",
-  "pt-pt": "Português (Portugal)",
-  "zh-cn": "简体中文",
-  "zh-tw": "繁體中文（台灣）",
-  "zh-hk": "繁體中文（香港）",
-  ja: "日本語",
-  ko: "한국어",
+  vi: "Tiếng Việt",
   pseudo: "Pseudo (QA)",
 };
 
@@ -48,19 +34,12 @@ function canonicalLocale(value: string): string {
   return value.trim().toLowerCase();
 }
 
-/**
- * Collapse a region-suffixed locale onto its base when the base is unambiguous
- * (`ja-JP` → `ja`). `zh` and `pt` stay exact: those bases have multiple
- * shipped variants and must not share a catalog.
- */
+/** Collapse a region-suffixed locale onto its supported base (`vi-VN` → `vi`). */
 function collapseRegion(canonical: string): string {
   const dash = canonical.indexOf("-");
   if (dash < 0) return canonical;
   const base = canonical.slice(0, dash);
-  if ((SUPPORTED_LOCALES as readonly string[]).includes(base) && base !== "zh" && base !== "pt") {
-    return base;
-  }
-  return canonical;
+  return (SUPPORTED_LOCALES as readonly string[]).includes(base) ? base : canonical;
 }
 
 function resolveSupportedLocale(canonical: string): SupportedLocale | null {
@@ -75,7 +54,7 @@ function resolveSupportedLocale(canonical: string): SupportedLocale | null {
 
 /**
  * Whether `value` names a shipped locale. Accepts case variants such as
- * `zh-CN` and unambiguous region suffixes such as `ja-JP`; prefer
+ * `VI` and region suffixes such as `vi-VN`; prefer
  * `normalizeLocale` when you need the canonical id to pass on.
  */
 export function isSupportedLocale(value: unknown): boolean {
@@ -85,8 +64,8 @@ export function isSupportedLocale(value: unknown): boolean {
 
 /**
  * Coerce any value to a supported canonical locale, defaulting to `en`.
- * Case-insensitive so a hand-edited `zh-CN` cookie matches the backend;
- * `ja-JP` collapses onto `ja` the same way Go does.
+ * Case-insensitive so a hand-edited `VI` cookie matches the backend;
+ * `vi-VN` collapses onto `vi` the same way Go does.
  */
 export function normalizeLocale(value: unknown): SupportedLocale {
   if (typeof value !== "string") return DEFAULT_LOCALE;
@@ -306,8 +285,8 @@ function ensureInitialized(locale: SupportedLocale) {
  * it would paint one frame of English and then flip — the switch is atomic this
  * way. The switcher's handler is fire-and-forget, so this never rejects.
  *
- * Catalogs are fetched, so two rapid selections race: pick `zh-cn` then `pt-pt`
- * and the `zh-cn` fetch can settle last, switching the app back and persisting a
+ * Catalogs are fetched, so two rapid selections race: pick `vi` then `pseudo`
+ * and the `vi` fetch can settle last, switching the app back and persisting a
  * cookie the user never chose. Eager bundling had no such window. Each call
  * claims a sequence number and abandons everything after the await if a newer
  * one has started — the catalog it already registered stays, which is harmless.

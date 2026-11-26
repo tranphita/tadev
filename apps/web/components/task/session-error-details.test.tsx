@@ -81,10 +81,10 @@ it("updates detail controls and copy feedback when the locale changes", async ()
   await waitFor(() => expect(screen.getByRole("status").textContent).toMatch(/copied/i));
   try {
     await act(async () => {
-      await activateLocale("pt-pt");
+      await activateLocale("vi");
     });
-    expect(screen.getByRole("button", { name: "Copiar detalhes" })).toBeTruthy();
-    expect(screen.getByRole("status").textContent).toBe("Detalhes copiados");
+    expect(screen.getByRole("button", { name: "Sao chép chi tiết" })).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("Đã sao chép chi tiết");
     expect(screen.getByText("connection refused")).toBeTruthy();
   } finally {
     await act(async () => {

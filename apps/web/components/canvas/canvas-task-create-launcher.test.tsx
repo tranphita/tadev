@@ -29,7 +29,7 @@ const CREATE_CANVAS_LABEL = "Create canvas";
 const SET_UP_CANVAS_LABEL = "Set up a canvas";
 const CREATE_CANVAS_TITLE = "Create a canvas";
 const CREATE_CANVAS_GOAL =
-  "Create a new Kandev canvas with a coordinator view that lists the existing tasks.";
+  "Create a new Tadev canvas with a coordinator view that lists the existing tasks.";
 const CREATE_CANVAS_PROMPT = `${CREATE_CANVAS_GOAL}\n\n@create-canvas`;
 
 vi.mock("@/hooks/domains/features/use-feature", () => ({

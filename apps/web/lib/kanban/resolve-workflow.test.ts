@@ -90,7 +90,7 @@ describe("resolveDesiredWorkflowId", () => {
 });
 
 // The board dropdown offers every workflow in the store — hidden ones included
-// (e.g. Improve Kandev) — so an explicitly persisted selection must survive
+// (e.g. Improve Tadev) — so an explicitly persisted selection must survive
 // reloads instead of silently reverting to All Workflows.
 describe("resolveDesiredWorkflowId — hidden workflow selection", () => {
   const HIDDEN_WORKFLOW_ID = "wf-hidden";

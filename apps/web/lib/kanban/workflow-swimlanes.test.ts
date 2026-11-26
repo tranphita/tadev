@@ -5,7 +5,7 @@ import {
   selectVisibleWorkflows,
 } from "./workflow-swimlanes";
 
-const IMPROVE_WORKFLOW_NAME = "Improve Kandev";
+const IMPROVE_WORKFLOW_NAME = "Improve Tadev";
 
 describe("selectWorkflowSwimlanes — hidden workflow filter resolution", () => {
   const workflows = [
@@ -54,7 +54,7 @@ describe("selectMobileNavigatorWorkflows — mobile board navigator options", ()
   const workflows = [
     { id: "dev", name: "Development", hidden: false },
     { id: "improve", name: IMPROVE_WORKFLOW_NAME, hidden: true },
-    { id: "report", name: "Report Kandev Issue", hidden: true },
+    { id: "report", name: "Report Tadev Issue", hidden: true },
   ];
   const visibleOrdered = [{ id: "dev", name: "Development", hidden: false }];
   const noTasks = () => [];

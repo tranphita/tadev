@@ -63,7 +63,7 @@ describe("WorkflowExportDialog clipboard feedback", () => {
   // @covers AC-UI-CLIPBOARD-FEEDBACK-001.1, AC-UI-CLIPBOARD-FEEDBACK-001.7
   it.each([
     ["en", "Copy", "Copied"],
-    ["pt-pt", "Copiar", "Copiado"],
+    ["vi", "Sao chép", "Đã sao chép"],
   ])(
     "keeps real localized feedback after copying a second export (%s)",
     async (locale, copyLabel, copiedLabel) => {

@@ -129,7 +129,7 @@ describe("UpdateAvailableToastBridge", () => {
     mocks.state.updateAvailableNotification = {
       occurrence_id: "release-1",
       version: "1.0.0",
-      title: "Kandev update available",
+      title: "Tadev update available",
       body: "A new release is available.",
     };
     render(<UpdateAvailableToastBridge />);

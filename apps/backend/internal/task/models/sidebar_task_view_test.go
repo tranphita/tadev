@@ -17,10 +17,10 @@ func TestSidebarTaskViewQueryValidation(t *testing.T) {
 	if err := valid.Validate(); err != nil {
 		t.Fatalf("valid query rejected: %v", err)
 	}
-	korean := valid
-	korean.Locale = "ko"
-	if err := korean.Validate(); err != nil {
-		t.Fatalf("korean query rejected: %v", err)
+	vietnamese := valid
+	vietnamese.Locale = "vi"
+	if err := vietnamese.Validate(); err != nil {
+		t.Fatalf("vietnamese query rejected: %v", err)
 	}
 	for _, direction := range []string{"asc", "desc"} {
 		runningFirst := valid
@@ -62,6 +62,7 @@ func TestSidebarTaskViewQueryValidation(t *testing.T) {
 			return q
 		}()},
 		{name: "invalid locale", query: func() SidebarTaskViewQuery { q := valid; q.Locale = "xx"; return q }()},
+		{name: "unshipped locale", query: func() SidebarTaskViewQuery { q := valid; q.Locale = "ko"; return q }()},
 		{name: "too many clauses", query: func() SidebarTaskViewQuery {
 			q := valid
 			q.Filters = make([]SidebarTaskViewClause, MaxSidebarViewClauses+1)

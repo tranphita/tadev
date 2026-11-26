@@ -284,14 +284,14 @@ describe("FolderPicker navigation", () => {
       .mockResolvedValueOnce(
         listing(VIRTUAL_ROOT, false, [{ name: DRIVE_E_ROOT, path: DRIVE_E_ROOT }]),
       )
-      .mockResolvedValueOnce(listing("E:\\Projects\\Kandev", true))
+      .mockResolvedValueOnce(listing("E:\\Projects\\Tadev", true))
       .mockResolvedValueOnce(listing(VIRTUAL_ROOT, false));
 
     renderPicker(<FolderPicker value="" onChange={vi.fn()} />);
     fireEvent.click(screen.getByTestId(TRIGGER_TEST_ID));
     fireEvent.click(await screen.findByRole(BUTTON_ROLE, { name: DRIVE_E_ROOT }));
 
-    await screen.findByRole(BUTTON_ROLE, { name: "Kandev" });
+    await screen.findByRole(BUTTON_ROLE, { name: "Tadev" });
     expect(screen.getByRole(BUTTON_ROLE, { name: VIRTUAL_ROOT })).toBeTruthy();
     expect(screen.getByRole(BUTTON_ROLE, { name: DRIVE_E_ROOT })).toBeTruthy();
     expect(screen.getByRole(BUTTON_ROLE, { name: "Projects" })).toBeTruthy();

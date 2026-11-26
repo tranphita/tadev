@@ -173,10 +173,10 @@ test("configured integrations collapse and retain navigation", async ({ testPage
 test("translated quick actions fit their phone targets", async ({ testPage }) => {
   await testPage.goto("/");
   await testPage.evaluate(() => {
-    document.cookie = "kandev_locale=pt-pt; path=/; SameSite=Lax";
+    document.cookie = "kandev_locale=vi; path=/; SameSite=Lax";
   });
   await testPage.reload();
-  await expect(testPage.locator("html")).toHaveAttribute("lang", "pt-pt");
+  await expect(testPage.locator("html")).toHaveAttribute("lang", "vi");
   await testPage.getByTestId("app-nav-trigger").tap();
   for (const width of [393, 767]) {
     await testPage.setViewportSize({ width, height: 851 });
@@ -191,7 +191,7 @@ test("translated quick actions fit their phone targets", async ({ testPage }) =>
       ).toBe(true);
       await expectTouchControl(button);
     }
-    await testPage.screenshot({ path: test.info().outputPath(`quick-actions-pt-${width}.png`) });
+    await testPage.screenshot({ path: test.info().outputPath(`quick-actions-vi-${width}.png`) });
   }
 });
 

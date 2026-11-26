@@ -11,10 +11,10 @@ export async function localizedReleaseNotice(
   baseURL: string,
   capture?: PrAssetCapture,
 ) {
-  await page.context().addCookies([{ name: "kandev_locale", value: "pt-pt", url: baseURL }]);
+  await page.context().addCookies([{ name: "kandev_locale", value: "vi", url: baseURL }]);
   const runtime = await installRuntimeUpdateFixture(page);
   await page.goto("/settings/preferences/appearance");
-  await expect(page.locator("html")).toHaveAttribute("lang", "pt-pt");
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
   await runtime.emit("system.update_available", {
     occurrence_id: "release-localized-v99.0.1",
     version: "v99.0.1",
@@ -23,9 +23,9 @@ export async function localizedReleaseNotice(
   });
   const toast = page.getByTestId("toast-message").filter({ hasText: "v99.0.1" });
   await expect(toast).toHaveCount(1);
-  await expect(toast).toContainText("Atualização do Kandev disponível");
+  await expect(toast).toContainText("Đã có bản cập nhật Tadev");
   await expect(toast).toContainText(
-    "O Kandev v99.0.1 está disponível. Abra Definições > Sistema > Atualizações para o rever.",
+    "Đã có Tadev v99.0.1. Mở Cài đặt > Hệ thống > Cập nhật để xem.",
   );
   await waitForFiniteAnimations(toast);
   const box = await toast.boundingBox();

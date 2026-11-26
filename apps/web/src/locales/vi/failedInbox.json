@@ -1,0 +1,18 @@
+{
+  "tabLabel": "Thất bại",
+  "openTask": "Mở task",
+  "reasonUnknown": "Không ghi nhận lý do thất bại.",
+  "unknownFailureTime": "Không rõ thời điểm thất bại",
+  "originAgentCreated": "Do agent tạo",
+  "originRoutine": "Do routine tạo",
+  "originOnboarding": "Được tạo trong quá trình làm quen",
+  "originAutomationRun": "Lần chạy tự động hóa",
+  "originAutomationTask": "Do tự động hóa tạo",
+  "originGeneric": "Tự động",
+  "emptyTitle": "Không có gì thất bại trong {{workspace}}.",
+  "emptyTitleUnnamedWorkspace": "Không có gì thất bại trong workspace này.",
+  "emptyDescription": "Các task thất bại hiển thị ở đây để phân loại xử lý. Chúng không bao giờ được tính vào tổng số trên thanh bên.",
+  "errorTitle": "Không thể tải các task thất bại",
+  "errorDescription": "Không thể tải các task thất bại. Tadev sẽ tự động thử lại.",
+  "truncatedNotice": "Đang hiển thị các task thất bại đầu tiên. Vẫn còn task khác đang chờ."
+}

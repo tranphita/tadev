@@ -51,12 +51,12 @@ describe("walkthrough generation time", () => {
   it("reformats the same instant after a language change", async () => {
     render(<WalkthroughGenerationTime updatedAt={SAVED_AT} />);
     await act(async () => {
-      await activateLocale("pt-pt");
+      await activateLocale("vi");
     });
-    const time = screen.getByText(/Gerado/);
+    const time = screen.getByText(/Tạo lúc/);
     expect(time.getAttribute("datetime")).toBe(SAVED_AT);
-    expect(time.textContent).toBe(`Gerado em ${expectedDate(SAVED_AT, "pt-pt")}`);
-    expect(time.getAttribute("title")).toBe(`Gerado em ${expectedDate(SAVED_AT, "pt-pt", true)}`);
+    expect(time.textContent).toBe(`Tạo lúc ${expectedDate(SAVED_AT, "vi")}`);
+    expect(time.getAttribute("title")).toBe(`Tạo lúc ${expectedDate(SAVED_AT, "vi", true)}`);
   });
 
   // @covers AC-TASKS-WALKTHROUGH-TIME-001.5

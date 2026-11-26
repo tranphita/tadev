@@ -57,11 +57,11 @@ describe("GitHub App onboarding model", () => {
     const submit = vi
       .spyOn(HTMLFormElement.prototype, "submit")
       .mockImplementation(() => undefined);
-    submitManifestToGitHub("https://github.com/settings/apps/new", { name: "Kandev" });
+    submitManifestToGitHub("https://github.com/settings/apps/new", { name: "Tadev" });
     const form = document.body.querySelector("form");
     expect(form?.method).toBe("POST");
     expect(form?.action).toBe("https://github.com/settings/apps/new");
-    expect(form?.querySelector("input")?.value).toBe('{"name":"Kandev"}');
+    expect(form?.querySelector("input")?.value).toBe('{"name":"Tadev"}');
     submit.mockRestore();
     form?.remove();
   });

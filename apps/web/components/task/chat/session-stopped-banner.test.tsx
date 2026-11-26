@@ -59,7 +59,7 @@ vi.mock("react-i18next", () => ({
         "task:newAgent": "New Agent",
         "task:agentHasStopped": "This agent has stopped.",
         "task:durableDeliveryUncertain":
-          "The connection was interrupted. Kandev cannot confirm whether the agent processed your message.",
+          "The connection was interrupted. Tadev cannot confirm whether the agent processed your message.",
         "task:durableDeliveryReconnecting":
           "Reconnecting to the agent. Your prompt will not be sent again.",
         "task:deliveryStopOutcomeUnconfirmed":
@@ -248,7 +248,7 @@ describe("SessionStoppedBanner delivery recovery", () => {
 
     expect(
       screen.getByText(
-        "The connection was interrupted. Kandev cannot confirm whether the agent processed your message.",
+        "The connection was interrupted. Tadev cannot confirm whether the agent processed your message.",
       ),
     ).toBeTruthy();
     expect(screen.queryByTestId(RESUME_BUTTON_TEST_ID)).toBeNull();

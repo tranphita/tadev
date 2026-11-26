@@ -1,18 +1,12 @@
 import enCanvases from "@/src/locales/en/canvases.json";
 import pseudoCanvases from "@/src/locales/pseudo/canvases.json";
-import ptCanvases from "@/src/locales/pt-pt/canvases.json";
-import zhCnCanvases from "@/src/locales/zh-cn/canvases.json";
-import zhHkCanvases from "@/src/locales/zh-hk/canvases.json";
-import zhTwCanvases from "@/src/locales/zh-tw/canvases.json";
+import viCanvases from "@/src/locales/vi/canvases.json";
 import { buildCanvasCreateTaskPrompt, CANVAS_CREATE_PROMPT_REFERENCE } from "./canvas-task-prompt";
 import { describe, expect, it } from "vitest";
 
 const canvasCatalogs = {
   en: enCanvases,
-  "pt-pt": ptCanvases,
-  "zh-cn": zhCnCanvases,
-  "zh-hk": zhHkCanvases,
-  "zh-tw": zhTwCanvases,
+  vi: viCanvases,
   pseudo: pseudoCanvases,
 };
 
@@ -37,10 +31,10 @@ describe("canvas creation task preset", () => {
 
   it("keeps the English goal editable while leaving authoring instructions to the saved prompt", () => {
     expect(enCanvases.createCanvasTaskPrompt).toBe(
-      "Create a new Kandev canvas with a coordinator view that lists the existing tasks.",
+      "Create a new Tadev canvas with a coordinator view that lists the existing tasks.",
     );
     expect(buildCanvasCreateTaskPrompt(enCanvases.createCanvasTaskPrompt)).toBe(
-      "Create a new Kandev canvas with a coordinator view that lists the existing tasks.\n\n@create-canvas",
+      "Create a new Tadev canvas with a coordinator view that lists the existing tasks.\n\n@create-canvas",
     );
   });
 });

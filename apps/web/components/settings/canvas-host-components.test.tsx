@@ -38,7 +38,7 @@ const COPY: Record<string, string> = {
   "canvases:runtimeFailedDocumentErrorDescription":
     "The canvas application failed to load. Try again or contact the canvas author.",
   "canvases:runtimeFailedContextUnavailableDescription":
-    "The canvas application could not reach the Kandev runtime. Try again or contact the canvas author.",
+    "The canvas application could not reach the Tadev runtime. Try again or contact the canvas author.",
   "canvases:runtimeFailedTimeoutDescription":
     "The canvas application did not start in time. Try again.",
   "canvases:retry": "Try again",
@@ -258,7 +258,7 @@ describe("canvas host chrome", () => {
       ],
       [
         "context_unavailable",
-        "The canvas application could not reach the Kandev runtime. Try again or contact the canvas author.",
+        "The canvas application could not reach the Tadev runtime. Try again or contact the canvas author.",
       ],
       ["timeout", "The canvas application did not start in time. Try again."],
     ] as const;

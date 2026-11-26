@@ -71,7 +71,7 @@ export function AppSidebarHeader({
               <span className="text-base font-bold tracking-tight">K</span>
             </Link>
           </TooltipTrigger>
-          <TooltipContent side="right">Kandev</TooltipContent>
+          <TooltipContent side="right">Tadev</TooltipContent>
         </Tooltip>
         <Tooltip>
           <TooltipTrigger asChild>
@@ -109,7 +109,7 @@ export function AppSidebarHeader({
           "text-foreground hover:text-foreground/80 transition-colors",
         )}
       >
-        Kandev
+        Tadev
       </Link>
       <span aria-hidden className="shrink-0 select-none text-muted-foreground/30">
         /

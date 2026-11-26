@@ -372,7 +372,7 @@ describe("useAgentUpdateDialogState approval", () => {
     expect(onUpdate).toHaveBeenLastCalledWith(AGENT_NAME, "0.61.0");
   });
 
-  it("previews and approves the Kandev default through structural arguments", async () => {
+  it("previews and approves the Tadev default through structural arguments", async () => {
     const defaultPreview: AgentUpdatePreview = {
       ...FIRST_PREVIEW,
       default_version: "0.61.0",

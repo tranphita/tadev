@@ -39,9 +39,9 @@ it("updates Back with the active locale without reopening", async () => {
   const back = screen.getByRole("button", { name: "Back" });
   try {
     await act(async () => {
-      await i18n.changeLanguage("pt-pt");
+      await i18n.changeLanguage("vi");
     });
-    expect(screen.getByRole("button", { name: "Voltar" })).toBe(back);
+    expect(screen.getByRole("button", { name: "Quay lại" })).toBe(back);
   } finally {
     await act(async () => {
       await i18n.changeLanguage("en");

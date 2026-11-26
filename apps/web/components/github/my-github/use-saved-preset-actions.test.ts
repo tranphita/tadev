@@ -23,7 +23,7 @@ const SECOND_WORKSPACE_ID = "workspace-2";
 const savedPreset: SavedPreset = {
   id: "saved-1",
   kind: "issue",
-  label: "Assigned in Kandev",
+  label: "Assigned in Tadev",
   customQuery: QUERY,
   repoFilter: REPO,
   createdAt: "2026-07-17T00:00:00Z",
@@ -298,13 +298,13 @@ describe("useSavedPresetActions save actions", () => {
       markSearchInteracted,
     } = renderActions({ selection: { kind: "issue", source: "preset", id: "assigned" } }, store);
 
-    await act(async () => result.current.onConfirmSave("Assigned in Kandev", REPO));
+    await act(async () => result.current.onConfirmSave("Assigned in Tadev", REPO));
 
     expect(useSavedPresets).not.toHaveBeenCalled();
     expect(markSearchInteracted).toHaveBeenCalledOnce();
     expect(save).toHaveBeenCalledWith({
       kind: "issue",
-      label: "Assigned in Kandev",
+      label: "Assigned in Tadev",
       customQuery: QUERY,
       repoFilter: REPO,
     });

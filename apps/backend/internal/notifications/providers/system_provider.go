@@ -264,18 +264,8 @@ func localizedSystemMessage(cfg systemConfig, message Message) (string, string) 
 	}
 	count := len(message.RuntimeUpdates)
 	switch systemMessageLanguage(cfg.Locale) {
-	case "pt":
-		return fmt.Sprintf("%d atualizações de runtime de agentes disponíveis", count), "Reveja as versões de runtime em Definições > Agentes."
-	case "zh-cn":
-		return fmt.Sprintf("有 %d 个代理运行时更新可用", count), "请在“设置”>“代理”中查看运行时版本。"
-	case "zh-hk":
-		return fmt.Sprintf("有 %d 個代理執行環境更新可用", count), "請前往「設定」>「代理」查看執行環境版本。"
-	case "zh-tw":
-		return fmt.Sprintf("有 %d 個代理執行環境更新可用", count), "請前往「設定」>「代理」檢視執行環境版本。"
-	case "ja":
-		return fmt.Sprintf("エージェントランタイムの更新が%d件あります", count), "設定 > エージェントでランタイムのバージョンを確認してください。"
-	case "ko":
-		return fmt.Sprintf("에이전트 런타임 업데이트 %d개를 사용할 수 있습니다", count), "설정 > 에이전트에서 런타임 버전을 확인하세요."
+	case "vi":
+		return fmt.Sprintf("Có %d bản cập nhật runtime cho agent", count), "Xem lại phiên bản runtime trong Cài đặt > Agent."
 	default:
 		return message.Title, message.Body
 	}
@@ -287,24 +277,8 @@ func systemMessageLanguage(locale string) string {
 	value = strings.SplitN(value, "@", 2)[0]
 	value = strings.ReplaceAll(value, "_", "-")
 	switch {
-	case strings.HasPrefix(value, "pt"):
-		return "pt"
-	case value == "zh",
-		strings.HasPrefix(value, "zh-cn"),
-		strings.HasPrefix(value, "zh-sg"),
-		strings.HasPrefix(value, "zh-hans"):
-		return "zh-cn"
-	case strings.HasPrefix(value, "zh-hk"),
-		strings.HasPrefix(value, "zh-mo"),
-		strings.HasPrefix(value, "zh-hant-hk"),
-		strings.HasPrefix(value, "zh-hant-mo"):
-		return "zh-hk"
-	case strings.HasPrefix(value, "zh-tw"), strings.HasPrefix(value, "zh-hant"):
-		return "zh-tw"
-	case strings.HasPrefix(value, "ja"):
-		return "ja"
-	case strings.HasPrefix(value, "ko"):
-		return "ko"
+	case strings.HasPrefix(value, "vi"):
+		return "vi"
 	default:
 		return "en"
 	}

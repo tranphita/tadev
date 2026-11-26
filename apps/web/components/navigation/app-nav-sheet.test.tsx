@@ -429,7 +429,7 @@ describe("AppNavSections", () => {
   });
 
   it.each([
-    ["unstable", "Connection unstable. Reconnecting to Kandev."],
+    ["unstable", "Connection unstable. Reconnecting to Tadev."],
     ["lost", "Connection lost for at least 10 seconds. Live updates may be stale."],
   ] as const)("keeps Status in the button's accessible name while %s", (severity, description) => {
     statusSeverity = severity;

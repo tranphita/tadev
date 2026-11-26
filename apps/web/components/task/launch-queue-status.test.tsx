@@ -20,15 +20,15 @@ vi.mock("react-i18next", () => ({
         "task:launchQueueConfigureCapacity": "Configure global session limit",
         "task:launchQueueOwnershipUnavailable": "Launch ownership is unavailable.",
         "task:launchQueueReplayError":
-          "Kandev could not start the queued session. It will retry automatically.",
-        "task:launchQueueReplayErrorStopped": "Kandev could not start the queued session.",
+          "Tadev could not start the queued session. It will retry automatically.",
+        "task:launchQueueReplayErrorStopped": "Tadev could not start the queued session.",
         "task:launchQueueCapacity": `${values.inUse ?? ""} of ${values.limit ?? ""} sessions in use. Checked ${values.checkedAt ?? ""}.`,
         "task:launchQueueCapacityStale": `${values.inUse ?? ""} of ${values.limit ?? ""} sessions in use. Capacity data is stale. Last checked ${values.checkedAt ?? ""}.`,
         "task:launchQueueCapacityDisconnected": `${values.inUse ?? ""} of ${values.limit ?? ""} sessions in use. Capacity connection is unavailable. Last checked ${values.checkedAt ?? ""}.`,
         "task:launchQueueCapacityUnavailable": "Capacity is unavailable.",
         "task:launchQueueCapacityUnavailableStopped": "Capacity information is unavailable.",
         "task:launchQueueSince": `Queued since ${values.time ?? ""}.`,
-        "task:launchQueueAutomaticRetry": "Kandev will retry automatically.",
+        "task:launchQueueAutomaticRetry": "Tadev will retry automatically.",
         "task:launchQueueRetryPending": "Retry pending.",
         "task:launchQueueRetryStopped": "Automatic retry stopped.",
         "task:launchQueueUnknownDestination": "the queued session",
@@ -166,7 +166,7 @@ describe("LaunchQueueStatus retry copy", () => {
   it("does not promise a retry when the queue has stopped retrying", () => {
     render(<LaunchQueueStatus queue={QUEUE_STOPPED_REPLAY} />);
 
-    expect(screen.getByText("Kandev could not start the queued session.")).toBeTruthy();
+    expect(screen.getByText("Tadev could not start the queued session.")).toBeTruthy();
     expect(screen.getByText("Automatic retry stopped.")).toBeTruthy();
     expect(screen.queryByText(/will retry/)).toBeNull();
     expect(screen.queryByTestId("launch-queue-session-capacity-link")).toBeNull();

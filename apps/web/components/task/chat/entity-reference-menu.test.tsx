@@ -40,7 +40,7 @@ const kandevTaskGroup: EntityReferenceSearchGroup = {
   source: "kandev_tasks",
   provider: "kandev",
   kind: "task",
-  display_name: "Kandev tasks",
+  display_name: "Tadev tasks",
   kind_label: "Task",
   status: "ok",
   results: [
@@ -211,7 +211,7 @@ describe("EntityReferenceMenu", () => {
     ).toEqual([unavailableSearchGroups[2]]);
   });
 
-  it("keeps Kandev tasks out of # work item search", () => {
+  it("keeps Tadev tasks out of # work item search", () => {
     expect(entityReferenceMenus.visibleEntityReferenceGroups([kandevTaskGroup])).toEqual([]);
 
     const selectableEntityReferences = (entityReferenceMenus as Record<string, unknown>)

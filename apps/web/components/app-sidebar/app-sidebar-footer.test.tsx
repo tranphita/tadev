@@ -420,7 +420,7 @@ describe("AppSidebarFooter connection fallback", () => {
 
     const warning = screen.getByTestId("sidebar-connection-warning");
     expect(warning.getAttribute(ARIA_LABEL_ATTRIBUTE)).toBe(
-      "Connection unstable. Reconnecting to Kandev.",
+      "Connection unstable. Reconnecting to Tadev.",
     );
     expect(warning.getAttribute("data-connection-severity")).toBe("unstable");
     expect(warning.closest('[data-testid="sidebar-footer"]')).not.toBeNull();
@@ -504,7 +504,7 @@ describe("AppSidebarFooter utilities menu", () => {
   beforeEach(resetFooterState);
   afterEach(cleanup);
 
-  it("keeps Improve Kandev in the menu while Stats stays in the footer", () => {
+  it("keeps Improve Tadev in the menu while Stats stays in the footer", () => {
     renderFooter();
     expect(screen.getByTestId(OVERFLOW_TRIGGER_TEST_ID).getAttribute(ARIA_LABEL_ATTRIBUTE)).toBe(
       t("common:showMoreActions"),

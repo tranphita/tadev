@@ -14,9 +14,9 @@ import {
  */
 describe("connectionStatusDetails", () => {
   it.each([
-    ["connected", "Connected", "Connected to Kandev"],
-    ["connecting", "Connecting", "Connecting to Kandev"],
-    ["reconnecting", "Reconnecting", "Reconnecting to Kandev"],
+    ["connected", "Connected", "Connected to Tadev"],
+    ["connecting", "Connecting", "Connecting to Tadev"],
+    ["reconnecting", "Reconnecting", "Reconnecting to Tadev"],
     ["disconnected", "Offline", "Connection unavailable"],
     ["error", "Connection error", "Connection error: socket closed"],
   ] as const)("maps %s to accessible connection details", (status, label, description) => {
@@ -44,7 +44,7 @@ describe("connectionStatusDetails", () => {
     [
       "unstable",
       "Connection unstable",
-      "Connection unstable. Reconnecting to Kandev.",
+      "Connection unstable. Reconnecting to Tadev.",
       "bg-amber-500",
     ],
     [

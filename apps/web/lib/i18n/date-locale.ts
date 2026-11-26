@@ -13,7 +13,7 @@ import { DEFAULT_LOCALE, i18n, normalizeLocale, type SupportedLocale } from "./i
  * ago", "3 days ago"). Those words live in date-fns' own locale objects, so
  * they translate only if the formatter is handed a `Locale`; with none it
  * silently resolves `defaultLocale` and renders English — which is how a
- * pt-PT user ended up reading "about 1 hour ago" inside Portuguese prose.
+ * Vietnamese user would read "about 1 hour ago" inside Vietnamese prose.
  *
  * Kept out of `./index` on purpose. `./index` is on the critical boot path and
  * is edited often; this module is imported only by the handful of surfaces
@@ -25,7 +25,7 @@ import { DEFAULT_LOCALE, i18n, normalizeLocale, type SupportedLocale } from "./i
  *
  * `en` and `pseudo` resolve to `enUS` statically, which costs no bundle bytes:
  * date-fns ships `enUS` as its own `defaultLocale`, so it is already present in
- * any chunk that calls a formatter. The other two are loaded on demand — they
+ * any chunk that calls a formatter. The others are loaded on demand — they
  * are not tiny, and eagerly importing them would undo the initial-bundle work
  * happening in parallel on the catalog loader.
  *
@@ -36,12 +36,7 @@ import { DEFAULT_LOCALE, i18n, normalizeLocale, type SupportedLocale } from "./i
  * strings rather than our catalog.
  */
 const LAZY_LOCALES: Partial<Record<SupportedLocale, () => Promise<Locale>>> = {
-  "pt-pt": () => import("date-fns/locale/pt").then((m) => m.pt),
-  "zh-cn": () => import("date-fns/locale/zh-CN").then((m) => m.zhCN),
-  "zh-tw": () => import("date-fns/locale/zh-TW").then((m) => m.zhTW),
-  "zh-hk": () => import("date-fns/locale/zh-HK").then((m) => m.zhHK),
-  ja: () => import("date-fns/locale/ja").then((m) => m.ja),
-  ko: () => import("date-fns/locale/ko").then((m) => m.ko),
+  vi: () => import("date-fns/locale/vi").then((m) => m.vi),
 };
 
 const loaded = new Map<SupportedLocale, Locale>([

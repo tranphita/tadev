@@ -61,9 +61,8 @@ function normalizeCatalogs(
 ): Map<string, Record<string, string>> {
   const normalizedCatalogs = new Map<string, Record<string, string>>();
   for (const [locale, catalog] of Object.entries(catalogs)) {
-    if (!(SUPPORTED_LOCALES as readonly string[]).includes(locale)) {
-      throw new Error(`[plugins] unsupported translation locale "${locale}"`);
-    }
+    // Plugins may ship catalogs for languages this host does not offer; skip them.
+    if (!(SUPPORTED_LOCALES as readonly string[]).includes(locale)) continue;
     const entries = Object.entries(catalog);
     if (entries.length > MAX_MESSAGES_PER_LOCALE) {
       throw new Error(`[plugins] translation catalog "${locale}" is too large`);

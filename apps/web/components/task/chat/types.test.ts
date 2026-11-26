@@ -27,7 +27,7 @@ function toolCall(rawName: string, field: "tool_name" | "title" | "content" = "t
   };
 }
 
-describe("historical Kandev provider fallback", () => {
+describe("historical Tadev provider fallback", () => {
   it.each([
     "kandev",
     "kandev-configuration",
@@ -112,7 +112,7 @@ describe("kandevToolStemOf", () => {
     expect(isRichOutputMessage(message)).toBe(true);
   });
 
-  it("rejects a Kandev title for a foreign persisted provider", () => {
+  it("rejects a Tadev title for a foreign persisted provider", () => {
     const message = toolCall("kandev: show_rich_output_kandev");
     const metadata = message.metadata as ToolCallMetadata;
     metadata.normalized!.generic!.input = {
@@ -149,7 +149,7 @@ describe("kandevToolStemOf", () => {
 });
 
 describe("isRichOutputMessage", () => {
-  it("matches only the exact Kandev rich-output tool call", () => {
+  it("matches only the exact Tadev rich-output tool call", () => {
     expect(isRichOutputMessage(toolCall("mcp__kandev__show_rich_output_kandev"))).toBe(true);
     expect(isRichOutputMessage(toolCall("kandev/show_rich_output_kandev"))).toBe(true);
     expect(isRichOutputMessage(toolCall("kandev: show_rich_output_kandev"))).toBe(true);

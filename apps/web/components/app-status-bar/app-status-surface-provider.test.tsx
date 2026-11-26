@@ -176,7 +176,7 @@ describe("AppStatusSurfaceProvider", () => {
       "true",
     );
     expect(screen.getByTestId(STATUS_DRAWER_TRIGGER_TEST_ID).getAttribute("aria-label")).toBe(
-      "Connection unstable. Reconnecting to Kandev.",
+      "Connection unstable. Reconnecting to Tadev.",
     );
 
     fireEvent.click(screen.getByTestId(STATUS_DRAWER_TRIGGER_TEST_ID));

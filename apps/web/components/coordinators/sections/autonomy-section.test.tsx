@@ -336,9 +336,9 @@ describe("AutonomySection - spend and containment", () => {
     const auth = screen.getByTestId("containment-auth_enabled");
     expect(auth.getAttribute("data-met")).toBe("false");
     expect(auth.querySelector("code")?.textContent).toBe("disabled");
-    expect(auth.textContent).toContain("Turn on Kandev authentication");
+    expect(auth.textContent).toContain("Turn on Tadev authentication");
     const tools = screen.getByTestId("containment-no_extra_tools");
-    expect(tools.textContent).toContain("Kandev could not read this setting");
+    expect(tools.textContent).toContain("Tadev could not read this setting");
     expect(tools.querySelector("code")).toBeNull();
   });
 });

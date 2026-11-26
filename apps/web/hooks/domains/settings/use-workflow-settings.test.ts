@@ -480,13 +480,13 @@ describe("useWorkflowSettings — cross-tab field sync (absent-vs-empty normaliz
 
 describe("useWorkflowSettings visibility", () => {
   it("excludes hidden system workflows from the settings list", () => {
-    // System workflows like "Improve Kandev" live in the global store with
+    // System workflows like "Improve Tadev" live in the global store with
     // hidden=true so the kanban can resolve task references, but they must
     // never appear in the management UI.
     const HIDDEN_SYSTEM: StoreWorkflow = {
       id: "wf-improve-kandev",
       workspaceId: "ws-b",
-      name: "Improve Kandev",
+      name: "Improve Tadev",
       hidden: true,
     };
     setStore([STORE_B1, HIDDEN_SYSTEM]);

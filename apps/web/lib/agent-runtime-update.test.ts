@@ -189,16 +189,13 @@ describe("missing current version under a non-English locale", () => {
     installInFlight: false,
   };
 
-  it.each(["en", "pt-pt", "zh-cn", "zh-tw", "zh-hk", "pseudo"])(
-    "stays un-approvable in %s",
-    async (locale) => {
-      await i18n.changeLanguage(locale);
+  it.each(["en", "vi", "pseudo"])("stays un-approvable in %s", async (locale) => {
+    await i18n.changeLanguage(locale);
 
-      const pair = resolveRuntimeVersionPair(preview({ current_version: "" }));
-      expect(pair.hasCurrentVersion).toBe(false);
-      expect(canApproveAgentRuntimeUpdate(missing)).toBe(false);
-    },
-  );
+    const pair = resolveRuntimeVersionPair(preview({ current_version: "" }));
+    expect(pair.hasCurrentVersion).toBe(false);
+    expect(canApproveAgentRuntimeUpdate(missing)).toBe(false);
+  });
 
   it("still shows a localized placeholder to the user", async () => {
     await i18n.changeLanguage("pseudo");
@@ -209,7 +206,7 @@ describe("missing current version under a non-English locale", () => {
   });
 
   it("does not treat a localized placeholder as matching a target version", async () => {
-    await i18n.changeLanguage("pt-pt");
+    await i18n.changeLanguage("vi");
     const pair = resolveRuntimeVersionPair(
       preview({ current_version: "", target_version: "0.63.0" }),
     );

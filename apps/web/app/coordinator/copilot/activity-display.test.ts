@@ -215,7 +215,7 @@ describe("deriveStatusLine", () => {
   it("is absent when nothing runs", () => {
     expect(deriveStatusLine([], idle)).toBeNull();
   });
-  it("names the latest running Kandev tool, falling back to Working", () => {
+  it("names the latest running Tadev tool, falling back to Working", () => {
     const done = tool("t", "list_workflows", "complete");
     const live = tool("t", "list_tasks", "running");
     expect(deriveStatusLine([done, live], running)?.verbKey).toBe(

@@ -98,7 +98,7 @@ describe.each([false, true])("Tasks page deletion (mobile=%s)", (isMobile) => {
       expect(toast).toHaveBeenCalledWith({
         title: "Task deleted. Cleanup pending.",
         description:
-          "Files that cannot be safely removed remain protected. Kandev will retry cleanup.",
+          "Files that cannot be safely removed remain protected. Tadev will retry cleanup.",
       }),
     );
     expect(deleteTask).toHaveBeenCalledWith("damaged-task", {

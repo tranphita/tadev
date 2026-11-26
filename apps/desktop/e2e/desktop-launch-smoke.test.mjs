@@ -39,7 +39,7 @@ const tauriConfigPath = resolve(desktopRoot, "src-tauri/tauri.conf.json");
 const startupCapabilityPath = resolve(desktopRoot, "src-tauri/capabilities/startup.json");
 const appRequire = createRequire(resolve(repoRoot, "apps/web/package.json"));
 
-const STARTUP_LOCALES = ["en", "pt-pt", "zh-cn", "zh-hk", "zh-tw", "ja"];
+const STARTUP_LOCALES = ["en", "vi"];
 const STARTUP_COPY_KEYS = [
   "loadingTitle",
   "loadingDetail",
@@ -462,7 +462,7 @@ test("first-paint and loaded startup styles use Kandev theme colors and the nine
   assert.equal((html.match(/class="spinner-grid-cube"/g) ?? []).length, 9);
 });
 
-test("startup status and recovery copy exist in all six desktop locales", async () => {
+test("startup status and recovery copy exist in every desktop locale", async () => {
   const dictionaries = await Promise.all(
     STARTUP_LOCALES.map(async (locale) => {
       const source = await readFile(resolve(startupLocalesDir, `${locale}.json`), "utf8");
@@ -532,10 +532,9 @@ test(
       await firstPaintContext.close();
 
       for (const [language, expectedLocale] of [
-        ["zh-Hant-HK", "zh-hk"],
-        ["zh-Hant-MO", "zh-hk"],
-        ["zh-Hant-TW", "zh-tw"],
-        ["zh-Hant", "zh-tw"],
+        ["vi-VN", "vi"],
+        ["vi", "vi"],
+        ["ja-JP", "en"],
       ]) {
         const localeContext = await browser.newContext();
         await localeContext.addInitScript(

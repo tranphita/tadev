@@ -54,7 +54,7 @@ describe("pluginRegistry", () => {
     const listener = vi.fn();
     const unsubscribe = pluginRegistry.subscribe(listener);
     try {
-      await i18n.changeLanguage(originalLocale === "pt-pt" ? "en" : "pt-pt");
+      await i18n.changeLanguage(originalLocale === "vi" ? "en" : "vi");
       expect(listener).toHaveBeenCalled();
     } finally {
       unsubscribe();

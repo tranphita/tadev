@@ -99,7 +99,7 @@ describe("attached unavailable permission feedback", () => {
     expect(screen.queryByTestId(PERMISSION_APPROVE_TEST_ID)).toBeNull();
   });
 
-  it("renders non-actionable feedback on a registered Kandev tool row", () => {
+  it("renders non-actionable feedback on a registered Tadev tool row", () => {
     render(
       <KandevToolMessage
         comment={kandevToolCall({ toolName: "mcp__kandev__list_tasks_kandev" })}

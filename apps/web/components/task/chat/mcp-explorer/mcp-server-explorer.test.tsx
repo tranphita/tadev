@@ -20,7 +20,7 @@ function render(ui: React.ReactNode) {
 }
 
 const testCopy = vi.hoisted(() => ({
-  thirdPartyCatalogUnavailable: "Kandev does not inspect tools from this server.",
+  thirdPartyCatalogUnavailable: "Tadev does not inspect tools from this server.",
 }));
 const MCP_STATUS_TRIGGER_TEST_ID = "mcp-status-trigger";
 const CREATE_TASK_DESCRIPTION = "Create a task";
@@ -55,7 +55,7 @@ vi.mock("react-i18next", () => ({
         "task:mcpStatusActive": "Active",
         "task:mcpStatusDelivered": "Delivered, connection unverified",
         "task:mcpToolCatalog": "Tool catalog",
-        "task:mcpToolCatalogUnavailable": "The Kandev tool catalog is unavailable.",
+        "task:mcpToolCatalogUnavailable": "The Tadev tool catalog is unavailable.",
         "task:mcpThirdPartyCatalogUnavailable": testCopy.thirdPartyCatalogUnavailable,
         "task:mcpToolCount": `Tools: ${values?.count ?? 0}`,
         "task:mcpStoredToolCount": `Showing ${values?.count ?? 0}`,
@@ -343,17 +343,17 @@ describe("MCP server explorer", () => {
 });
 
 describe("MCP explorer catalog states and touch navigation", () => {
-  it("explains an unloaded Kandev catalog", () => {
+  it("explains an unloaded Tadev catalog", () => {
     renderOpenExplorer([{ name: "kandev", source: "kandev", status: "unknown" }]);
     expect(screen.getByText("The tool catalog is not loaded yet.")).toBeTruthy();
   });
 
-  it("explains an unavailable Kandev catalog", () => {
+  it("explains an unavailable Tadev catalog", () => {
     renderOpenExplorer([{ name: "kandev", source: "kandev", status: "failed" }]);
-    expect(screen.getByText("The Kandev tool catalog is unavailable.")).toBeTruthy();
+    expect(screen.getByText("The Tadev tool catalog is unavailable.")).toBeTruthy();
   });
 
-  it("explains an empty Kandev catalog", () => {
+  it("explains an empty Tadev catalog", () => {
     renderOpenExplorer([
       {
         name: "kandev",
@@ -367,7 +367,7 @@ describe("MCP explorer catalog states and touch navigation", () => {
     expect(screen.getByText("No tools were reported.")).toBeTruthy();
   });
 
-  it("explains a truncated Kandev catalog", () => {
+  it("explains a truncated Tadev catalog", () => {
     renderOpenExplorer([
       {
         name: "kandev",

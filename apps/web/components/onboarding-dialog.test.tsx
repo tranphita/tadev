@@ -202,7 +202,7 @@ describe("OnboardingDialog executor discovery", () => {
     expect(worktree.textContent).toContain("separate Git checkout");
     expect(worktree.textContent).toContain("host account");
     expect(local.textContent).toContain("selected folder");
-    expect(local.textContent).toContain("Kandev host");
+    expect(local.textContent).toContain("Tadev host");
     expect(docker.textContent).toContain("Docker daemon");
     expect(docker.textContent).toContain("mounts");
     expect(docker.textContent).not.toMatch(/full isolation/i);

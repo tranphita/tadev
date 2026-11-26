@@ -11,7 +11,7 @@ describe("UpdateChannelControl reasons under the pseudo-locale", () => {
 
   it.each([
     "Nightly updates require a Kandev-managed npm or npx user service.",
-    "Nightly updates require valid Kandev service metadata.",
+    "Nightly updates require valid Tadev service metadata.",
     "Nightly updates are only available for user services.",
     "This service manager does not support nightly updates.",
     "Nightly updates are only available for npm or npx installations.",

@@ -94,7 +94,7 @@ const ROUTE_COPY: Array<{ route: string; titleKey: string; title: string; descri
     route: "feature-toggles",
     titleKey: "system:navFeatureToggles",
     title: "Feature Toggles",
-    description: "Manage Kandev feature and diagnostic switches.",
+    description: "Manage Tadev feature and diagnostic switches.",
   },
   {
     route: "database",

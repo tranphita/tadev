@@ -397,7 +397,7 @@ describe("createMentionSuggestion", () => {
     expect(dispatch).toHaveBeenCalledWith({ id: "exit" });
   });
 
-  it("keeps Kandev task discovery in the @ menu", async () => {
+  it("keeps Tadev task discovery in the @ menu", async () => {
     const file: MentionItem = {
       id: "src/app.ts",
       kind: "file",

@@ -6,7 +6,7 @@ import type { KandevRestartController } from "@/hooks/domains/system/use-kandev-
 import type { AgentRuntimeRecoveryError } from "@/hooks/domains/system/use-agent-runtime-recovery";
 import { AgentRuntimeUnavailableAlert } from "./agent-runtime-unavailable-alert";
 
-const RESTART_BUTTON_LABEL = "Restart Kandev";
+const RESTART_BUTTON_LABEL = "Restart Tadev";
 
 const restartCapability = vi.hoisted(() => ({
   value: {

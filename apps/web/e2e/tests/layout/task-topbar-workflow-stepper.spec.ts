@@ -82,8 +82,8 @@ test.describe("Compact task topbar workflow stepper", () => {
     const session = new SessionPage(testPage);
     await session.waitForLoad();
 
-    for (const locale of ["en", "pt-pt"] as const) {
-      if (locale === "pt-pt") {
+    for (const locale of ["en", "vi"] as const) {
+      if (locale === "vi") {
         await testPage.evaluate((nextLocale) => {
           document.cookie = `kandev_locale=${nextLocale}; path=/; max-age=31536000; SameSite=Lax`;
         }, locale);

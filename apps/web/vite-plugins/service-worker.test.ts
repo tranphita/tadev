@@ -21,7 +21,7 @@ describe("createOfflineCopyScript", () => {
     expect(script).toContain("kandev_locale");
     expect(script).toContain("offline-description");
     expect(script).toContain("textContent = copy.description");
-    expect(script).toContain('"zh-hk"');
+    expect(script).toContain('"vi"');
   });
 });
 

@@ -117,12 +117,12 @@ test("contains a translated closed notice in a narrow desktop tile", async ({
     await seedThreadPresentation(apiClient, { layout: "columns" });
     await testPage
       .context()
-      .addCookies([{ name: "kandev_locale", value: "pt-pt", url: backend.baseUrl }]);
+      .addCookies([{ name: "kandev_locale", value: "vi", url: backend.baseUrl }]);
     await testPage.setViewportSize({ width: 1440, height: 1000 });
     await testPage.goto(`/threads?taskId=${task.id}`);
     const tile = testPage.getByTestId(`thread-column-${task.id}`);
     const banner = tile.getByTestId("pr-closed-banner");
-    await expect(banner).toContainText("fechado sem integração");
+    await expect(banner).toContainText("đóng mà không merge");
     await setDesktopTileWidth(testPage.getByTestId("threads-board"), tile, 360, 1);
     await expectReadableNotice(banner);
     await expectNoticeTargets(banner, 24);

@@ -57,7 +57,7 @@ describe("buildSaveConfig", () => {
       form({
         remoteCredentials: ["git-auth"],
         configBundleIds: ["codex.settings"],
-        gitUserName: "Kandev Agent",
+        gitUserName: "Tadev Agent",
         gitUserEmail: "agent@kandev.ai",
       }),
       { custom_key: "keep", "workspace.mode": "empty_dir" },
@@ -73,7 +73,7 @@ describe("buildSaveConfig", () => {
       custom_key: "keep",
       remote_credentials: '["git-auth"]',
       agent_config_bundles: '["codex.settings"]',
-      git_user_name: "Kandev Agent",
+      git_user_name: "Tadev Agent",
       git_user_email: "agent@kandev.ai",
       platform: "linux/arm64",
       "workspace.mode": "existing_claim",

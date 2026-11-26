@@ -116,7 +116,7 @@ describe("KandevToolMessage list renderers", () => {
         })}
       />,
     );
-    expect(html).toContain("Kandev: List Workflow Steps");
+    expect(html).toContain("Tadev: List Workflow Steps");
     expect(html).toContain("Backlog");
     expect(html).toContain("Doing");
     expect(html).toContain("2 steps");
@@ -143,7 +143,7 @@ describe("KandevToolMessage list renderers", () => {
         })}
       />,
     );
-    expect(html).toContain("Kandev: List Tasks");
+    expect(html).toContain("Tadev: List Tasks");
     expect(html).toContain(FIX_LOGIN_BUG);
     expect(html).toContain("Add dashboard");
     expect(html).toContain(COMPLETED);
@@ -166,7 +166,7 @@ describe("KandevToolMessage list renderers", () => {
         })}
       />,
     );
-    expect(html).toContain("Kandev: List Workspaces");
+    expect(html).toContain("Tadev: List Workspaces");
     expect(html).toContain("2 workspaces");
     expect(html).toContain("Main");
     expect(html).toContain("Side project");
@@ -185,7 +185,7 @@ describe("KandevToolMessage task renderers", () => {
         })}
       />,
     );
-    expect(html).toContain("Kandev: Create Task");
+    expect(html).toContain("Tadev: Create Task");
     expect(html).toContain(FIX_LOGIN_BUG);
     expect(html).toContain("CREATED");
   });
@@ -200,7 +200,7 @@ describe("KandevToolMessage task renderers", () => {
         })}
       />,
     );
-    expect(html).toContain("Kandev: Update Task");
+    expect(html).toContain("Tadev: Update Task");
     expect(html).toContain(`state=${COMPLETED}`);
   });
 });
@@ -222,7 +222,7 @@ describe("KandevToolMessage document & question renderers", () => {
         })}
       />,
     );
-    expect(html).toContain("Kandev: Get Task Plan");
+    expect(html).toContain("Tadev: Get Task Plan");
     expect(html).toContain("Migration plan");
     // Markdown is rendered through ReactMarkdown so the heading and bold
     // mark up into proper HTML tags rather than raw text.
@@ -252,7 +252,7 @@ describe("KandevToolMessage document & question renderers", () => {
         })}
       />,
     );
-    expect(html).toContain("Kandev: Ask User Question");
+    expect(html).toContain("Tadev: Ask User Question");
     expect(html).toContain("Which database should we use?");
     expect(html).toContain("Postgres");
     expect(html).toContain("SQLite");

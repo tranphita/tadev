@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { IMPROVE_KANDEV_WORKSPACE_NAME } from "@/components/improve-kandev-dialog-model";
 
 /**
- * The Improve Kandev workspace is configuration-immutable, and the only thing
+ * The Improve Tadev workspace is configuration-immutable, and the only thing
  * that switches its Repositories/Workflows tabs into read-only mode is the
  * `isImproveWorkspace` prop these route wrappers pass down. It was dropped once
  * already when the routes moved out of `settings-routes.tsx`, silently
@@ -63,7 +63,7 @@ beforeEach(() => {
 });
 
 describe("WorkspaceRepositoriesRoute", () => {
-  it("marks the Improve Kandev workspace as read-only", async () => {
+  it("marks the Improve Tadev workspace as read-only", async () => {
     mockWorkspace(IMPROVE_KANDEV_WORKSPACE_NAME);
 
     render(<WorkspaceRepositoriesRoute workspaceId="ws-1" />);
@@ -83,7 +83,7 @@ describe("WorkspaceRepositoriesRoute", () => {
 });
 
 describe("WorkspaceWorkflowsRoute", () => {
-  it("marks the Improve Kandev workspace as read-only", async () => {
+  it("marks the Improve Tadev workspace as read-only", async () => {
     mockWorkspace(IMPROVE_KANDEV_WORKSPACE_NAME);
 
     render(<WorkspaceWorkflowsRoute workspaceId="ws-1" />);

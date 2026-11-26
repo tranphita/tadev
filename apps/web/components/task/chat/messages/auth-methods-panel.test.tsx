@@ -15,7 +15,7 @@ describe("authentication method guidance", () => {
     expect(screen.queryByRole("button", { name: "Run in terminal" })).toBeNull();
   });
 
-  it("keeps a structured terminal command copyable without launching the Kandev host shell", () => {
+  it("keeps a structured terminal command copyable without launching the Tadev host shell", () => {
     render(
       <TooltipProvider>
         <AuthMethodsPanel

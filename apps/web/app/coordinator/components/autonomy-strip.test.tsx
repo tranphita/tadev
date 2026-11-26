@@ -165,7 +165,7 @@ describe("AutonomyStrip line 1", () => {
       [
         "containment",
         "no_kandev_credential",
-        "Containment not in place: No Kandev credential in the environment",
+        "Containment not in place: No Tadev credential in the environment",
       ],
     ];
     for (const [reason, detail, text] of cases) {

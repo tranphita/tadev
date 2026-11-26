@@ -346,7 +346,7 @@ it("remeasures rows when width, locale, font, or pointer mode changes and preser
   act(() => pointerMode.dispatchEvent(new Event("change")));
   await waitFor(() => expect(measure.mock.calls.length).toBeGreaterThan(beforePointerChange));
   const beforeLanguageChange = measure.mock.calls.length;
-  document.documentElement.lang = "pt-pt";
+  document.documentElement.lang = "vi";
   await waitFor(() => expect(measure.mock.calls.length).toBeGreaterThan(beforeLanguageChange));
   const beforeFontsChange = measure.mock.calls.length;
   act(() => fontEvents.dispatchEvent(new Event("loadingdone")));

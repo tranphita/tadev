@@ -178,7 +178,7 @@ test.describe("mobile PR CI chip drawer", () => {
     await testPage.setViewportSize({ width: 320, height: 844 });
     await testPage
       .context()
-      .addCookies([{ name: "kandev_locale", value: "pt-pt", url: backend.baseUrl }]);
+      .addCookies([{ name: "kandev_locale", value: "vi", url: backend.baseUrl }]);
     const taskId = await seedTaskWithPR({ apiClient, seedData, title: "Stable mobile PR action" });
     await apiClient.mockGitHubSeedPRFeedback({
       owner: OWNER,
@@ -203,7 +203,7 @@ test.describe("mobile PR CI chip drawer", () => {
       await session.tapPRStatusChip();
       const drawer = session.prStatusChipDrawer();
       await waitForFiniteAnimations(drawer);
-      await expect(testPage.locator("html")).toHaveAttribute("lang", "pt-pt");
+      await expect(testPage.locator("html")).toHaveAttribute("lang", "vi");
       const footer = drawer.getByTestId("pr-popover-footer");
       const footerFits = () =>
         footer.evaluate((element) => {
@@ -211,7 +211,7 @@ test.describe("mobile PR CI chip drawer", () => {
           const text = element.querySelector("span")!.getBoundingClientRect();
           return text.left >= slot.left && text.right <= slot.right && text.bottom <= slot.bottom;
         });
-      await expect(drawer.getByTestId("pr-popover-updating")).toHaveText("A atualizar…");
+      await expect(drawer.getByTestId("pr-popover-updating")).toHaveText("Đang cập nhật…");
       expect(await footerFits()).toBe(true);
       const link = drawer.getByTestId("pr-popover-pr-link");
       await expect(link).toBeVisible();
@@ -225,7 +225,7 @@ test.describe("mobile PR CI chip drawer", () => {
       gate.resolve();
       await response;
       await expect(drawer.getByTestId("pr-workflow-row")).toHaveCount(24);
-      await expect(drawer.getByTestId("pr-popover-updated-at")).toContainText("atualizado");
+      await expect(drawer.getByTestId("pr-popover-updated-at")).toContainText("cập nhật");
       expect(await footerFits()).toBe(true);
       const after = await link.boundingBox();
       expect(Math.abs(after!.y - before!.y)).toBeLessThanOrEqual(1);

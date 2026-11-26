@@ -352,7 +352,7 @@ it.each(["filter", "sort", "group", "pins", "order", "workspace", "locale", "acc
       if (change === "pins") mocks.prefs.pinnedTaskIds = ["task-a"];
       if (change === "order") mocks.prefs.orderedTaskIds = ["task-a"];
       if (change === "workspace") mocks.state.workspaceContextGeneration++;
-      if (change === "locale") mocks.state.language = "pt-pt";
+      if (change === "locale") mocks.state.language = "vi";
       if (change === "account")
         mocks.state.auth = {
           mode: "enabled",

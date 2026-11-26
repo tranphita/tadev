@@ -275,7 +275,7 @@ describe("StorageOverviewCard temporary entry breakdown", () => {
     const entries = screen.getByTestId("storage-temporary-entries");
     expect(entries.textContent).toContain("build-output");
     expect(entries.textContent).toContain("900 B");
-    expect(entries.textContent).toContain("Not tracked by Kandev");
+    expect(entries.textContent).toContain("Not tracked by Tadev");
     expect(entries.textContent).toContain("active-profile");
     expect(entries.textContent).toContain("Unavailable");
     expect(entries.textContent).toContain("Ownership unknown");
@@ -601,7 +601,7 @@ describe("StorageOverviewCard analysis progress", () => {
 
 describe("StorageOverviewCard localized timing", () => {
   it("uses the active locale's decimal separator for fractional seconds", async () => {
-    await activateLocale("pt-pt");
+    await activateLocale("vi");
     try {
       const overview = {
         ...degradedOverview,
@@ -614,7 +614,7 @@ describe("StorageOverviewCard localized timing", () => {
 
       fireEvent.click(screen.getByTestId("storage-analysis-timing-help"));
       const tooltip = screen.getByRole("tooltip");
-      const localizedSeconds = new Intl.NumberFormat("pt-pt", {
+      const localizedSeconds = new Intl.NumberFormat("vi", {
         minimumFractionDigits: 1,
         maximumFractionDigits: 1,
       }).format(1.234);

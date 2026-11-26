@@ -11,7 +11,7 @@ afterEach(() => {
 const savedPreset: SavedPreset = {
   id: "saved-pr",
   kind: "pr",
-  label: "Kandev PRs",
+  label: "Tadev PRs",
   customQuery: "author:@me is:open",
   repoFilter: "kdlbs/kandev",
   createdAt: "2026-08-10T00:00:00Z",
@@ -37,23 +37,23 @@ async function expectDeleteDoesNotSelect(phone = false) {
     />,
   );
 
-  const trigger = screen.getByRole("button", { name: "Delete Kandev PRs saved query" });
+  const trigger = screen.getByRole("button", { name: "Delete Tadev PRs saved query" });
   fireEvent.click(trigger);
   if (phone) {
     expect(trigger.isConnected).toBe(true);
     expect(
-      screen.getByRole("dialog", { name: "Delete Kandev PRs?" }).getAttribute("data-slot"),
+      screen.getByRole("dialog", { name: "Delete Tadev PRs?" }).getAttribute("data-slot"),
     ).toBe("drawer-content");
   }
 
   expect(onDeleteSaved).not.toHaveBeenCalled();
   expect(onSelect).not.toHaveBeenCalled();
-  const confirmation = screen.getByRole("group", { name: "Delete Kandev PRs?" });
+  const confirmation = screen.getByRole("group", { name: "Delete Tadev PRs?" });
   fireEvent.click(within(confirmation).getByRole("button", { name: "Cancel" }));
   expect(onDeleteSaved).not.toHaveBeenCalled();
 
-  fireEvent.click(screen.getByRole("button", { name: "Delete Kandev PRs saved query" }));
-  fireEvent.click(screen.getByRole("button", { name: "Delete Kandev PRs" }));
+  fireEvent.click(screen.getByRole("button", { name: "Delete Tadev PRs saved query" }));
+  fireEvent.click(screen.getByRole("button", { name: "Delete Tadev PRs" }));
 
   await waitFor(() => expect(onDeleteSaved).toHaveBeenCalledWith(savedPreset.id));
   expect(onDeleteSaved).toHaveBeenCalledOnce();
@@ -80,12 +80,12 @@ describe("PresetsSidebar saved defaults", () => {
     expect(
       (
         screen.getByRole("button", {
-          name: "Updating default view… Delete Kandev PRs saved query",
+          name: "Updating default view… Delete Tadev PRs saved query",
         }) as HTMLButtonElement
       ).disabled,
     ).toBe(true);
     const defaultAction = screen.getByRole("button", {
-      name: "Updating default view… Set Kandev PRs as default view",
+      name: "Updating default view… Set Tadev PRs as default view",
     }) as HTMLButtonElement;
     expect(defaultAction.disabled).toBe(true);
     expect(defaultAction.getAttribute("aria-busy")).toBeNull();

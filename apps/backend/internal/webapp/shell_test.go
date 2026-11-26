@@ -110,12 +110,9 @@ func TestRenderShellSetsHTMLLangFromLocale(t *testing.T) {
 		wantLang string
 	}{
 		{name: "default when empty", locale: "", wantLang: `lang="en"`},
-		{name: "supported simplified chinese", locale: "zh-cn", wantLang: `lang="zh-cn"`},
-		{name: "supported traditional chinese taiwan", locale: "zh-tw", wantLang: `lang="zh-tw"`},
-		{name: "supported traditional chinese hong kong", locale: "zh-hk", wantLang: `lang="zh-hk"`},
-		{name: "supported japanese", locale: "ja", wantLang: `lang="ja"`},
-		{name: "supported korean", locale: "ko", wantLang: `lang="ko"`},
-		{name: "supported european portuguese", locale: "pt-pt", wantLang: `lang="pt-pt"`},
+		{name: "supported vietnamese", locale: "vi", wantLang: `lang="vi"`},
+		{name: "vietnamese region collapses to vi", locale: "vi-VN", wantLang: `lang="vi"`},
+		{name: "unshipped japanese coerces to en", locale: "ja", wantLang: `lang="en"`},
 		{name: "supported pseudo", locale: "pseudo", wantLang: `lang="pseudo"`},
 		{name: "unknown coerces to en", locale: "klingon", wantLang: `lang="en"`},
 	}
@@ -236,18 +233,10 @@ func TestNormalizeLocale(t *testing.T) {
 
 	for _, tc := range []struct{ in, want string }{
 		{"en", "en"},
-		{"zh-cn", "zh-cn"},
-		{"zh-CN", "zh-cn"},
-		{"zh-tw", "zh-tw"},
-		{"zh-TW", "zh-tw"},
-		{"zh-hk", "zh-hk"},
-		{"zh-HK", "zh-hk"},
-		{"ja", "ja"},
-		{"ja-JP", "ja"},
-		{"ko", "ko"},
-		{"ko-KR", "ko"},
-		{"pt-pt", "pt-pt"},
-		{"pt-PT", "pt-pt"},
+		{"vi", "vi"},
+		{"vi-VN", "vi"},
+		{"zh-cn", "en"},
+		{"pt-PT", "en"},
 		{"pseudo", "pseudo"},
 		{"", "en"},
 		{"fr", "en"},

@@ -82,7 +82,7 @@ describe("AutonomyItemCard", () => {
       }),
     );
     expect(screen.getByTestId(ITEM_FIX).textContent).toBe(
-      "Kandev could not read this setting. Check the profile and try again.",
+      "Tadev could not read this setting. Check the profile and try again.",
     );
   });
 

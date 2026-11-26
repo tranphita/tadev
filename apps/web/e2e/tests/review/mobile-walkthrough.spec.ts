@@ -88,7 +88,7 @@ test.describe("Mobile code walkthrough", () => {
 
   // @covers AC-TASKS-WALKTHROUGH-TIME-001.1, AC-TASKS-WALKTHROUGH-TIME-001.3
   // @covers AC-TASKS-WALKTHROUGH-TIME-001.4
-  test("shows generation time in English and Portuguese within the phone sheet", async ({
+  test("shows generation time in English and Vietnamese within the phone sheet", async ({
     testPage,
     apiClient,
     seedData,
@@ -102,10 +102,10 @@ test.describe("Mobile code walkthrough", () => {
     expect(typeof savedAt).toBe("string");
     const card = testPage.getByTestId("walkthrough-floating");
     const generatedAt = card.getByTestId("walkthrough-generated-at");
-    for (const locale of ["en", "pt-pt"]) {
-      if (locale === "pt-pt") {
+    for (const locale of ["en", "vi"]) {
+      if (locale === "vi") {
         await testPage.evaluate(() => {
-          document.cookie = "kandev_locale=pt-pt; path=/; SameSite=Lax";
+          document.cookie = "kandev_locale=vi; path=/; SameSite=Lax";
         });
         await testPage.reload();
         await testPage.getByTestId("walkthrough-launcher").tap();
@@ -124,7 +124,7 @@ test.describe("Mobile code walkthrough", () => {
         { value: savedAt as string, locale },
       );
       await expect(generatedAt).toHaveText(
-        `${locale === "en" ? "Generated" : "Gerado em"} ${formatted}`,
+        `${locale === "en" ? "Generated" : "Tạo lúc"} ${formatted}`,
       );
       const bounds = await card.boundingBox();
       const timeBounds = await generatedAt.boundingBox();

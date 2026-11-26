@@ -43,11 +43,7 @@ export function createOfflineCopyScript(localeRoot: string): string {
     const requestedLocale = (savedLocale || navigator.language || "en").toLowerCase();
     let locale = requestedLocale;
     if (!Object.prototype.hasOwnProperty.call(messages, locale)) {
-      if (locale.startsWith("zh-hk") || locale.startsWith("zh-hant-hk")) locale = "zh-hk";
-      else if (locale.startsWith("zh-tw") || locale.startsWith("zh-hant")) locale = "zh-tw";
-      else if (locale.startsWith("zh")) locale = "zh-cn";
-      else if (locale.startsWith("pt")) locale = "pt-pt";
-      else locale = locale.split("-")[0];
+      locale = locale.split("-")[0];
     }
     const copy = Object.prototype.hasOwnProperty.call(messages, locale) ? messages[locale] : messages.en;
     document.documentElement.lang = Object.prototype.hasOwnProperty.call(messages, locale) ? locale : "en";

@@ -29,7 +29,7 @@ const sw = self as unknown as ServiceWorkerScope;
 const BUILD_ID = __KANDEV_SW_BUILD_ID__;
 const OFFLINE_URL = "/offline.html";
 const ICON_URL = "/web-app-manifest-192x192.png";
-const FALLBACK_TITLE = "Kandev"; // i18n-exempt: product name
+const FALLBACK_TITLE = "Tadev"; // i18n-exempt: product name
 const PRECACHE = new Set<string>([OFFLINE_URL, ...__KANDEV_SW_PRECACHE__]);
 const names = cacheNames(BUILD_ID);
 

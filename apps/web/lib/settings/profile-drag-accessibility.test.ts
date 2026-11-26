@@ -17,25 +17,25 @@ const event = {
 
 describe("profile drag accessibility", () => {
   it("announces translated names and positions, including cancellation", () => {
-    const accessibility = profileDragAccessibility(profiles, i18next.getFixedT("pt-pt"));
-    expect(accessibility.screenReaderInstructions.draggable).toContain("barra de espaços");
+    const accessibility = profileDragAccessibility(profiles, i18next.getFixedT("vi"));
+    expect(accessibility.screenReaderInstructions.draggable).toContain("nhấn Space");
     expect(accessibility.announcements.onDragStart(startEvent as DragStartEvent)).toBe(
-      "Perfil Alpha selecionado. Posição 1 de 2.",
+      "Đã nhấc profile Alpha. Vị trí 1 / 2.",
     );
     expect(accessibility.announcements.onDragOver(event as DragOverEvent)).toBe(
-      "Perfil Alpha movido para a posição 2 de 2.",
+      "Đã di chuyển profile Alpha tới vị trí 2 / 2.",
     );
     expect(accessibility.announcements.onDragEnd(event as DragEndEvent)).toBe(
-      "Perfil Alpha colocado na posição 2 de 2.",
+      "Đã thả profile Alpha tại vị trí 2 / 2.",
     );
     expect(accessibility.announcements.onDragCancel(event as DragCancelEvent)).toBe(
-      "Reordenação do perfil Alpha cancelada.",
+      "Đã hủy sắp xếp lại profile Alpha.",
     );
     expect(
       accessibility.announcements.onDragOver({ ...event, over: null } as DragOverEvent),
     ).toBeUndefined();
     expect(accessibility.announcements.onDragEnd({ ...event, over: null } as DragEndEvent)).toBe(
-      "Reordenação do perfil Alpha cancelada.",
+      "Đã hủy sắp xếp lại profile Alpha.",
     );
   });
 });

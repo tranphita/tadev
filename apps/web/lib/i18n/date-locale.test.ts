@@ -68,12 +68,7 @@ describe("formatTimeDistance", () => {
 describe("resolveDateLocale", () => {
   it.each([
     ["en", "en-US"],
-    ["pt-pt", "pt"],
-    ["zh-cn", "zh-CN"],
-    ["zh-tw", "zh-TW"],
-    ["zh-hk", "zh-HK"],
-    ["ja", "ja"],
-    ["ko", "ko"],
+    ["vi", "vi"],
   ])("maps %j to the %j date-fns locale", async (locale, code) => {
     const resolved = await resolveDateLocale(locale as "en");
     expect(resolved.code).toBe(code);
@@ -91,7 +86,7 @@ describe("resolveDateLocale", () => {
 
 describe("dateLocale", () => {
   // Restore in a hook rather than at the end of each test body: a failing
-  // assertion would skip inline cleanup and leak `pt-pt` and fake timers into
+  // assertion would skip inline cleanup and leak `vi` and fake timers into
   // whatever runs next.
   afterEach(async () => {
     vi.useRealTimers();
@@ -99,44 +94,21 @@ describe("dateLocale", () => {
   });
 
   it("follows the active i18next language once primed", async () => {
-    await activateLocale("pt-pt");
-    await primeDateLocale("pt-pt");
-    expect(dateLocale().code).toBe("pt");
+    await activateLocale("vi");
+    await primeDateLocale("vi");
+    expect(dateLocale().code).toBe("vi");
 
     await activateLocale(DEFAULT_LOCALE);
     expect(dateLocale().code).toBe("en-US");
   });
 
-  it("renders Portuguese distances once pt is active", async () => {
+  it("renders Vietnamese distances once vi is active", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(NOW);
-    await activateLocale("pt-pt");
-    await primeDateLocale("pt-pt");
+    await activateLocale("vi");
+    await primeDateLocale("vi");
 
-    // The gap this PR closes: previously "about 1 hour ago" in Portuguese prose.
-    expect(formatTimeDistance(ago(HOUR))).toBe("há aproximadamente 1 hora");
-    expect(formatTimeDistance(ago(3 * DAY))).toBe("há 3 dias");
-  });
-
-  it("renders Japanese distances once ja is active", async () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(NOW);
-    await activateLocale("ja");
-    await primeDateLocale("ja");
-
-    expect(dateLocale().code).toBe("ja");
-    expect(formatTimeDistance(ago(HOUR))).toBe("約1時間前");
-    expect(formatTimeDistance(ago(3 * DAY))).toBe("3日前");
-  });
-
-  it("renders Korean distances once ko is active", async () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(NOW);
-    await activateLocale("ko");
-    await primeDateLocale("ko");
-
-    expect(dateLocale().code).toBe("ko");
-    expect(formatTimeDistance(ago(HOUR))).toBe("약 1시간 전");
-    expect(formatTimeDistance(ago(3 * DAY))).toBe("3일 전");
+    expect(formatTimeDistance(ago(HOUR))).toBe("khoảng 1 giờ trước");
+    expect(formatTimeDistance(ago(3 * DAY))).toBe("3 ngày trước");
   });
 });

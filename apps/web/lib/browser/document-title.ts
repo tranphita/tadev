@@ -5,12 +5,12 @@
  * this covers the `/api/v1/app-state` boot path, which never renders through
  * the shell.
  *
- * "Kandev" is the product name, not translatable copy, so no `t()` is involved
+ * "Tadev" is the product name, not translatable copy, so no `t()` is involved
  * — consistent with the static `<title>` in `index.html`.
  */
-const PRODUCT_TITLE = "Kandev";
+const PRODUCT_TITLE = "Tadev";
 
-/** Returns `"<prefix> Kandev"`, or the plain product name for a blank prefix. */
+/** Returns `"<prefix> Tadev"`, or the plain product name for a blank prefix. */
 export function composeTitle(prefix: string | undefined): string {
   const trimmed = prefix?.trim();
   return trimmed ? `${trimmed} ${PRODUCT_TITLE}` : PRODUCT_TITLE;
@@ -18,7 +18,7 @@ export function composeTitle(prefix: string | undefined): string {
 
 /**
  * Applies the operator-configured tab title prefix. A blank prefix leaves the
- * document title alone: the served shell already says "Kandev", and
+ * document title alone: the served shell already says "Tadev", and
  * overwriting it would clobber a title some other surface has set.
  */
 export function applyTitlePrefix(prefix: string | undefined, doc: Document): void {

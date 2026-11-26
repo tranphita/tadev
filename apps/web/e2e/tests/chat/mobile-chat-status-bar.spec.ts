@@ -426,10 +426,10 @@ test("contains long translated closed notices and archives through confirmation"
   await expectPhoneControls(testPage, session.prClosedBanner());
   await testPage
     .context()
-    .addCookies([{ name: "kandev_locale", value: "pt-pt", url: testPage.url() }]);
+    .addCookies([{ name: "kandev_locale", value: "vi", url: testPage.url() }]);
   await testPage.reload();
   await session.waitForLoad();
-  await expect(session.prClosedBanner()).toContainText("fechado sem integração");
+  await expect(session.prClosedBanner()).toContainText("đóng mà không merge");
   await expectPhoneControls(testPage, session.prClosedBanner());
   await waitForFiniteAnimations(session.chatStatusBar());
   await prCapture.screenshot("mobile-task-action-bar-translated", {

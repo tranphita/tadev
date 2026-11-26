@@ -7,30 +7,27 @@ import (
 	"testing"
 )
 
-// localePtPT is the canonical European Portuguese id, spelled once so the
-// catalog, negotiation, and parity assertions cannot drift apart.
-const localePtPT = "pt-pt"
+// viShellUnavailable is the vi catalog value of webapp.shellUnavailable.
+const viShellUnavailable = "Ứng dụng web Kandev không khả dụng."
 
 func TestNormalize(t *testing.T) {
 	t.Parallel()
 	for _, tc := range []struct{ in, want string }{
 		{"en", "en"},
-		{"zh-cn", "zh-cn"},
-		{"zh-CN", "zh-cn"},
-		{"zh-tw", "zh-tw"},
-		{"zh-TW", "zh-tw"},
-		{"zh-hk", "zh-hk"},
-		{"zh-HK", "zh-hk"},
-		{"ja", "ja"},
-		{"ja-JP", "ja"},
-		{"ko", "ko"},
-		{"ko-KR", "ko"},
-		{localePtPT, localePtPT},
-		{"pt-PT", localePtPT},
+		{"vi", "vi"},
+		{"VI", "vi"},
+		{"vi-VN", "vi"},
+		{"vi-vn", "vi"},
 		{"pseudo", "pseudo"},
 		{"", "en"},
 		{"fr", "en"},
 		{"EN", "en"},
+		// Locales that are no longer shipped fall back to en.
+		{"zh-cn", "en"},
+		{"zh-TW", "en"},
+		{"ja-JP", "en"},
+		{"ko", "en"},
+		{"pt-PT", "en"},
 	} {
 		if got := Normalize(tc.in); got != tc.want {
 			t.Fatalf("Normalize(%q) = %q, want %q", tc.in, got, tc.want)
@@ -49,27 +46,15 @@ func TestTranslatesAndFallsBack(t *testing.T) {
 	if pseudo := T("pseudo", "webapp.shellUnavailable"); pseudo == en {
 		t.Fatalf("pseudo message should differ from en, both %q", en)
 	}
-	if chinese := T("zh-cn", "webapp.shellUnavailable"); chinese == en {
-		t.Fatalf("zh-cn message should differ from en, both %q", en)
-	}
-	if taiwan := T("zh-tw", "webapp.shellUnavailable"); taiwan == en {
-		t.Fatalf("zh-tw message should differ from en, both %q", en)
-	}
-	if hongKong := T("zh-hk", "webapp.shellUnavailable"); hongKong == en {
-		t.Fatalf("zh-hk message should differ from en, both %q", en)
-	}
-	if japanese := T("ja", "webapp.shellUnavailable"); japanese == en {
-		t.Fatalf("ja message should differ from en, both %q", en)
-	}
-	if korean := T("ko", "webapp.shellUnavailable"); korean == en {
-		t.Fatalf("ko message should differ from en, both %q", en)
-	}
-	if portuguese := T(localePtPT, "webapp.shellUnavailable"); portuguese == en {
-		t.Fatalf("pt-pt message should differ from en, both %q", en)
+	if vietnamese := T("vi", "webapp.shellUnavailable"); vietnamese != viShellUnavailable {
+		t.Fatalf("vi message = %q, want %q", vietnamese, viShellUnavailable)
 	}
 	// An unknown locale falls back to en rather than erroring or blanking.
 	if got := T("klingon", "webapp.shellUnavailable"); got != en {
 		t.Fatalf("unknown locale = %q, want en fallback %q", got, en)
+	}
+	if got := T("zh-cn", "webapp.shellUnavailable"); got != en {
+		t.Fatalf("unshipped zh-cn locale = %q, want en fallback %q", got, en)
 	}
 	// A missing key degrades to the key itself, never empty.
 	if got := T("en", "does.not.exist"); got != "does.not.exist" {
@@ -147,7 +132,7 @@ func TestCatalogsHaveMatchingKeys(t *testing.T) {
 	t.Parallel()
 	load()
 	source := catalogs[DefaultLocale]
-	for _, locale := range []string{"pseudo", "zh-cn", "zh-tw", "zh-hk", "ja", "ko", localePtPT} {
+	for _, locale := range []string{"pseudo", "vi"} {
 		translated := catalogs[locale]
 		if len(translated) != len(source) {
 			t.Fatalf("%s catalog has %d keys, want %d", locale, len(translated), len(source))
@@ -178,13 +163,23 @@ func TestFromRequest(t *testing.T) {
 		}
 	})
 
-	t.Run("zh-cn cookie wins over accept-language", func(t *testing.T) {
+	t.Run("vi cookie wins over accept-language", func(t *testing.T) {
 		t.Parallel()
 		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.AddCookie(&http.Cookie{Name: LocaleCookie, Value: "zh-cn"})
+		r.AddCookie(&http.Cookie{Name: LocaleCookie, Value: "vi"})
 		r.Header.Set("Accept-Language", "en")
-		if got := FromRequest(r); got != "zh-cn" {
-			t.Fatalf("got %q, want zh-cn", got)
+		if got := FromRequest(r); got != "vi" {
+			t.Fatalf("got %q, want vi", got)
+		}
+	})
+
+	t.Run("vi-VN cookie collapses onto vi", func(t *testing.T) {
+		t.Parallel()
+		r := httptest.NewRequest(http.MethodGet, "/", nil)
+		r.AddCookie(&http.Cookie{Name: LocaleCookie, Value: "vi-VN"})
+		r.Header.Set("Accept-Language", "en")
+		if got := FromRequest(r); got != "vi" {
+			t.Fatalf("got %q, want vi", got)
 		}
 	})
 
@@ -201,9 +196,19 @@ func TestFromRequest(t *testing.T) {
 		t.Parallel()
 		r := httptest.NewRequest(http.MethodGet, "/", nil)
 		r.AddCookie(&http.Cookie{Name: LocaleCookie, Value: "klingon"})
-		r.Header.Set("Accept-Language", "ja;q=1.0, en;q=0.5")
-		if got := FromRequest(r); got != "ja" {
-			t.Fatalf("got %q, want ja", got)
+		r.Header.Set("Accept-Language", "vi;q=1.0, en;q=0.5")
+		if got := FromRequest(r); got != "vi" {
+			t.Fatalf("got %q, want vi", got)
+		}
+	})
+
+	t.Run("unshipped locale cookie does not skip accept-language", func(t *testing.T) {
+		t.Parallel()
+		r := httptest.NewRequest(http.MethodGet, "/", nil)
+		r.AddCookie(&http.Cookie{Name: LocaleCookie, Value: "ja"})
+		r.Header.Set("Accept-Language", "vi")
+		if got := FromRequest(r); got != "vi" {
+			t.Fatalf("got %q, want vi", got)
 		}
 	})
 
@@ -216,116 +221,21 @@ func TestFromRequest(t *testing.T) {
 		}
 	})
 
-	t.Run("accept-language canonicalizes zh-CN and honors q-value", func(t *testing.T) {
+	t.Run("accept-language canonicalizes vi-VN and honors q-value", func(t *testing.T) {
 		t.Parallel()
 		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.Header.Set("Accept-Language", "en;q=0.4, zh-CN;q=0.9")
-		if got := FromRequest(r); got != "zh-cn" {
-			t.Fatalf("got %q, want zh-cn", got)
+		r.Header.Set("Accept-Language", "en;q=0.4, vi-VN;q=0.9")
+		if got := FromRequest(r); got != "vi" {
+			t.Fatalf("got %q, want vi", got)
 		}
 	})
 
-	t.Run("accept-language selects zh-TW", func(t *testing.T) {
+	t.Run("accept-language skips unshipped locales", func(t *testing.T) {
 		t.Parallel()
 		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.Header.Set("Accept-Language", "zh-TW,zh;q=0.9,en;q=0.8")
-		if got := FromRequest(r); got != "zh-tw" {
-			t.Fatalf("got %q, want zh-tw", got)
-		}
-	})
-
-	t.Run("accept-language selects zh-HK", func(t *testing.T) {
-		t.Parallel()
-		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.Header.Set("Accept-Language", "zh-HK;q=1.0, en;q=0.5")
-		if got := FromRequest(r); got != "zh-hk" {
-			t.Fatalf("got %q, want zh-hk", got)
-		}
-	})
-
-	t.Run("ja cookie wins over accept-language", func(t *testing.T) {
-		t.Parallel()
-		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.AddCookie(&http.Cookie{Name: LocaleCookie, Value: "ja"})
-		r.Header.Set("Accept-Language", "en")
-		if got := FromRequest(r); got != "ja" {
-			t.Fatalf("got %q, want ja", got)
-		}
-	})
-
-	t.Run("ja-JP cookie collapses onto ja", func(t *testing.T) {
-		t.Parallel()
-		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.AddCookie(&http.Cookie{Name: LocaleCookie, Value: "ja-JP"})
-		r.Header.Set("Accept-Language", "en")
-		if got := FromRequest(r); got != "ja" {
-			t.Fatalf("got %q, want ja", got)
-		}
-	})
-
-	t.Run("accept-language selects ja", func(t *testing.T) {
-		t.Parallel()
-		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.Header.Set("Accept-Language", "ja;q=1.0, en;q=0.5")
-		if got := FromRequest(r); got != "ja" {
-			t.Fatalf("got %q, want ja", got)
-		}
-	})
-
-	t.Run("accept-language ja-JP collapses onto ja", func(t *testing.T) {
-		t.Parallel()
-		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.Header.Set("Accept-Language", "ja-JP,en;q=0.8")
-		if got := FromRequest(r); got != "ja" {
-			t.Fatalf("got %q, want ja", got)
-		}
-	})
-
-	t.Run("ko cookie wins over accept-language", func(t *testing.T) {
-		t.Parallel()
-		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.AddCookie(&http.Cookie{Name: LocaleCookie, Value: "ko"})
-		r.Header.Set("Accept-Language", "en")
-		if got := FromRequest(r); got != "ko" {
-			t.Fatalf("got %q, want ko", got)
-		}
-	})
-
-	t.Run("ko-KR cookie collapses onto ko", func(t *testing.T) {
-		t.Parallel()
-		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.AddCookie(&http.Cookie{Name: LocaleCookie, Value: "ko-KR"})
-		r.Header.Set("Accept-Language", "en")
-		if got := FromRequest(r); got != "ko" {
-			t.Fatalf("got %q, want ko", got)
-		}
-	})
-
-	t.Run("accept-language selects ko", func(t *testing.T) {
-		t.Parallel()
-		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.Header.Set("Accept-Language", "ko;q=1.0, en;q=0.5")
-		if got := FromRequest(r); got != "ko" {
-			t.Fatalf("got %q, want ko", got)
-		}
-	})
-
-	t.Run("accept-language ko-KR collapses onto ko", func(t *testing.T) {
-		t.Parallel()
-		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.Header.Set("Accept-Language", "ko-KR,en;q=0.8")
-		if got := FromRequest(r); got != "ko" {
-			t.Fatalf("got %q, want ko", got)
-		}
-	})
-
-	t.Run("zh-tw cookie wins over accept-language", func(t *testing.T) {
-		t.Parallel()
-		r := httptest.NewRequest(http.MethodGet, "/", nil)
-		r.AddCookie(&http.Cookie{Name: LocaleCookie, Value: "zh-tw"})
-		r.Header.Set("Accept-Language", "en")
-		if got := FromRequest(r); got != "zh-tw" {
-			t.Fatalf("got %q, want zh-tw", got)
+		r.Header.Set("Accept-Language", "zh-TW,zh;q=0.9,ko;q=0.85,vi;q=0.8,en;q=0.7")
+		if got := FromRequest(r); got != "vi" {
+			t.Fatalf("got %q, want vi", got)
 		}
 	})
 

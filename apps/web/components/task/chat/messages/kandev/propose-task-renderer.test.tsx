@@ -40,7 +40,7 @@ import {
 const WORKSPACE_ID = "ws-1";
 const COORDINATOR_ID = "co-1";
 const PROPOSAL_ID = "p-1";
-const TITLE = "Kandev: Propose Task";
+const TITLE = "Tadev: Propose Task";
 
 function spec(overrides: Partial<ProposalSpec> = {}): ProposalSpec {
   return {
@@ -181,9 +181,9 @@ describe("ProposeTaskRenderer - card states", () => {
 
 describe("propose_resume, propose_message and propose_move renderers", () => {
   const cases = [
-    ["resume", ProposeResumeRenderer, "Kandev: Propose Resume"],
-    ["message", ProposeMessageRenderer, "Kandev: Propose Message"],
-    ["move", ProposeMoveRenderer, "Kandev: Propose Move"],
+    ["resume", ProposeResumeRenderer, "Tadev: Propose Resume"],
+    ["message", ProposeMessageRenderer, "Tadev: Propose Message"],
+    ["move", ProposeMoveRenderer, "Tadev: Propose Move"],
   ] as const;
 
   for (const [kind, Renderer, title] of cases) {

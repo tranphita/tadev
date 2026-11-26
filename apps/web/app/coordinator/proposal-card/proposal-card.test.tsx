@@ -443,7 +443,7 @@ describe("ProposalCard - decision outcomes", () => {
     renderCard();
     fireEvent.click(screen.getByRole("button", { name: "Approve" }));
     const toast = await screen.findByTestId(TOAST_TEST_ID);
-    expect(toast.textContent).toContain("Could not reach Kandev. Nothing was decided. Try again.");
+    expect(toast.textContent).toContain("Could not reach Tadev. Nothing was decided. Try again.");
   });
 });
 

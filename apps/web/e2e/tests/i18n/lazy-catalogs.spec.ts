@@ -26,7 +26,7 @@ const APPEARANCE_URL = "/settings/general/appearance";
 /**
  * The locales this spec must account for, read from the same directory listing
  * `localeChunkGroups()` in vite.config.ts reads to NAME the chunks. Deriving
- * them is the point: a hardcoded `(pt-pt|zh-cn|pseudo)` does not fail the day
+ * them is the point: a hardcoded `(vi|pseudo)` does not fail the day
  * `fr` is added — it just stops covering it, so an eagerly-bundled `fr` sails
  * past the "no non-English catalog" assertion below and an `i18n-fr-<hash>.js`
  * satisfies the "en is present" one. Both checks stay green while the thing
@@ -86,12 +86,12 @@ test.describe("i18n lazy catalogs", () => {
     // 2. Activating a locale fetches exactly that locale's chunk.
     scripts.length = 0;
     await select.click();
-    await testPage.getByRole("listbox").getByRole("option", { name: "简体中文" }).click();
-    await expect(testPage.getByLabel("显示语言")).toBeVisible({ timeout: 10_000 });
+    await testPage.getByRole("listbox").getByRole("option", { name: "Tiếng Việt" }).click();
+    await expect(testPage.getByLabel("Ngôn ngữ hiển thị")).toBeVisible({ timeout: 10_000 });
 
     const fetched = scripts.filter((path) => LAZY_LOCALE_CHUNK.test(path));
-    expect(fetched, "activating zh-cn must fetch the zh-cn catalog on demand").toHaveLength(1);
-    expect(fetched[0]).toContain("i18n-zh-cn-");
+    expect(fetched, "activating vi must fetch the vi catalog on demand").toHaveLength(1);
+    expect(fetched[0]).toContain("i18n-vi-");
   });
 
   test("a cold boot in a non-English locale renders translated, not key names", async ({
@@ -103,7 +103,7 @@ test.describe("i18n lazy catalogs", () => {
     // `settings:displayLanguage` — visible, wrong, and thrown by nothing.
     await testPage.goto(APPEARANCE_URL);
     await testPage.evaluate(() => {
-      document.cookie = "kandev_locale=zh-cn; path=/; max-age=31536000; SameSite=Lax";
+      document.cookie = "kandev_locale=vi; path=/; max-age=31536000; SameSite=Lax";
     });
 
     const scripts: string[] = [];
@@ -112,12 +112,12 @@ test.describe("i18n lazy catalogs", () => {
     });
     await testPage.reload();
 
-    await expect(testPage.locator("html")).toHaveAttribute("lang", "zh-cn", { timeout: 10_000 });
-    await expect(testPage.getByLabel("显示语言")).toBeVisible({ timeout: 10_000 });
+    await expect(testPage.locator("html")).toHaveAttribute("lang", "vi", { timeout: 10_000 });
+    await expect(testPage.getByLabel("Ngôn ngữ hiển thị")).toBeVisible({ timeout: 10_000 });
 
     expect(
-      scripts.filter((path) => path.includes("i18n-zh-cn-")),
-      "a cold zh-cn boot must fetch the zh-cn catalog",
+      scripts.filter((path) => path.includes("i18n-vi-")),
+      "a cold vi boot must fetch the vi catalog",
     ).not.toEqual([]);
 
     // Nothing anywhere on the page rendered as a raw `namespace:key`. Scoped to
@@ -128,10 +128,9 @@ test.describe("i18n lazy catalogs", () => {
         /\b(common|settings|sidebar|kanban|task|tasks|chat|workspaces|system|account):[a-z][A-Za-z0-9_]+/g;
       return [...new Set((document.body.textContent ?? "").match(pattern) ?? [])];
     });
-    expect(
-      rawKeys,
-      `Untranslated keys rendered on a cold zh-cn boot: ${rawKeys.join(", ")}`,
-    ).toEqual([]);
+    expect(rawKeys, `Untranslated keys rendered on a cold vi boot: ${rawKeys.join(", ")}`).toEqual(
+      [],
+    );
 
     // No cookie restore here on purpose. `kandev_locale` is browser state and
     // nothing else — the switcher persists it with `document.cookie` and writes

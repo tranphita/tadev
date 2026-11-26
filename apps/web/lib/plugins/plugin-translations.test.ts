@@ -20,20 +20,26 @@ describe("plugin translations", () => {
     expect(i18n.hasResourceBundle("en", namespace)).toBe(false);
   });
 
-  it("rejects unsupported locales and unsafe keys", () => {
-    expect(() =>
-      registerPluginTranslations(PLUGIN_ID, {
-        en: { greeting: "Hello" },
-        fr: { greeting: "Bonjour" },
-      }),
-    ).toThrow("unsupported translation locale");
+  it("skips catalogs for locales the host does not ship", () => {
+    const namespace = pluginTranslationNamespace(PLUGIN_ID);
+    registerPluginTranslations(PLUGIN_ID, {
+      en: { greeting: "Hello" },
+      fr: { greeting: "Bonjour" },
+    });
+
+    expect(i18n.hasResourceBundle("en", namespace)).toBe(true);
+    expect(i18n.hasResourceBundle("fr", namespace)).toBe(false);
+    unregisterPluginTranslations(PLUGIN_ID);
+  });
+
+  it("rejects unsafe keys", () => {
     expect(() =>
       registerPluginTranslations(PLUGIN_ID, { en: { "__proto__.polluted": "unsafe" } }),
     ).toThrow("invalid translation message");
   });
 
   it("requires an English fallback catalog", () => {
-    expect(() => registerPluginTranslations(PLUGIN_ID, { "pt-pt": { greeting: "Olá" } })).toThrow(
+    expect(() => registerPluginTranslations(PLUGIN_ID, { vi: { greeting: "Xin chào" } })).toThrow(
       "English fallback",
     );
   });

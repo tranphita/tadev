@@ -40,7 +40,7 @@ describe("GitHubAppImportForm", () => {
       </ToastProvider>,
     );
 
-    fireEvent.change(screen.getByLabelText("Public Kandev URL"), {
+    fireEvent.change(screen.getByLabelText("Public Tadev URL"), {
       target: { value: PUBLIC_KANDEV_URL },
     });
     fireEvent.click(screen.getByRole("button", { name: "Generate setup instructions" }));
@@ -80,13 +80,13 @@ it("submits App secrets on the selected host and clears them after failed verifi
       />
     </ToastProvider>,
   );
-  fireEvent.change(screen.getByLabelText("Public Kandev URL"), {
+  fireEvent.change(screen.getByLabelText("Public Tadev URL"), {
     target: { value: PUBLIC_KANDEV_URL },
   });
   fireEvent.click(screen.getByRole("button", { name: "Generate setup instructions" }));
   await screen.findByLabelText(CLIENT_SECRET_LABEL);
   for (const [label, value] of [
-    ["Name in Kandev", "Enterprise App"],
+    ["Name in Tadev", "Enterprise App"],
     ["GitHub App slug", "enterprise-app"],
     ["GitHub owner login", "acme"],
     ["App ID", "42"],
@@ -110,9 +110,7 @@ it("submits App secrets on the selected host and clears them after failed verifi
   );
   expect((screen.getByLabelText(WEBHOOK_SECRET_LABEL) as HTMLInputElement).value).toBe("");
   expect((screen.getByLabelText(PRIVATE_KEY_LABEL) as HTMLTextAreaElement).value).toBe("");
-  expect((screen.getByLabelText("Name in Kandev") as HTMLInputElement).value).toBe(
-    "Enterprise App",
-  );
+  expect((screen.getByLabelText("Name in Tadev") as HTMLInputElement).value).toBe("Enterprise App");
   expect(registrations.prepareImport).toHaveBeenCalledWith({
     public_base_url: PUBLIC_KANDEV_URL,
     github_host: "git.company.example",

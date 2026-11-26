@@ -98,7 +98,7 @@ const DISPLAY_PROPS = new Set([
 
 /** Brand/proper nouns and acronyms that must stay untranslated. */
 const KEEP_LITERAL =
-  /^(Kandev|GitHub|GitLab|Jira|Linear|Slack|Sentry|Docker|SSH|ACP|MCP|PR|CI|AI|API|JSON|YAML|LSP|TLS|SQL|URL|ID|PostgreSQL|SQLite|Claude|Codex|OpenCode|Copilot|Amp)$/;
+  /^(Kandev|Tadev|GitHub|GitLab|Jira|Linear|Slack|Sentry|Docker|SSH|ACP|MCP|PR|CI|AI|API|JSON|YAML|LSP|TLS|SQL|URL|ID|PostgreSQL|SQLite|Claude|Codex|OpenCode|Copilot|Amp)$/;
 
 /**
  * Path prefix -> catalog namespace. Ordered: the first matching prefix wins, so

@@ -96,7 +96,7 @@ describe("MCP explorer view model", () => {
 });
 
 describe("MCP server identity and tools", () => {
-  it("identifies only the backend-owned Kandev server", () => {
+  it("identifies only the backend-owned Tadev server", () => {
     expect(isKandevMcpServer(server({ name: "kandev", source: "kandev" }))).toBe(true);
     expect(isKandevMcpServer(server({ name: "kandev", source: "profile" }))).toBe(false);
     expect(isKandevMcpServer(server({ name: "filesystem", source: "profile" }))).toBe(false);

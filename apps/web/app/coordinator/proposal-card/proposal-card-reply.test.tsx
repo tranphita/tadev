@@ -206,7 +206,7 @@ describe("ProposalCard returned states", () => {
     fireEvent.click(screen.getByRole("button", { name: SEND_AGAIN }));
     expect(redeliver).toHaveBeenCalledOnce();
     await waitFor(() =>
-      expect(screen.getByTestId(TOAST_ID).textContent).toBe("Could not reach Kandev. Try again."),
+      expect(screen.getByTestId(TOAST_ID).textContent).toBe("Could not reach Tadev. Try again."),
     );
   });
 

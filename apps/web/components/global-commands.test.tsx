@@ -163,13 +163,21 @@ describe("GlobalCommands navigation commands", () => {
     expect(navigationCommand()).toBe(first);
 
     await act(async () => {
-      await activateLocale("pt-pt");
+      await activateLocale("vi");
     });
     rerender(<GlobalCommands />);
 
     const translated = navigationCommand();
     expect(translated).not.toBe(first);
-    expect(translated.group).toBe("Navegação");
-    expect(translated.keywords).toEqual(["estatísticas", "análises", "métricas"]);
+    expect(translated.group).toBe("Điều hướng");
+    expect(translated.keywords).toEqual([
+      "thống kê",
+      "phân tích",
+      "số liệu",
+      "stats",
+      "statistics",
+      "analytics",
+      "metrics",
+    ]);
   });
 });

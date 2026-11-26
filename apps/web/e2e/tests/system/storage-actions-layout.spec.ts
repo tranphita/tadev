@@ -59,11 +59,8 @@ test("contains job labels and disabled wrappers", async ({ testPage, prCapture }
   await testPage.setViewportSize({ width: 1024, height: 900 });
   await testPage.goto("/settings/preferences/appearance");
   await testPage.getByLabel("Display language").click();
-  await testPage
-    .getByRole("listbox")
-    .getByRole("option", { name: /Português/ })
-    .click();
-  await expect(testPage.locator("html")).toHaveAttribute("lang", "pt-pt");
+  await testPage.getByRole("listbox").getByRole("option", { name: "Tiếng Việt" }).click();
+  await expect(testPage.locator("html")).toHaveAttribute("lang", "vi");
   try {
     await testPage.goto("/settings/system/storage");
     await markStorageActionStatusNodes(testPage);
@@ -78,16 +75,16 @@ test("contains job labels and disabled wrappers", async ({ testPage, prCapture }
       {
         id: "storage-analyze",
         control: "storage-analyze-control",
-        name: "Analisar",
-        status: "A analisar...",
-        failed: "A análise falhou",
+        name: "Phân tích",
+        status: "Đang phân tích...",
+        failed: "Phân tích thất bại",
       },
       {
         id: "storage-run-now",
         control: "storage-cleanup-control",
-        name: "Executar agora",
-        status: "A limpar...",
-        failed: "A limpeza falhou",
+        name: "Chạy ngay",
+        status: "Đang dọn dẹp...",
+        failed: "Dọn dẹp thất bại",
       },
     ];
     for (const state of ["queued", "running", "failed"] as const) {
@@ -108,19 +105,19 @@ test("contains job labels and disabled wrappers", async ({ testPage, prCapture }
     }
     jobs.setState("succeeded");
     await testPage.getByTestId("storage-analyze").click();
-    await expect(testPage.getByTestId("storage-analyze")).toHaveText("Análise concluída");
+    await expect(testPage.getByTestId("storage-analyze")).toHaveText("Phân tích hoàn tất");
     await testPage.getByTestId("storage-run-now").click();
-    await expect(testPage.getByTestId("storage-run-now")).toHaveText("Limpeza concluída");
+    await expect(testPage.getByTestId("storage-run-now")).toHaveText("Dọn dẹp hoàn tất");
     await expect(testPage.getByTestId("storage-analyze-control").getByRole("status")).toHaveText(
-      "Análise concluída",
+      "Phân tích hoàn tất",
     );
     await expect(testPage.getByTestId("storage-cleanup-control").getByRole("status")).toHaveText(
-      "Limpeza concluída",
+      "Dọn dẹp hoàn tất",
     );
     await expectStorageActionsFit(testPage);
     await expectStorageActionStatusNodesRetained(testPage);
     await prCapture.screenshot("translated-completed", {
-      caption: "Portuguese completion labels fit the same Storage action cells",
+      caption: "Vietnamese completion labels fit the same Storage action cells",
     });
     await setStoreRole(testPage, "member");
     await expect(testPage.getByTestId("storage-analyze")).toBeDisabled();

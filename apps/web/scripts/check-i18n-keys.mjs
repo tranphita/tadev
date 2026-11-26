@@ -22,11 +22,9 @@
  * expect: pt-pt was 312 keys short and zh-hk/zh-tw 415, none of it visible in a
  * green build.
  *
- * The real-locale catalogs are now complete (`pt-pt`, `zh-cn`, `zh-hk`,
- * `zh-tw`, `ja`, `ko`), so the failure mode is the other one: a PR that adds
+ * The real-locale catalog (`vi`) is complete, so the failure mode is the other one: a PR that adds
  * an `en` key and no translation silently re-opens the gap. This gates, and the
- * cost is that adding user-facing copy means adding it in seven languages. That
- * is the actual cost of shipping those languages.
+ * cost is that adding user-facing copy means adding it in both `en` and `vi`.
  *
  * ## The identical-to-English check
  *
@@ -204,8 +202,7 @@ if (realLocaleIssues.length) {
   console.error(
     `\n  Add the translation, or - if the value is prose that reads the same in\n` +
       `  that language - declare it in src/locales/<locale>/_verbatim.json with a\n` +
-      `  reason. Brand nouns, acronyms and placeholder-only frames need neither.\n` +
-      `  For zh-tw / zh-hk run: pnpm run i18n:zh-hant\n`,
+      `  reason. Brand nouns, acronyms and placeholder-only frames need neither.\n`,
   );
 }
 

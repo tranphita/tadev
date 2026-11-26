@@ -379,7 +379,7 @@ describe("StoragePolicyCard pending interactions", () => {
     expect(
       (screen.getByLabelText("Clean orphan task workspaces") as HTMLButtonElement).disabled,
     ).toBe(true);
-    expect((screen.getByLabelText("Clean Kandev containers") as HTMLButtonElement).disabled).toBe(
+    expect((screen.getByLabelText("Clean Tadev containers") as HTMLButtonElement).disabled).toBe(
       true,
     );
   });
@@ -457,7 +457,7 @@ describe("StoragePolicyCard interactions", () => {
       "Go build cache",
       "Docker cleanup",
       "Quarantine safety",
-      "Temporary Kandev files",
+      "Temporary Tadev files",
     ]) {
       expect(screen.getByText(heading)).toBeTruthy();
     }

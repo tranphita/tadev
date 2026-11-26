@@ -18,22 +18,12 @@ describe("resolveInitialLocale", () => {
 
   it("prefers the boot payload locale", () => {
     document.cookie = `${LOCALE_COOKIE}=en; path=/`;
-    expect(resolveInitialLocale(payloadWithLocale("zh-cn"))).toBe("zh-cn");
+    expect(resolveInitialLocale(payloadWithLocale("vi"))).toBe("vi");
   });
 
   it("falls back to the cookie when the payload has no locale", () => {
-    document.cookie = `${LOCALE_COOKIE}=zh-cn; path=/`;
-    expect(resolveInitialLocale(payloadWithLocale())).toBe("zh-cn");
-  });
-
-  it("restores ja from the locale cookie", () => {
-    document.cookie = `${LOCALE_COOKIE}=ja; path=/`;
-    expect(resolveInitialLocale(payloadWithLocale())).toBe("ja");
-  });
-
-  it("restores ko from the locale cookie", () => {
-    document.cookie = `${LOCALE_COOKIE}=ko; path=/`;
-    expect(resolveInitialLocale(payloadWithLocale())).toBe("ko");
+    document.cookie = `${LOCALE_COOKIE}=vi; path=/`;
+    expect(resolveInitialLocale(payloadWithLocale())).toBe("vi");
   });
 
   it("defaults to en when neither payload nor cookie is present", () => {

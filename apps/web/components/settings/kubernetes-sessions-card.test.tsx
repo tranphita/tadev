@@ -55,7 +55,7 @@ describe("KubernetesSessionsCard", () => {
       "Stop preserves Kubernetes resources",
     );
     expect(screen.getByTestId("kubernetes-session-guidance").textContent).toContain(
-      "Existing claims are not deleted by Kandev",
+      "Existing claims are not deleted by Tadev",
     );
     const desktopLink = screen.getByTestId("kubernetes-session-task-link");
     expect(desktopLink.getAttribute("href")).toBe("/t/task-retained");

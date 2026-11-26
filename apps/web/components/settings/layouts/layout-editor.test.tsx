@@ -22,12 +22,12 @@ import {
 const PLUGIN_ID = "kandev-plugin-prompt-history";
 const PANEL_ID = `plugin:${PLUGIN_ID}:prompt-history`;
 const CANONICAL_TITLE = "Prompt History";
-const LOCALIZED_TITLE = "プロンプト履歴";
+const LOCALIZED_TITLE = "Lịch sử prompt";
 
 const pluginComponent = vi.fn(() => <div data-testid="real-plugin-content" />);
 
 beforeEach(async () => {
-  await i18n.changeLanguage("ja");
+  await i18n.changeLanguage("vi");
 });
 
 afterEach(async () => {
@@ -42,7 +42,7 @@ afterEach(async () => {
 function registerPrompts(): void {
   registerPluginTranslations(PLUGIN_ID, {
     en: { panelTitle: CANONICAL_TITLE },
-    ja: { panelTitle: LOCALIZED_TITLE },
+    vi: { panelTitle: LOCALIZED_TITLE },
   });
   pluginRegistry.forPlugin(PLUGIN_ID).registerTaskPanel({
     id: "prompt-history",
@@ -179,7 +179,7 @@ describe("LayoutEditor plugin panels", () => {
     await waitForEditor();
     act(() => pluginRegistry.unregisterPlugin(PLUGIN_ID));
 
-    await moveTabLeft("計画");
+    await moveTabLeft("Kế hoạch");
 
     await waitFor(() => expect(onChange).toHaveBeenCalled());
     const saved = lastLayout(onChange);
@@ -201,7 +201,7 @@ describe("LayoutEditor plugin panels", () => {
     expect(tabLabels()).toContain(CANONICAL_TITLE);
     expect(screen.getByTestId(`layout-placeholder-${PANEL_ID}`).textContent).toBe(CANONICAL_TITLE);
 
-    await moveTabLeft("計画");
+    await moveTabLeft("Kế hoạch");
 
     await waitFor(() => expect(onChange).toHaveBeenCalled());
     expect(pluginLeafTitles(lastLayout(onChange)).every((title) => title === CANONICAL_TITLE)).toBe(
@@ -292,7 +292,7 @@ describe("LayoutEditor source geometry", () => {
       const onChange = mountEditor(savedProfile);
       await waitForEditor();
 
-      await moveTabLeft("計画");
+      await moveTabLeft("Kế hoạch");
 
       await waitFor(() => expect(onChange).toHaveBeenCalled());
       const saved = lastLayout(onChange);
@@ -306,7 +306,7 @@ describe("LayoutEditor source geometry", () => {
       const reloaded = JSON.parse(JSON.stringify(saved)) as LayoutState;
       const afterReload = mountEditor(reloaded);
       await waitForEditor();
-      await moveTabLeft("エージェント");
+      await moveTabLeft("Agent");
       await waitFor(() => expect(afterReload).toHaveBeenCalled());
       const resaved = lastLayout(afterReload);
       vi.stubGlobal("innerWidth", task);

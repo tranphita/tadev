@@ -20,7 +20,7 @@ import (
 // (e.g. an ASCII plan rewritten in CJK) can retain a small fraction of the
 // document's characters while retaining most of its bytes, so counting bytes
 // would silently defeat this guard on exactly the kind of loss it exists to
-// catch. Kandev ships zh-cn/zh-hk/zh-tw/pt-pt locales, so non-ASCII plan
+// catch. Kandev ships the vi locale, so non-ASCII plan
 // content is not hypothetical. The plan service computes these counts inside
 // its write's critical section, off the content it actually replaced.
 //

@@ -1,19 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { MESSAGE_TEXT_KEY } from "./activity-text";
 import en from "../../../src/locales/en/coordinator.json";
-import ja from "../../../src/locales/ja/coordinator.json";
-import ptPt from "../../../src/locales/pt-pt/coordinator.json";
-import zhCn from "../../../src/locales/zh-cn/coordinator.json";
-import zhHk from "../../../src/locales/zh-hk/coordinator.json";
-import zhTw from "../../../src/locales/zh-tw/coordinator.json";
+import vi from "../../../src/locales/vi/coordinator.json";
 
-const LOCALES: Record<string, Record<string, string>> = {
-  ja,
-  "pt-pt": ptPt,
-  "zh-cn": zhCn,
-  "zh-hk": zhHk,
-  "zh-tw": zhTw,
-};
+const LOCALES: Record<string, Record<string, string>> = { vi };
 const catalog = en as Record<string, string>;
 const KEYS = Object.keys(catalog).filter((k) => /^activity(?!Chip|Verb)/.test(k));
 const placeholders = (value: string) =>

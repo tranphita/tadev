@@ -78,11 +78,11 @@ function RestartConsequences() {
       </li>
       <li>
         <Trans i18nKey="task:restartConsequenceSessionContext">
-          <strong className="font-medium text-foreground">Session context:</strong> Kandev restarts
+          <strong className="font-medium text-foreground">Session context:</strong> Tadev restarts
           the idle agent while preserving the task, session, task state, messages, plan, attached
           sources, and selected model and mode. Providers that support cross-directory resume keep
-          their native session. Other providers start a new session and receive Kandev&apos;s
-          recorded conversation with the next prompt. Provider-private context that Kandev did not
+          their native session. Other providers start a new session and receive Tadev&apos;s
+          recorded conversation with the next prompt. Provider-private context that Tadev did not
           record may not carry over.
         </Trans>
       </li>

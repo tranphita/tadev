@@ -24,7 +24,7 @@ describe("storage confirmation dialogs", () => {
 
     const description = screen.getByText(/This cannot be undone/);
     expect(description.textContent).toBe(
-      "This cannot be undone. Kandev will permanently remove the selected quarantine entry. Type DELETE to continue.",
+      "This cannot be undone. Tadev will permanently remove the selected quarantine entry. Type DELETE to continue.",
     );
 
     const input = screen.getByLabelText("Type DELETE to confirm");

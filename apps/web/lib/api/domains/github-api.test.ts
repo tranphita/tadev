@@ -302,7 +302,7 @@ describe("fetchAccessibleRepos — URL & parsing", () => {
             name: "kandev",
             private: false,
             default_branch: "main",
-            description: "Kandev mainline",
+            description: "Tadev mainline",
             pushed_at: "2026-05-20T10:00:00Z",
           },
           {
@@ -326,7 +326,7 @@ describe("fetchAccessibleRepos — URL & parsing", () => {
       name: "kandev",
       private: false,
       default_branch: "main",
-      description: "Kandev mainline",
+      description: "Tadev mainline",
       pushed_at: "2026-05-20T10:00:00Z",
     });
     expect(repos[1]).toMatchObject({

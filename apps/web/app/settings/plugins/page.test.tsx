@@ -179,7 +179,7 @@ function catalogEntry(overrides: Record<string, unknown> = {}) {
     install_state: "update_available",
     installed_version: "1.0.0",
     source_id: "official",
-    source_name: "Kandev Official",
+    source_name: "Tadev Official",
     ...overrides,
   };
 }

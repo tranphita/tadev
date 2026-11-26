@@ -224,17 +224,17 @@ describe("PRStatusChip auto-fix round display", () => {
     const [explanation] = await screen.findAllByTestId(ROUND_EXPLANATION_TESTID);
     expect(explanation.textContent).toContain("Auto-fix has used 1 of 10 rounds");
     expect(explanation.textContent).toContain(
-      "Kandev waits for all PR checks before starting the next fix",
+      "Tadev waits for all PR checks before starting the next fix",
     );
     expect(explanation.textContent).toContain("Updating a queued message uses no extra round");
     expect(explanation.textContent).toContain(
       "auto-fix pauses once no queued message remains to update",
     );
     expect(explanation.textContent).toContain(
-      "If the agent reports no outcome, Kandev may retry the same feedback",
+      "If the agent reports no outcome, Tadev may retry the same feedback",
     );
     expect(explanation.textContent).toContain(
-      "After the agent makes a change, Kandev waits for GitHub to update before retrying",
+      "After the agent makes a change, Tadev waits for GitHub to update before retrying",
     );
     expect(explanation.textContent).toContain(
       "Feedback marked blocked or requiring no action is not retried while unchanged",
@@ -256,10 +256,10 @@ describe("PRStatusChip auto-fix round display", () => {
     const explanation = await screen.findByTestId(ROUND_EXPLANATION_TESTID);
     expect(explanation.textContent).toContain("Auto-fix has used 2 of 10 rounds");
     expect(explanation.textContent).toContain(
-      "Kandev waits for all PR checks before starting the next fix",
+      "Tadev waits for all PR checks before starting the next fix",
     );
     expect(explanation.textContent).toContain(
-      "If the agent reports no outcome, Kandev may retry the same feedback",
+      "If the agent reports no outcome, Tadev may retry the same feedback",
     );
   });
 });

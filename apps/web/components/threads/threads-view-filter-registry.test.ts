@@ -20,10 +20,10 @@ const translate = ((key: string) => key) as unknown as TFunction;
 
 describe("Threads filter option labels", () => {
   it("keeps stable identifiers as values while resolving display labels", () => {
-    const repositoryNames = new Map([["repository-1", "Kandev"]]);
+    const repositoryNames = new Map([["repository-1", "Tadev"]]);
 
     expect(getThreadFilterOptions("repository", [candidate], translate, repositoryNames)).toEqual([
-      { value: "repository-1", label: "Kandev" },
+      { value: "repository-1", label: "Tadev" },
     ]);
     expect(getThreadFilterOptions("taskState", [candidate], translate)).toEqual([
       { value: "IN_PROGRESS", label: "task:statusInProgress" },

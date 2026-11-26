@@ -95,7 +95,7 @@ const translate = vi.hoisted(() => {
     "canvases:sourceUnavailable": "Source unavailable",
     "canvases:sourceActorTaskAgent": "Task agent",
     "canvases:sourceActorUser": "User",
-    "canvases:sourceActorSystem": "Kandev",
+    "canvases:sourceActorSystem": "Tadev",
     "canvases:sourceActorUnknown": "Unknown author",
     "canvases:sharedState": "Shared state",
     "canvases:promotionSourceActor": "Source actor",

@@ -42,7 +42,7 @@ describe("RestartProgressDialog", () => {
 
   it("shows the waiting state before the first /ready read resolves", async () => {
     render(<RestartProgressDialog phase="restarting" errorMessage={null} onDismiss={vi.fn()} />);
-    expect(await screen.findByText("Kandev is starting and not yet reachable.")).not.toBeNull();
+    expect(await screen.findByText("Tadev is starting and not yet reachable.")).not.toBeNull();
   });
 
   it("renders phase and elapsed time alone for a snapshot with no active step", async () => {
@@ -157,7 +157,7 @@ describe("RestartProgressDialog completion polling", () => {
     "does not poll startup detail in the %s phase",
     (phase) => {
       render(<RestartProgressDialog phase={phase} errorMessage={null} onDismiss={vi.fn()} />);
-      expect(screen.queryByText("Kandev is starting and not yet reachable.")).toBeNull();
+      expect(screen.queryByText("Tadev is starting and not yet reachable.")).toBeNull();
       expect(mocks.fetchJson).not.toHaveBeenCalled();
     },
   );

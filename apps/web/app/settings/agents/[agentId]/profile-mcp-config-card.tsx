@@ -84,7 +84,7 @@ const POPULAR_SERVERS: Record<string, Record<string, unknown>> = {
 // interpolated as values so the pseudo-locale cannot turn them into something
 // the user cannot type or look up.
 // i18n-exempt: server name and tool ids are config values the user copies verbatim into an agent.
-const KANDEV_MCP_NAME = "Kandev MCP";
+const KANDEV_MCP_NAME = "Tadev MCP";
 
 // i18n-exempt: server name and tool ids are config values the user copies verbatim into an agent.
 const KANDEV_TOOL_NAMES =

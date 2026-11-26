@@ -23,7 +23,7 @@ function entry(overrides: Partial<MarketplaceEntry> = {}): MarketplaceEntry {
     updated_at: "",
     install_state: "update_available",
     source_id: "official",
-    source_name: "Kandev Official",
+    source_name: "Tadev Official",
     ...overrides,
   };
 }

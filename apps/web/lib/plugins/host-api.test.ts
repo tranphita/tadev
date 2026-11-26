@@ -231,8 +231,7 @@ describe("buildHostApi — host contract", () => {
     const greeting = "Hello {{name}}";
     registerPluginTranslations(I18N_PLUGIN_ID, {
       en: { greeting },
-      "pt-pt": { greeting },
-      "zh-cn": { greeting },
+      vi: { greeting },
       pseudo: { greeting },
     });
     const host = buildHostApi(I18N_PLUGIN_ID, createAppStore());

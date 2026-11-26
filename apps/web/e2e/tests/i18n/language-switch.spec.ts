@@ -34,7 +34,7 @@ test.describe("i18n language switcher", () => {
     });
   });
 
-  test("switching to Simplified Chinese persists through reload and can restore English", async ({
+  test("switching to Vietnamese persists through reload and can restore English", async ({
     testPage,
     prCapture,
   }) => {
@@ -43,101 +43,31 @@ test.describe("i18n language switcher", () => {
     const select = testPage.getByLabel("Display language");
     await expect(select).toBeVisible({ timeout: 10_000 });
     await select.click();
-    await testPage.getByRole("listbox").getByRole("option", { name: "简体中文" }).click();
+    await testPage.getByRole("listbox").getByRole("option", { name: "Tiếng Việt" }).click();
 
-    await expect(testPage.locator("html")).toHaveAttribute("lang", "zh-cn", { timeout: 10_000 });
-    await expect(testPage.getByLabel("显示语言")).toBeVisible({ timeout: 10_000 });
+    await expect(testPage.locator("html")).toHaveAttribute("lang", "vi", { timeout: 10_000 });
+    await expect(testPage.getByLabel("Ngôn ngữ hiển thị")).toBeVisible({ timeout: 10_000 });
     await expect
       .poll(async () => {
         const cookies = await testPage.context().cookies();
         return cookies.find((cookie) => cookie.name === "kandev_locale")?.value;
       })
-      .toBe("zh-cn");
+      .toBe("vi");
 
-    await prCapture.screenshot("simplified-chinese-locale-desktop", {
-      caption: "Settings > General > Appearance with Simplified Chinese active",
+    await prCapture.screenshot("vietnamese-locale-desktop", {
+      caption: "Settings > General > Appearance with Vietnamese active",
     });
 
     await testPage.reload();
-    await expect(testPage.locator("html")).toHaveAttribute("lang", "zh-cn", { timeout: 10_000 });
-    await expect(testPage.getByLabel("显示语言")).toBeVisible({ timeout: 10_000 });
+    await expect(testPage.locator("html")).toHaveAttribute("lang", "vi", { timeout: 10_000 });
+    await expect(testPage.getByLabel("Ngôn ngữ hiển thị")).toBeVisible({ timeout: 10_000 });
 
-    const selectAfter = testPage.getByLabel("显示语言");
+    const selectAfter = testPage.getByLabel("Ngôn ngữ hiển thị");
     await selectAfter.click();
     await testPage.getByRole("listbox").getByRole("option", { name: "English" }).click();
     await expect(testPage.locator("html")).toHaveAttribute("lang", "en", { timeout: 10_000 });
     await expect(testPage.getByLabel("Display language")).toBeVisible({ timeout: 10_000 });
   });
-
-  for (const locale of [
-    {
-      id: "zh-tw",
-      option: "繁體中文（台灣）",
-      displayLanguage: "顯示語言",
-      screenshot: "traditional-chinese-taiwan-locale-desktop",
-      caption: "Settings > General > Appearance with Traditional Chinese (Taiwan) active",
-    },
-    {
-      id: "zh-hk",
-      option: "繁體中文（香港）",
-      displayLanguage: "顯示語言",
-      screenshot: "traditional-chinese-hong-kong-locale-desktop",
-      caption: "Settings > General > Appearance with Traditional Chinese (Hong Kong) active",
-    },
-    {
-      id: "ja",
-      option: "日本語",
-      displayLanguage: "表示言語",
-      screenshot: "japanese-locale-desktop",
-      caption: "Settings > General > Appearance with Japanese active",
-    },
-    {
-      id: "ko",
-      option: "한국어",
-      displayLanguage: "표시 언어",
-      screenshot: "korean-locale-desktop",
-      caption: "Settings > General > Appearance with Korean active",
-    },
-  ] as const) {
-    test(`switching to ${locale.option} persists through reload and can restore English`, async ({
-      testPage,
-      prCapture,
-    }) => {
-      await testPage.goto(APPEARANCE_URL);
-
-      const select = testPage.getByLabel("Display language");
-      await expect(select).toBeVisible({ timeout: 10_000 });
-      await select.click();
-      await testPage.getByRole("listbox").getByRole("option", { name: locale.option }).click();
-
-      await expect(testPage.locator("html")).toHaveAttribute("lang", locale.id, {
-        timeout: 10_000,
-      });
-      await expect(testPage.getByLabel(locale.displayLanguage)).toBeVisible({ timeout: 10_000 });
-      await expect
-        .poll(async () => {
-          const cookies = await testPage.context().cookies();
-          return cookies.find((cookie) => cookie.name === "kandev_locale")?.value;
-        })
-        .toBe(locale.id);
-
-      await prCapture.screenshot(locale.screenshot, {
-        caption: locale.caption,
-      });
-
-      await testPage.reload();
-      await expect(testPage.locator("html")).toHaveAttribute("lang", locale.id, {
-        timeout: 10_000,
-      });
-      await expect(testPage.getByLabel(locale.displayLanguage)).toBeVisible({ timeout: 10_000 });
-
-      const selectAfter = testPage.getByLabel(locale.displayLanguage);
-      await selectAfter.click();
-      await testPage.getByRole("listbox").getByRole("option", { name: "English" }).click();
-      await expect(testPage.locator("html")).toHaveAttribute("lang", "en", { timeout: 10_000 });
-      await expect(testPage.getByLabel("Display language")).toBeVisible({ timeout: 10_000 });
-    });
-  }
 
   test("switching to pseudo re-renders accented copy and survives reload", async ({
     testPage,

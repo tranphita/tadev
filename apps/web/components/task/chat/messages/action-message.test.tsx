@@ -999,7 +999,7 @@ describe("ActionMessage retained provider turn recovery feedback", () => {
     renderAction(providerError, "WAITING_FOR_INPUT");
 
     expect(screen.getByTestId("retained-turn-recovery-feedback").textContent).toContain(
-      "Kandev cannot continue automatically because this interruption does not support automatic continuation.",
+      "Tadev cannot continue automatically because this interruption does not support automatic continuation.",
     );
     expect(screen.getByTestId("retained-turn-recovery-feedback").textContent).not.toContain(
       "live agent runtime is unavailable",
@@ -1430,7 +1430,7 @@ describe("ActionMessage — managed npm runtime recovery", () => {
 
     const card = screen.getByTestId("managed-runtime-npm-recovery");
     expect(card.textContent).toContain("npm could not prepare the runtime");
-    expect(card.textContent).toContain("Kandev refreshed package data");
+    expect(card.textContent).toContain("Tadev refreshed package data");
     expect(card.textContent).not.toMatch(/ACP/i);
     expect(screen.getByText(TECHNICAL_DETAILS).closest("details")?.open).toBe(false);
     expect(

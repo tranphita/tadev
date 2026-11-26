@@ -476,7 +476,7 @@ describe("useTaskSessions foreground refresh", () => {
     vi.clearAllMocks();
   });
 
-  it("refetches a loaded session list when the Kandev window regains focus", async () => {
+  it("refetches a loaded session list when the Tadev window regains focus", async () => {
     mockState.taskSessionsByTask.itemsByTaskId[TASK_ID] = [session("old", "RUNNING")];
     mockState.taskSessionsByTask.loadedByTaskId[TASK_ID] = true;
     apiMock.listTaskSessions.mockResolvedValueOnce({ sessions: [session("old", "COMPLETED")] });

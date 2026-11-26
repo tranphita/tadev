@@ -32,7 +32,7 @@ afterEach(async () => {
 });
 
 it("renders the activity timestamp with the active locale and preserves its machine value", async () => {
-  await activateLocale("pt-pt");
+  await activateLocale("vi");
   const view = render(
     <StateProvider
       initialState={{
@@ -50,9 +50,9 @@ it("renders the activity timestamp with the active locale and preserves its mach
       new Date(updated),
     );
   expect(view.container.querySelector("time")?.getAttribute("datetime")).toBe(updated);
-  expect(view.container.querySelector("time")?.textContent).toBe(expected("pt-PT"));
+  expect(view.container.querySelector("time")?.textContent).toBe(expected("vi"));
   await act(async () => {
-    await activateLocale("ja");
+    await activateLocale("en");
   });
-  expect(view.container.querySelector("time")?.textContent).toBe(expected("ja"));
+  expect(view.container.querySelector("time")?.textContent).toBe(expected("en"));
 });

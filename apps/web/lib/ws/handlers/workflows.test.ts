@@ -161,7 +161,7 @@ describe("workflow.updated handler — hidden flag reconciles activeId", () => {
   it("clears activeId to next visible workflow when active becomes hidden", () => {
     const store = makeStore(
       [
-        { id: "wf-1", workspaceId: "ws-1", name: "Improve Kandev", hidden: false },
+        { id: "wf-1", workspaceId: "ws-1", name: "Improve Tadev", hidden: false },
         { id: "wf-2", workspaceId: "ws-1", name: "Default", hidden: false },
       ],
       "wf-1",
@@ -169,7 +169,7 @@ describe("workflow.updated handler — hidden flag reconciles activeId", () => {
     const handlers = registerWorkflowsHandlers(store);
 
     handlers["workflow.updated"]?.(
-      updatedMessage({ id: "wf-1", workspace_id: "ws-1", name: "Improve Kandev", hidden: true }),
+      updatedMessage({ id: "wf-1", workspace_id: "ws-1", name: "Improve Tadev", hidden: true }),
     );
 
     expect(store.getState().workflows.activeId).toBe("wf-2");

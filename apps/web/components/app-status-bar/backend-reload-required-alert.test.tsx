@@ -48,7 +48,7 @@ describe("BackendReloadRequiredAlert", () => {
     expect(screen.getByText("Reload required")).toBeTruthy();
     expect(
       screen.getByText(
-        "Kandev restarted. Reload this page to continue. Reloading discards unsaved changes.",
+        "Tadev restarted. Reload this page to continue. Reloading discards unsaved changes.",
       ),
     ).toBeTruthy();
     expect(screen.getByRole("button", { name: "Reload page" })).toBeTruthy();

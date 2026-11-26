@@ -44,7 +44,7 @@ test("keeps translated detail usable across phone and touch widths", async ({
   try {
     await testPage.goto(`/settings/workspaces/${workspace.id}/mcp-servers`);
     await testPage.evaluate(() => {
-      document.cookie = "kandev_locale=pt-pt; path=/";
+      document.cookie = "kandev_locale=vi; path=/";
       localStorage.setItem("theme", "dark");
     });
     await testPage.reload();
@@ -59,7 +59,7 @@ test("keeps translated detail usable across phone and touch widths", async ({
       expect(
         await testPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       ).toBe(true);
-      await testPage.screenshot({ path: testInfo.outputPath(`builtin-pt-dark-${width}.png`) });
+      await testPage.screenshot({ path: testInfo.outputPath(`builtin-vi-dark-${width}.png`) });
     }
     await testPage.evaluate(() => {
       document.cookie = "kandev_locale=en; path=/";

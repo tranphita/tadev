@@ -4,19 +4,19 @@ import { EXTERNAL_MCP_TOOL_GROUPS } from "./settings/external-mcp-tools";
 
 describe("prettifyToolTitle", () => {
   it("converts a kandev tool name to Title Case with brand prefix", () => {
-    expect(prettifyToolTitle("create_task_kandev")).toBe("Kandev: Create Task");
-    expect(prettifyToolTitle("list_workflow_steps_kandev")).toBe("Kandev: List Workflow Steps");
-    expect(prettifyToolTitle("ask_user_question_kandev")).toBe("Kandev: Ask User Question");
-    expect(prettifyToolTitle("move_task_kandev")).toBe("Kandev: Move Task");
+    expect(prettifyToolTitle("create_task_kandev")).toBe("Tadev: Create Task");
+    expect(prettifyToolTitle("list_workflow_steps_kandev")).toBe("Tadev: List Workflow Steps");
+    expect(prettifyToolTitle("ask_user_question_kandev")).toBe("Tadev: Ask User Question");
+    expect(prettifyToolTitle("move_task_kandev")).toBe("Tadev: Move Task");
   });
 
   it("uppercases known acronyms", () => {
-    expect(prettifyToolTitle("update_mcp_config_kandev")).toBe("Kandev: Update MCP Config");
-    expect(prettifyToolTitle("get_mcp_config_kandev")).toBe("Kandev: Get MCP Config");
+    expect(prettifyToolTitle("update_mcp_config_kandev")).toBe("Tadev: Update MCP Config");
+    expect(prettifyToolTitle("get_mcp_config_kandev")).toBe("Tadev: Get MCP Config");
   });
 
   it("trims surrounding whitespace, both for matches and pass-through", () => {
-    expect(prettifyToolTitle("  create_task_kandev  ")).toBe("Kandev: Create Task");
+    expect(prettifyToolTitle("  create_task_kandev  ")).toBe("Tadev: Create Task");
     expect(prettifyToolTitle("  Reading foo.ts  ")).toBe("Reading foo.ts");
   });
 
@@ -28,10 +28,10 @@ describe("prettifyToolTitle", () => {
 
   it("strips namespace prefixes used by different agents", () => {
     // Codex passes `<server>/<tool>`.
-    expect(prettifyToolTitle("kandev/get_task_plan_kandev")).toBe("Kandev: Get Task Plan");
-    expect(prettifyToolTitle("kandev/update_mcp_config_kandev")).toBe("Kandev: Update MCP Config");
+    expect(prettifyToolTitle("kandev/get_task_plan_kandev")).toBe("Tadev: Get Task Plan");
+    expect(prettifyToolTitle("kandev/update_mcp_config_kandev")).toBe("Tadev: Update MCP Config");
     // Claude-style `mcp__<server>__<tool>` prefix.
-    expect(prettifyToolTitle("mcp__kandev__create_task_kandev")).toBe("Kandev: Create Task");
+    expect(prettifyToolTitle("mcp__kandev__create_task_kandev")).toBe("Tadev: Create Task");
   });
 
   it("leaves Claude-supplied human titles unchanged", () => {
@@ -57,7 +57,7 @@ describe("prettifyToolTitle", () => {
     const names = EXTERNAL_MCP_TOOL_GROUPS.flatMap((g) => g.tools.map((t) => t.name));
     for (const name of names) {
       const out = prettifyToolTitle(name);
-      expect(out.startsWith("Kandev: ")).toBe(true);
+      expect(out.startsWith("Tadev: ")).toBe(true);
       expect(out).not.toMatch(/_/);
     }
   });

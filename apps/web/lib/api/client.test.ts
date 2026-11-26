@@ -96,7 +96,7 @@ describe("fetchJson", () => {
     });
   });
 
-  it("notifies the app for a Kandev session challenge", async () => {
+  it("notifies the app for a Tadev session challenge", async () => {
     const unauthorized = vi.fn();
     setOnUnauthorized(unauthorized);
     vi.stubGlobal(
@@ -323,7 +323,7 @@ describe("fetchBlob", () => {
     ).rejects.toMatchObject({ name: "ApiError", status: 404, message: "workspace not found" });
   });
 
-  it("notifies the app for a Kandev session challenge, like fetchJson", async () => {
+  it("notifies the app for a Tadev session challenge, like fetchJson", async () => {
     const unauthorized = vi.fn();
     setOnUnauthorized(unauthorized);
     vi.stubGlobal(

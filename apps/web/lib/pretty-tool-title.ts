@@ -15,5 +15,5 @@ export function prettifyToolTitle(raw: string): string {
     .split("_")
     .filter(Boolean)
     .map((w) => (ACRONYMS.has(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)));
-  return `Kandev: ${words.join(" ")}`;
+  return `Tadev: ${words.join(" ")}`;
 }

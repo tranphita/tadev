@@ -60,7 +60,7 @@
   "reportedWorkDisclaimer": "This confirms only the reported work item, not full project indexing.",
   "retryLanguageServer": "Retry language server",
   "serverProcessStarted": "Server process started",
-  "serverStillInitializing": "The server process is still running while Kandev waits for LSP initialize.",
+  "serverStillInitializing": "The server process is still running while Tadev waits for LSP initialize.",
   "serverWorkFinished": "Server-reported work finished",
   "startLanguageServer": "Start language server",
   "startServerForProgress": "Start the language server to receive project progress.",

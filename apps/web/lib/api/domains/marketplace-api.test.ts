@@ -51,7 +51,7 @@ function entry(overrides: Record<string, unknown> = {}) {
     updated_at: "2026-07-17T00:00:00Z",
     install_state: "available",
     source_id: "official",
-    source_name: "Kandev Official",
+    source_name: "Tadev Official",
     ...overrides,
   };
 }
@@ -102,7 +102,7 @@ describe("marketplace sources", () => {
     fetchSpy.mockResolvedValueOnce(
       jsonResponse({
         sources: [
-          { id: "official", name: "Kandev Official", url: "u", enabled: true, builtin: true },
+          { id: "official", name: "Tadev Official", url: "u", enabled: true, builtin: true },
         ],
       }),
     );

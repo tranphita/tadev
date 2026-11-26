@@ -338,7 +338,7 @@ test("localized time slots respect the fine-pointer width breakpoint", async ({
   await filters.saveOverwrite();
   await filters.close();
 
-  for (const locale of ["zh-cn", "pseudo", "ja"]) {
+  for (const locale of ["pseudo", "vi"]) {
     const origin = new URL(testPage.url()).origin;
     await testPage.context().addCookies([{ name: "kandev_locale", value: locale, url: origin }]);
     await testPage.reload();
@@ -379,7 +379,7 @@ test("localized time slots respect the fine-pointer width breakpoint", async ({
       const visualTimeBox = await visualTime.boundingBox();
       expect(visualTimeBox).not.toBeNull();
       expect(visualTimeBox!.width).toBeGreaterThan(44);
-      await expect(visualTime).toHaveText("99年以上");
+      await expect(visualTime).toHaveText("99+ năm");
       expect(timeBox!.width).toBeGreaterThanOrEqual(44);
       expect(actionBox!.width).toBeGreaterThanOrEqual(44);
       expect(Math.round(actionBox!.height * 1_000) / 1_000).toBeGreaterThanOrEqual(44);
@@ -403,7 +403,7 @@ test("localized time slots respect the fine-pointer width breakpoint", async ({
   const coarseOrigin = new URL(testPage.url()).origin;
   await coarseDesktopTestPage
     .context()
-    .addCookies([{ name: "kandev_locale", value: "ja", url: coarseOrigin }]);
+    .addCookies([{ name: "kandev_locale", value: "vi", url: coarseOrigin }]);
   await coarseDesktopTestPage.clock.setFixedTime(
     new Date(Date.parse(task.updated_at) + 101 * 365 * 24 * 60 * 60 * 1000),
   );
@@ -428,7 +428,7 @@ test("localized time slots respect the fine-pointer width breakpoint", async ({
     await expect(row.getByTestId("sidebar-task-trailing-time")).toBeVisible();
     await expect(
       row.getByTestId("sidebar-task-trailing-time").locator('[aria-hidden="true"]'),
-    ).toHaveText("99年以上");
+    ).toHaveText("99+ năm");
     await expectTouchSizedTimeSlot(row, 44);
   }
 });

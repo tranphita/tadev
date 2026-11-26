@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import type { AutomationRun } from "@/lib/types/automation";
 import { MobileAutomationRow } from "./mobile-automation-row";
 import i18next from "i18next";
-import ptAutomations from "@/src/locales/pt-pt/automations.json";
+import viAutomations from "@/src/locales/vi/automations.json";
 
 vi.mock("@/lib/routing/client-router", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 afterEach(async () => {
@@ -57,8 +57,8 @@ it.each([
 });
 it("localized long status preserves name, description and row navigation", async () => {
   const i18n = i18next;
-  i18n.addResourceBundle("pt-pt", "automations", ptAutomations);
-  await i18n.changeLanguage("pt-pt");
+  i18n.addResourceBundle("vi", "automations", viAutomations);
+  await i18n.changeLanguage("vi");
   const onNavigate = vi.fn();
   render(
     <MobileAutomationRow
@@ -73,10 +73,10 @@ it("localized long status preserves name, description and row navigation", async
     />,
   );
   const row = screen.getByRole("link", { name: shortcut.label });
-  expect(row.textContent).toContain(ptAutomations.runStatusRetrySchedulingFailed);
+  expect(row.textContent).toContain(viAutomations.runStatusRetrySchedulingFailed);
   expect(row.getAttribute("href")).toBe(shortcut.href);
   expect(document.getElementById(row.getAttribute("aria-describedby")!)?.textContent).toBe(
-    `${ptAutomations.runStatusRetrySchedulingFailed}.`,
+    `${viAutomations.runStatusRetrySchedulingFailed}.`,
   );
   fireEvent.click(row);
   expect(onNavigate).toHaveBeenCalledOnce();

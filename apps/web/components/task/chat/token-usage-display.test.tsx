@@ -259,7 +259,7 @@ function readCompactionHelp(getByLabelText: (text: string) => HTMLElement): HTML
 }
 
 function expectProviderNeutralHelp(help: HTMLElement) {
-  expect(help.textContent).toContain("Kandev infers this count from context usage drops");
+  expect(help.textContent).toContain("Tadev infers this count from context usage drops");
   expect(help.textContent).toContain("Missing samples or provider resets can affect accuracy");
   expect(help.textContent).not.toContain("Copilot");
 }

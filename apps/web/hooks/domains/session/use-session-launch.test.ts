@@ -25,7 +25,7 @@ describe("useSessionLaunch", () => {
     });
 
     expect(result.current.error).toBe(
-      "Kandev is checking the agent after a restart. Wait for this check to finish before resuming.",
+      "Tadev is checking the agent after a restart. Wait for this check to finish before resuming.",
     );
   });
 

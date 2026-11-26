@@ -37,7 +37,7 @@ type HandlerRenderProps = {
 const prDefault: SavedPreset = {
   id: "saved-pr",
   kind: "pr",
-  label: "Kandev PRs",
+  label: "Tadev PRs",
   customQuery: "author:@me is:open",
   repoFilter: "kdlbs/kandev",
   createdAt: "2026-08-07T00:00:00Z",
@@ -48,7 +48,7 @@ const issueDefault: SavedPreset = {
   ...prDefault,
   id: "saved-issue",
   kind: "issue",
-  label: "Kandev issues",
+  label: "Tadev issues",
   customQuery: "assignee:@me label:bug",
 };
 

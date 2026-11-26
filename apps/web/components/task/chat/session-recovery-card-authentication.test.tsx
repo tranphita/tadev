@@ -7,7 +7,7 @@ import type { ActiveSessionRecovery } from "@/lib/active-session-recovery";
 import type { SessionRecoveryActions } from "@/hooks/domains/session/use-session-recovery-actions";
 import { SessionRecoveryCard } from "./session-recovery-card";
 import { i18n } from "@/lib/i18n";
-import ptTask from "@/src/locales/pt-pt/task.json";
+import viTask from "@/src/locales/vi/task.json";
 import { TooltipProvider } from "@kandev/ui/tooltip";
 
 vi.mock("@/components/toast-provider", () => ({ useToast: () => ({ toast: vi.fn() }) }));
@@ -437,7 +437,7 @@ describe("authentication method guidance", () => {
     expect(card.textContent).not.toContain("cursor_login login");
   });
 
-  it("keeps advertised terminal commands copyable without launching the Kandev host shell", () => {
+  it("keeps advertised terminal commands copyable without launching the Tadev host shell", () => {
     const model = authenticationModel();
     renderCard({
       ...model,
@@ -491,7 +491,7 @@ describe("authentication method guidance", () => {
   });
 
   it("updates provider guidance when the selected locale changes", async () => {
-    i18n.addResourceBundle("pt-pt", "task", ptTask, true, true);
+    i18n.addResourceBundle("vi", "task", viTask, true, true);
     renderCard({
       sessionId: session.id,
       stamp: "auth-locale",
@@ -505,9 +505,9 @@ describe("authentication method guidance", () => {
     });
 
     try {
-      await act(() => i18n.changeLanguage("pt-pt"));
+      await act(() => i18n.changeLanguage("vi"));
       expect(screen.getByTestId(RECOVERY_CARD_TEST_ID).textContent).toContain(
-        "É necessária autenticação em Cursor. Inicie sessão no anfitrião de execução antes de tentar novamente.",
+        "Cần xác thực Cursor. Hãy đăng nhập trên máy thực thi trước khi thử lại.",
       );
     } finally {
       cleanup();

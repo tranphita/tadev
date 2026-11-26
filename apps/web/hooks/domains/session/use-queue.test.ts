@@ -271,7 +271,7 @@ describe("useQueue", () => {
     );
   });
 
-  it("refetches a stale queue snapshot when the Kandev window regains focus", async () => {
+  it("refetches a stale queue snapshot when the Tadev window regains focus", async () => {
     renderHook(() => useQueue(SESSION_ID));
     await waitFor(() => expect(queueApiMock.getQueueStatus).toHaveBeenCalledTimes(1));
     queueApiMock.getQueueStatus.mockClear();
