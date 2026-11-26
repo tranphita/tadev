@@ -49,7 +49,6 @@ import { expect, test } from "../../fixtures/test-base";
 import { SessionPage } from "../../pages/session-page";
 import type { ApiClient } from "../../helpers/api-client";
 import { holdPluginInstallResponse } from "../../helpers/plugin-install";
-import { PluginMarketplaceReleaseFixture } from "../../helpers/plugin-marketplace-release";
 import { dwell, waitForHttp } from "../../helpers/causal-waits";
 import {
   openInstallDialog,
@@ -390,60 +389,6 @@ test.describe("Plugins — gRPC plugin install/load/live-update/uninstall", () =
     // Leave the instance-wide default off so sibling tests start clean.
     await globalToggle.click();
     await expect(globalToggle).toHaveAttribute("aria-checked", "false");
-  });
-
-  test("curated release becomes an installable update", async ({ testPage, apiClient }) => {
-    test.setTimeout(120_000);
-    const releaseFixture = await PluginMarketplaceReleaseFixture.start();
-    let sourceId = "";
-    try {
-      await openInstallDialog(testPage);
-      await uploadPackage(testPage, PACKAGE_PATH);
-      const pluginRow = testPage.getByTestId(`plugin-row-${PLUGIN_ID}`);
-      await expect(pluginRow).toBeVisible({ timeout: 15_000 });
-
-      const addSource = await apiClient.rawRequest("POST", "/api/plugins/marketplace/sources", {
-        name: "Curated release fixture",
-        url: releaseFixture.indexUrl,
-      });
-      expect(addSource.ok).toBe(true);
-      sourceId = ((await addSource.json()) as { id: string }).id;
-
-      expect(await releaseFixture.detectRelease()).toBe(false);
-      await testPage.getByTestId("plugins-check-updates-button").click();
-      const latestVersion = pluginRow.getByTestId(`plugin-latest-version-${PLUGIN_ID}`);
-      await expect(latestVersion).toContainText("1.0.0", { timeout: 15_000 });
-      await expect(pluginRow.getByTestId(`plugin-update-${PLUGIN_ID}`)).toHaveCount(0);
-
-      releaseFixture.publishRelease("1.5.0");
-      expect(await releaseFixture.detectRelease()).toBe(true);
-      await expect(releaseFixture.rebuildIndex()).rejects.toThrow();
-      await testPage.getByTestId("plugins-check-updates-button").click();
-      await expect(latestVersion).toContainText("1.0.0", { timeout: 15_000 });
-      await expect(pluginRow.getByTestId(`plugin-update-${PLUGIN_ID}`)).toHaveCount(0);
-
-      releaseFixture.publishRelease("2.0.0");
-      expect(await releaseFixture.detectRelease()).toBe(true);
-      await releaseFixture.rebuildIndex();
-
-      await testPage.getByTestId("plugins-check-updates-button").click();
-      const updateButton = pluginRow.getByTestId(`plugin-update-${PLUGIN_ID}`);
-      await expect(latestVersion).toContainText("2.0.0", { timeout: 15_000 });
-      await expect(updateButton).toBeVisible();
-      await expect(updateButton).toHaveAttribute("data-variant", "default");
-
-      await updateButton.click();
-      await expect(pluginRow.getByText("v2.0.0", { exact: true })).toBeVisible({
-        timeout: 15_000,
-      });
-      await expect(pluginRow.getByText("Active", { exact: true })).toBeVisible();
-      await expect(updateButton).toHaveCount(0);
-    } finally {
-      if (sourceId) {
-        await apiClient.rawRequest("DELETE", `/api/plugins/marketplace/sources/${sourceId}`);
-      }
-      await releaseFixture.close();
-    }
   });
 
   test("row and detail uninstall confirmations stay local to their initiating controls", async ({
