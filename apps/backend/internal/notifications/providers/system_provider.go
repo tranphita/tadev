@@ -97,7 +97,7 @@ func parseSystemConfig(raw map[string]interface{}) (systemConfig, error) {
 	cfg := systemConfig{
 		SoundEnabled: false,
 		SoundFile:    "",
-		AppName:      "Kandev",
+		AppName:      "Tadev",
 		IconPath:     "",
 		Locale:       systemNotificationLocale(),
 		TimeoutMS:    10000,

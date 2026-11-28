@@ -10,9 +10,9 @@ import (
 
 // toolTruncationSuffix marks a bounded text carrier. It is ordinary text in an
 // existing content block, not a new metadata namespace or wire field.
-const toolTruncationSuffix = " … [truncated by Kandev]"
+const toolTruncationSuffix = " … [truncated by Tadev]"
 
-const toolOmissionNotice = "[Kandev omitted oversized tool display data]"
+const toolOmissionNotice = "[Tadev omitted oversized tool display data]"
 
 const (
 	toolDisplayItemNodes = 256

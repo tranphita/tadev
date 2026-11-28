@@ -15,7 +15,7 @@ import (
 	"github.com/kandev/kandev/internal/agentctl/types"
 )
 
-var ErrPassthroughUnsupported = errors.New("remote helper does not support CLI passthrough. Update Kandev and start a fresh session")
+var ErrPassthroughUnsupported = errors.New("remote helper does not support CLI passthrough. Update Tadev and start a fresh session")
 var ErrPassthroughConflict = errors.New("remote CLI ownership changed. Reconnect before retrying")
 var ErrPassthroughNotFound = errors.New("remote passthrough process is not available")
 var ErrPassthroughCLIUnavailable = errors.New("remote CLI could not start. Check that the selected CLI is installed and executable")

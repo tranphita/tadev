@@ -127,7 +127,7 @@ test.describe("Mobile GitLab parity", () => {
       confirmation,
     );
     expect(compactBounds.height).toBeLessThan(originalHeight);
-    await expect(testPage.getByText("Kandev update available", { exact: true })).toBeHidden();
+    await expect(testPage.getByText("Tadev update available", { exact: true })).toBeHidden();
     await testPage.screenshot({
       path: testInfo.outputPath("compact-saved-query-confirmation.png"),
     });

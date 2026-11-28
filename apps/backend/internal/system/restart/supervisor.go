@@ -78,7 +78,7 @@ func (m *SupervisorManager) RequestRestart(ctx context.Context) (RestartResponse
 	if !resp.Accepted {
 		return RestartResponse{Accepted: false, Message: resp.Message}, fmt.Errorf("supervisor rejected restart: %s", resp.Message)
 	}
-	return RestartResponse{Accepted: true, Message: "Restart requested. Kandev will be unavailable briefly."}, nil
+	return RestartResponse{Accepted: true, Message: "Restart requested. Tadev will be unavailable briefly."}, nil
 }
 
 func (m *SupervisorManager) probe(ctx context.Context) error {

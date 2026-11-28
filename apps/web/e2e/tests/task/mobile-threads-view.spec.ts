@@ -715,7 +715,7 @@ test.describe("Mobile Threads view", () => {
     const viewportHeight = testPage.viewportSize()!.height;
     expect(compactBox.height).toBeLessThan(viewportHeight * 0.6);
     await expect(drawer).toHaveAttribute("id", drawerId!);
-    await expect(testPage.getByText("Kandev update available", { exact: true })).toBeHidden();
+    await expect(testPage.getByText("Tadev update available", { exact: true })).toBeHidden();
     await testPage.screenshot({ path: testInfo.outputPath("compact-view-confirmation.png") });
     await testInfo.attach("confirmation bounds", {
       body: JSON.stringify({

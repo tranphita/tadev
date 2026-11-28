@@ -590,7 +590,7 @@ func (s *Service) buildSemanticMessage(ctx context.Context, taskID, eventType st
 
 func semanticMessageCopy(eventType, taskTitle string) (string, string) {
 	if eventType == EventSystemUpdateAvailable {
-		return "Kandev update available", fmt.Sprintf("Kandev %s is available. Open Settings > System > Updates to review it.", taskTitle)
+		return "Tadev update available", fmt.Sprintf("Tadev %s is available. Open Settings > System > Updates to review it.", taskTitle)
 	}
 	if eventType == EventTaskSessionPermissionAsked {
 		if taskTitle == "" {

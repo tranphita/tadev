@@ -362,7 +362,7 @@ func TestCreateWorktree_ManagedRefreshFailureUsesLocalCheckoutBranch(t *testing.
 	if wt.FetchWarning == "" {
 		t.Fatal("local checkout fallback did not surface a fetch warning")
 	}
-	wantDetail := fmt.Sprintf("The local checkout branch %q was verified after refresh failed. Kandev did not change Git refs.", checkoutBranch)
+	wantDetail := fmt.Sprintf("The local checkout branch %q was verified after refresh failed. Tadev did not change Git refs.", checkoutBranch)
 	if wt.FetchWarningDetail != wantDetail {
 		t.Fatalf("fetch warning detail = %q, want bounded detail %q", wt.FetchWarningDetail, wantDetail)
 	}

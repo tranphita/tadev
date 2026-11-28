@@ -1,9 +1,9 @@
 const FALLBACK_REASON_KEY = "settings:updateChannelUnavailable";
 
 const REASON_KEYS: Readonly<Record<string, string>> = {
-  "Nightly updates require a Kandev-managed npm or npx user service.":
+  "Nightly updates require a Tadev-managed npm or npx user service.":
     "settings:updateChannelRequiresManagedService",
-  "Nightly updates require valid Kandev service metadata.":
+  "Nightly updates require valid Tadev service metadata.":
     "settings:updateChannelRequiresServiceMetadata",
   "Nightly updates are only available for user services.":
     "settings:updateChannelRequiresUserService",

@@ -104,7 +104,7 @@ func TestAllToolDeliverySearchContinuesToTerminal(t *testing.T) {
 				require.NotNil(t, retained.NormalizedPayload.CodeSearch())
 				require.True(t, retained.NormalizedPayload.CodeSearch().Output.FileCount == 2)
 				require.Less(t, len(retained.ToolCallContents[0].Content.Text), incidentBytes)
-				require.True(t, strings.Contains(retained.ToolCallContents[0].Content.Text, "truncated by Kandev"))
+				require.True(t, strings.Contains(retained.ToolCallContents[0].Content.Text, "truncated by Tadev"))
 				require.Equal(t, adapter.EventTypeComplete, events[2].Type)
 				require.NotEqual(t, deliveryStorageError, manager.DeliveryHealth().State)
 			})

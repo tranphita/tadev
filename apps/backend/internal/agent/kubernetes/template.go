@@ -299,5 +299,5 @@ func isPathAtOrBelow(candidate, root string) bool {
 }
 
 func reservedField(suffix string) error {
-	return fieldError(podTemplateFieldPrefix+suffix, "is reserved for Kandev")
+	return fieldError(podTemplateFieldPrefix+suffix, "is reserved for Tadev")
 }

@@ -311,8 +311,8 @@ func busyLabel(kind Kind) string {
 	case KindMaintenanceRunning:
 		return "Another storage maintenance run is running"
 	case KindQuietPeriod:
-		return "Kandev is in its configured idle period"
+		return "Tadev is in its configured idle period"
 	default:
-		return "Kandev host activity is running"
+		return "Tadev host activity is running"
 	}
 }

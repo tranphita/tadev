@@ -180,7 +180,7 @@ test.describe("managed agent runtime updates", () => {
     expect(runtime.postCount()).toBe(0);
   });
 
-  test("uses a structural request to return to the Kandev default", async ({ testPage }) => {
+  test("uses a structural request to return to the Tadev default", async ({ testPage }) => {
     const runtime = await installRuntimeUpdateFixture(testPage);
 
     await testPage.goto("/settings/agents");

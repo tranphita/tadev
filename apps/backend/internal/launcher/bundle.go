@@ -47,7 +47,7 @@ func resolveRuntimeBundle(build ...BuildInfo) (runtimeBundle, error) {
 		return validateRuntimeBundle(dir, "executable", identity)
 	}
 	return runtimeBundle{}, fmt.Errorf(
-		"no Kandev runtime found; KANDEV_BUNDLE_DIR is not set and no bundle was found next to the launcher")
+		"no Tadev runtime found; KANDEV_BUNDLE_DIR is not set and no bundle was found next to the launcher")
 }
 
 // bundleDirFromExecutable locates the bundle from the running launcher's own

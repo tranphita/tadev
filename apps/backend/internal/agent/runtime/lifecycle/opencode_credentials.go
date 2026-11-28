@@ -91,7 +91,7 @@ func collectOpenCodeCredentialExport(ctx context.Context, cancel context.CancelF
 	cmd.Stdout = &output
 	err := runOpenCodeExport(ctx, cmd)
 	if err != nil {
-		return nil, errors.New("OpenCode credential export failed; sign in on the Kandev host with a supported V2 CLI")
+		return nil, errors.New("OpenCode credential export failed; sign in on the Tadev host with a supported V2 CLI")
 	}
 	data := output.buffer.Bytes()
 	var entries []json.RawMessage

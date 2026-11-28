@@ -144,7 +144,7 @@ test.describe("Workspace MCP configuration", () => {
 
     const review = testPage.getByRole("dialog");
     await expect(review).toContainText("@kandev/example-tools@1.0.0");
-    await expect(review).toContainText("Kandev-curated template");
+    await expect(review).toContainText("Tadev-curated template");
     await review
       .getByRole("textbox", { name: "Runtime name" })
       .fill(`${TEST_RUNTIME_PREFIX}example-tools`);
@@ -215,7 +215,7 @@ test.describe("Workspace MCP configuration", () => {
               revision: 1,
               source: "registry",
               publisher_supplied: true,
-              trust_notice: "Publisher-supplied metadata. This is not a Kandev security review.",
+              trust_notice: "Publisher-supplied metadata. This is not a Tadev security review.",
               choices: [
                 {
                   id: "package-0",

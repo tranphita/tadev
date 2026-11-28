@@ -167,7 +167,7 @@ describe("UpdatesCard self-update", () => {
       updates: updates({
         install: { running_as_service: false, managed_service: false },
         apply_supported: false,
-        apply_unsupported_reason: "Kandev is not running as a managed service.",
+        apply_unsupported_reason: "Tadev is not running as a managed service.",
         manual_commands: ["kandev service install"],
       }),
       check: vi.fn(),
@@ -178,7 +178,7 @@ describe("UpdatesCard self-update", () => {
 
     expect(screen.queryByTestId(APPLY_TESTID)).toBeNull();
     expect(screen.getByTestId("system-updates-manual").textContent).toContain(
-      "Kandev is not running as a managed service.",
+      "Tadev is not running as a managed service.",
     );
   });
 
@@ -629,7 +629,7 @@ describe("UpdatesCard channel availability", () => {
       updates: updates({
         channel_editable: false,
         channel_unsupported_reason:
-          "Nightly updates require a Kandev-managed npm or npx user service.",
+          "Nightly updates require a Tadev-managed npm or npx user service.",
       }),
       check: vi.fn(),
       reload: vi.fn(),
@@ -648,7 +648,7 @@ describe("UpdatesCard channel availability", () => {
     expect(stable.getAttribute("aria-describedby")).toContain(reasonId);
     expect(nightly.getAttribute("aria-describedby")).toContain(reasonId);
     expect(screen.getByTestId("system-updates-channel-reason").textContent).toContain(
-      "Kandev-managed npm or npx user service",
+      "Tadev-managed npm or npx user service",
     );
   });
 

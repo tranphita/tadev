@@ -33,10 +33,10 @@ func (s *Service) recordTurnStatusNotice(ctx context.Context, data watcher.Agent
 	switch {
 	case data.CancelCause == cancelCauseOfflineBudget:
 		kind, at = turnStatusKindPaused, data.CancelDecidedAt
-		content = "The turn was paused because Kandev stayed unreachable beyond the offline budget."
+		content = "The turn was paused because Tadev stayed unreachable beyond the offline budget."
 	case data.DetachedAtCommit:
 		kind, at = turnStatusKindDetached, data.CommittedAt
-		content = "The turn ended while Kandev was unreachable."
+		content = "The turn ended while Tadev was unreachable."
 	default:
 		return
 	}

@@ -1070,7 +1070,7 @@ func TestService_CreateTask_RejectsUnmatchedTaskWorktreeLocalPath(t *testing.T) 
 	if err == nil {
 		t.Fatal("expected CreateTask to reject unmatched task-worktree local path")
 	}
-	if !strings.Contains(err.Error(), "points at a Kandev task worktree") {
+	if !strings.Contains(err.Error(), "points at a Tadev task worktree") {
 		t.Fatalf("expected task-worktree local path error, got %v", err)
 	}
 	repos, listErr := repo.ListRepositories(ctx, workspaceID)
@@ -1176,7 +1176,7 @@ func TestService_CreateTask_ErrorsForTaskWorktreeRepositoryWithoutProviderIdenti
 	if err == nil {
 		t.Fatal("expected missing provider identity error")
 	}
-	if !strings.Contains(err.Error(), "points at a Kandev task worktree") {
+	if !strings.Contains(err.Error(), "points at a Tadev task worktree") {
 		t.Fatalf("expected task worktree provider identity error, got %v", err)
 	}
 	repos, listErr := repo.ListRepositories(ctx, workspaceID)

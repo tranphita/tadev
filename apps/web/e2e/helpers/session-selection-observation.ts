@@ -58,7 +58,7 @@ export type SelectionToast = { title: string; description: string; icons: string
 /** The background update hook emits this default informational notice. */
 export function isBackgroundUpdateNotice(toast: SelectionToast) {
   return (
-    toast.title === "Kandev update available" &&
+    toast.title === "Tadev update available" &&
     /^Kandev \S+ is available\. Open Settings > System > Updates to review it\.$/.test(
       toast.description,
     ) &&

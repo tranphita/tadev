@@ -888,13 +888,13 @@ test.describe("i18n pseudo-locale coverage", () => {
     await runtime.emit("system.update_available", {
       version: "v9.8.7",
       occurrence_id: "pseudo-update-v9.8.7",
-      title: "Kandev update available",
+      title: "Tadev update available",
       body: "Kandev v9.8.7 is available. Open Settings > System > Updates to review it.",
     });
     await runtime.emit("system.update_available", {
       version: "v1.2.3",
       occurrence_id: "pseudo-update-v1.2.3",
-      title: "Kandev update available",
+      title: "Tadev update available",
       body: "Kandev v1.2.3 is available. Open Settings > System > Updates to review it.",
     });
     await expect(testPage.getByTestId("toast-message").filter({ hasText: "v9.8.7" })).toBeVisible();

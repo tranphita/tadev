@@ -47,7 +47,7 @@ test.describe("Mobile Quick Terminal render continuity", () => {
         viewport.top + viewport.height + 1,
       );
       await expect(dialog.locator(".xterm-helper-textarea")).toBeFocused();
-      await expect(testPage.getByText("Kandev update available", { exact: true })).toBeHidden({
+      await expect(testPage.getByText("Tadev update available", { exact: true })).toBeHidden({
         timeout: 10_000,
       });
       if (prCapture.capturing) {

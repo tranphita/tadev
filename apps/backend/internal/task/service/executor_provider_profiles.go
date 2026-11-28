@@ -62,7 +62,7 @@ func executorProviderSchemaFields(schema map[string]any) (map[string]executorPro
 	fields := make(map[string]executorProviderField, len(properties))
 	for name, raw := range properties {
 		if _, reserved := kandevExecutorProfileKeys[name]; reserved {
-			return nil, nil, fmt.Errorf("%w: provider profile field %q is reserved by Kandev", ErrInvalidExecutorConfig, name)
+			return nil, nil, fmt.Errorf("%w: provider profile field %q is reserved by Tadev", ErrInvalidExecutorConfig, name)
 		}
 		property, ok := schemaMap(raw)
 		if !ok {

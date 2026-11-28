@@ -47,8 +47,8 @@
   "startup.page.progressUnavailable": "Không thể đo tiến độ cho bước này.",
   "startup.page.stalled": "Bị treo trong {{duration}}",
   "startup.page.timings": "Thời gian khởi động",
-  "startup.page.title": "Kandev đang khởi động",
-  "startup.page.waiting": "Kandev đang khởi động và chưa thể truy cập.",
+  "startup.page.title": "Tadev đang khởi động",
+  "startup.page.waiting": "Tadev đang khởi động và chưa thể truy cập.",
   "startup.phase.applying_migrations": "Đang áp dụng migration",
   "startup.phase.backing_up_database": "Đang sao lưu cơ sở dữ liệu",
   "startup.phase.initializing_services": "Đang khởi tạo dịch vụ",
@@ -81,5 +81,5 @@
   "startup.unit.turns_other": "lượt",
   "webapp.assetReadFailed": "Không thể đọc tài nguyên web.",
   "webapp.devServerUnavailable": "Máy chủ dev Vite không khả dụng.",
-  "webapp.shellUnavailable": "Ứng dụng web Kandev không khả dụng."
+  "webapp.shellUnavailable": "Ứng dụng web Tadev không khả dụng."
 }

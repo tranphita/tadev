@@ -59,7 +59,7 @@ test.describe("Quick Terminal render continuity", () => {
       if (prCapture.capturing) {
         const dialog = testPage.getByRole("dialog", { name: "Quick Chat" });
         await expect(dialog).toBeVisible();
-        await expect(testPage.getByText("Kandev update available", { exact: true })).toBeHidden({
+        await expect(testPage.getByText("Tadev update available", { exact: true })).toBeHidden({
           timeout: 10_000,
         });
         await prepareQuickTerminalForCapture(testPage, terminalInput);

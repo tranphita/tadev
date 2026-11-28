@@ -65,7 +65,7 @@ type BusyError struct {
 	ForceAvailable bool                    `json:"force_available"`
 }
 
-func (e *BusyError) Error() string { return "storage cleanup is blocked by active Kandev work" }
+func (e *BusyError) Error() string { return "storage cleanup is blocked by active Tadev work" }
 
 func NewRunner(config RunnerConfig) *Runner {
 	newID := config.NewID

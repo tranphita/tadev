@@ -101,7 +101,7 @@ func (e *backendHealthError) Error() string {
 			if observation.Outcome == healthOutcomeForeignProcess {
 				return fmt.Sprintf(
 					"backend port %s answered a health check from a different process "+
-						"(missing/mismatched launcher token). Another Kandev instance may already own it, "+
+						"(missing/mismatched launcher token). Another Tadev instance may already own it, "+
 						"or the runtime bundle predates v0.66.0",
 					healthPort(observation.URL),
 				)

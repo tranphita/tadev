@@ -24,7 +24,7 @@ func TestRepositoryCheckoutOptionsReachLaunch(t *testing.T) {
 func TestRepositoryCheckoutOptionsRejectExecutorCredentialMode(t *testing.T) {
 	executor := &Executor{githubCredentialPolicyResolver: fakeTaskGitCredentialPolicyResolver{policy: TaskGitCredentialPolicy{Mode: taskGitCredentialsModeExecutor}}}
 	_, err := executor.ensureTaskCheckoutPath(context.Background(), "task", "session", &models.Repository{WorkspaceID: "workspace", Provider: "github", ProviderOwner: "owner", ProviderName: "repo"}, &models.RepositoryCheckoutOptions{Version: 1, DownloadMode: models.DownloadOnDemand})
-	if err == nil || !strings.Contains(err.Error(), "Kandev-managed Git credentials") {
+	if err == nil || !strings.Contains(err.Error(), "Tadev-managed Git credentials") {
 		t.Fatalf("credential mode was not rejected: %v", err)
 	}
 }

@@ -18,7 +18,7 @@ export async function localizedReleaseNotice(
   await runtime.emit("system.update_available", {
     occurrence_id: "release-localized-v99.0.1",
     version: "v99.0.1",
-    title: "Kandev update available",
+    title: "Tadev update available",
     body: "Kandev v99.0.1 is available. Open Settings > System > Updates to review it.",
   });
   const toast = page.getByTestId("toast-message").filter({ hasText: "v99.0.1" });

@@ -71,7 +71,7 @@ describe("native session selection observation", () => {
 });
 
 const update = {
-  title: "Kandev update available",
+  title: "Tadev update available",
   description: "Kandev v1.2.3 is available. Open Settings > System > Updates to review it.",
   icons: ["tabler-icon tabler-icon-info-circle h-5 w-5"],
 };

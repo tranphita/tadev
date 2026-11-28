@@ -16,7 +16,7 @@ import (
 
 var (
 	// ErrNotOwned is returned when the managed path lacks Kandev's marker.
-	ErrNotOwned             = errors.New("go cache is not owned by Kandev")
+	ErrNotOwned             = errors.New("go cache is not owned by Tadev")
 	ErrAdoptionConfirmation = errors.New("go cache adoption requires ADOPT confirmation")
 )
 
@@ -308,7 +308,7 @@ func (p *Provider) cleanupWithSettingsLocked(
 		return result, fmt.Errorf("go-cache trash path must be absolute: %q", trashRoot)
 	}
 	if pathsOverlap(cachePath, trashRoot) {
-		return result, errors.New("go cache and Kandev trash must not contain each other")
+		return result, errors.New("go cache and Tadev trash must not contain each other")
 	}
 	rootHandle, err := p.openValidatedCacheRoot(cachePath, adopted, cacheFilesystemIdentity)
 	if err != nil {
@@ -337,7 +337,7 @@ func (p *Provider) ValidateAdoption(_ context.Context, path, confirmation string
 		return fmt.Errorf("go-cache trash path must be absolute: %q", trashRoot)
 	}
 	if pathsOverlap(path, trashRoot) {
-		return errors.New("adopted Go cache and Kandev trash must not contain each other")
+		return errors.New("adopted Go cache and Tadev trash must not contain each other")
 	}
 	if err := p.validateCacheAndTrash(path); err != nil {
 		return err

@@ -72,8 +72,8 @@ func (i *linuxInhibitor) Acquire(ctx context.Context) (Lease, error) {
 		login1Interface+".Inhibit",
 		0,
 		"sleep",
-		"Kandev",
-		"A Kandev task is running",
+		"Tadev",
+		"A Tadev task is running",
 		"block",
 	)
 	if call.Err != nil {

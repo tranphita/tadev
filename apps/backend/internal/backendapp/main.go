@@ -196,7 +196,7 @@ func parseBackendFlags(args []string) (backendFlags, func(), error) {
 	flags.BoolVar(&out.Version, versionFieldKey, false, "Show version information")
 	flags.Usage = func() {
 		_, _ = fmt.Fprintf(flags.Output(), "Usage: kandev __backend [options]\n\n")
-		_, _ = fmt.Fprintf(flags.Output(), "Kandev backend server. This mode is normally started by the launcher.\n\n")
+		_, _ = fmt.Fprintf(flags.Output(), "Tadev backend server. This mode is normally started by the launcher.\n\n")
 		_, _ = fmt.Fprintf(flags.Output(), "Options:\n")
 		flags.PrintDefaults()
 	}
@@ -313,7 +313,7 @@ func Run(args []string, build BuildInfo) int {
 	}()
 	logger.SetDefault(log)
 
-	log.Info("Starting Kandev (unified mode)...",
+	log.Info("Starting Tadev (unified mode)...",
 		zap.String("db_path", cfg.Database.Path),
 	)
 

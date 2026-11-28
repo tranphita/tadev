@@ -175,7 +175,7 @@ var registrations = []runtimeFlagRegistration{
 			Stability:   StabilityExperimental,
 			RiskLevel:   RiskHigh,
 			RiskDescription: "Canvas applications execute arbitrary packaged browser code in a sandboxed runtime and " +
-				"can access only explicitly granted Kandev data.",
+				"can access only explicitly granted Tadev data.",
 			RestartRequired: true,
 			Mutable:         true,
 		},
@@ -273,7 +273,7 @@ var registrations = []runtimeFlagRegistration{
 			EnvVar:          "KANDEV_FEATURES_OPENCODE_PLUGIN",
 			Kind:            KindFeature,
 			Label:           "OpenCode integration plugin",
-			Description:     "Supplies the Kandev integration plugin to supported OpenCode v2 task launches so native background shell outcomes can settle existing jobs.",
+			Description:     "Supplies the Tadev integration plugin to supported OpenCode v2 task launches so native background shell outcomes can settle existing jobs.",
 			Stability:       StabilityExperimental,
 			RiskLevel:       RiskMedium,
 			RiskDescription: "The plugin observes native shell terminal facts through a private loopback callback. Enable it only for OpenCode v2 2.2.0 sessions; unsupported versions keep ordinary ACP behavior.",

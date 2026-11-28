@@ -675,7 +675,7 @@ func formatGitOriginError(repositoryPath string, output []byte, err error) error
 	diagnostic := redactCloneOutput(string(output), "")
 	if strings.Contains(strings.ToLower(diagnostic), "detected dubious ownership") {
 		return fmt.Errorf(
-			"%w: Git rejected managed checkout %q because its filesystem owner differs from the Kandev service account; ensure that account owns the checkout or reinstall Kandev with the intended account (git: %s)",
+			"%w: Git rejected managed checkout %q because its filesystem owner differs from the Tadev service account; ensure that account owns the checkout or reinstall Tadev with the intended account (git: %s)",
 			ErrRepositoryOwnershipMismatch, repositoryPath, diagnostic,
 		)
 	}

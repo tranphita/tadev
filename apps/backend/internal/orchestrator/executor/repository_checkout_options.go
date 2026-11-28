@@ -17,7 +17,7 @@ func (e *Executor) ensureTaskCheckoutPath(ctx context.Context, taskID, sessionID
 		return repoclone.RemoteRefStateUnknown, policyErr
 	}
 	if policy.Mode != taskGitCredentialsModeManaged {
-		return repoclone.RemoteRefStateUnknown, fmt.Errorf("repository checkout options require Kandev-managed Git credentials")
+		return repoclone.RemoteRefStateUnknown, fmt.Errorf("repository checkout options require Tadev-managed Git credentials")
 	}
 	if repo.SourceType == sourceTypeLocal || !isGitHubRepository(repo) || e.repoCloner == nil {
 		return repoclone.RemoteRefStateUnknown, fmt.Errorf("repository checkout options require a managed GitHub repository")

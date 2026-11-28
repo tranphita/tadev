@@ -187,9 +187,9 @@ func toMarketplaceEntry(entry Entry, source string, publisherSupplied bool) Mark
 	if entry.Revision <= 0 {
 		entry.Revision = 1
 	}
-	notice := "Kandev-curated template"
+	notice := "Tadev-curated template"
 	if publisherSupplied {
-		notice = "Publisher-supplied metadata. This is not a Kandev security review."
+		notice = "Publisher-supplied metadata. This is not a Tadev security review."
 	}
 	return MarketplaceEntry{Entry: entry, Source: source, PublisherSupplied: publisherSupplied, TrustNotice: notice, Choices: entryChoices(entry)}
 }

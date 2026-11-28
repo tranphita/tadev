@@ -37,7 +37,7 @@ func TestLinuxInhibitorRequestsOnlySystemSleep(t *testing.T) {
 	if connection.object.context != ctx {
 		t.Fatal("acquire did not propagate its context")
 	}
-	if got := connection.object.args; len(got) != 4 || got[0] != "sleep" || got[1] != "Kandev" || got[2] != "A Kandev task is running" || got[3] != "block" {
+	if got := connection.object.args; len(got) != 4 || got[0] != "sleep" || got[1] != "Kandev" || got[2] != "A Tadev task is running" || got[3] != "block" {
 		t.Fatalf("inhibit args = %#v", got)
 	}
 	if err := lease.Release(); err != nil {

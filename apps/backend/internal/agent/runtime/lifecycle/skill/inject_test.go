@@ -490,7 +490,7 @@ func TestEnsureGitExclude_RealGit_LinkedWorktree(t *testing.T) {
 
 // TestEnsureGitExclude_RealGit_SymlinkedSkillDirInLinkedWorktree covers
 // defect A and B together: this repo's own layout, where a Claude
-// session runs inside a Kandev task worktree (always a linked
+// session runs inside a Tadev task worktree (always a linked
 // worktree) against the tracked ".claude/skills" symlink.
 func TestEnsureGitExclude_RealGit_SymlinkedSkillDirInLinkedWorktree(t *testing.T) {
 	requireGit(t)

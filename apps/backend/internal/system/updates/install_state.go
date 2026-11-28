@@ -214,9 +214,9 @@ func (p managedUserServiceProblem) reason(nightly bool) string {
 	if nightly {
 		switch p {
 		case managedUserServiceNotRunning:
-			return "Nightly updates require a Kandev-managed npm or npx user service."
+			return "Nightly updates require a Tadev-managed npm or npx user service."
 		case managedUserServiceUnmanaged:
-			return "Nightly updates require valid Kandev service metadata."
+			return "Nightly updates require valid Tadev service metadata."
 		case managedUserServiceWrongMode:
 			return "Nightly updates are only available for user services."
 		case managedUserServiceUnsupportedManager:
@@ -225,9 +225,9 @@ func (p managedUserServiceProblem) reason(nightly bool) string {
 	}
 	switch p {
 	case managedUserServiceNotRunning:
-		return "Kandev is not running as a managed service."
+		return "Tadev is not running as a managed service."
 	case managedUserServiceUnmanaged:
-		return "Kandev service metadata is missing or invalid."
+		return "Tadev service metadata is missing or invalid."
 	case managedUserServiceWrongMode:
 		return "Self-update is only available for user services."
 	case managedUserServiceUnsupportedManager:

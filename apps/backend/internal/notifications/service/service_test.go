@@ -319,7 +319,7 @@ func TestUpdateAvailabilityRoutesProviderScopedOccurrenceWithReleasePayload(t *t
 			t.Fatalf("%s messages = %#v, want exactly one", providerType, captured.messages)
 		}
 		message := captured.messages[0]
-		if message.EventType != EventSystemUpdateAvailable || message.OccurrenceID != "v1.2.3" || message.TaskSessionID != "" || message.Title != "Kandev update available" || message.Body != "Kandev v1.2.3 is available. Open Settings > System > Updates to review it." {
+		if message.EventType != EventSystemUpdateAvailable || message.OccurrenceID != "v1.2.3" || message.TaskSessionID != "" || message.Title != "Tadev update available" || message.Body != "Kandev v1.2.3 is available. Open Settings > System > Updates to review it." {
 			t.Fatalf("%s update message = %#v", providerType, message)
 		}
 		if message.Payload["version"] != "v1.2.3" || message.Payload["url"] != "https://example.test/releases/v1.2.3" {

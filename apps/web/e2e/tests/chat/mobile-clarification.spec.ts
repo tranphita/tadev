@@ -112,14 +112,14 @@ test.describe("Mobile clarification multiline answer", () => {
       },
       {
         version: "v9.9.9-e2e",
-        title: "Kandev update available",
+        title: "Tadev update available",
         body: "Kandev v9.9.9-e2e is available. Open Settings > System > Updates to review it.",
         occurrence_id: "mobile-clarification-hit-target",
       },
     );
     const updateToast = testPage.getByTestId("toast-message").filter({ hasText: "v9.9.9-e2e" });
     await expect(updateToast).toHaveCount(1);
-    await expect(updateToast).toContainText("Kandev update available");
+    await expect(updateToast).toContainText("Tadev update available");
     await expect(updateToast).toContainText("Kandev v9.9.9-e2e is available.");
     const submit = testPage.getByTestId("submit-message-button");
     const nav = testPage.getByTestId("session-mobile-bottom-nav");

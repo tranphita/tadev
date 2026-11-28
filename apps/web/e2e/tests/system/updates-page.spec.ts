@@ -23,7 +23,7 @@ test.describe("System Updates page", () => {
           channel: "stable",
           channel_editable: false,
           channel_unsupported_reason:
-            "Nightly updates require a Kandev-managed npm or npx user service.",
+            "Nightly updates require a Tadev-managed npm or npx user service.",
         }),
       });
     });
@@ -226,10 +226,10 @@ test.describe("System Updates page", () => {
           channel: "stable",
           channel_editable: false,
           channel_unsupported_reason:
-            "Nightly updates require a Kandev-managed npm or npx user service.",
+            "Nightly updates require a Tadev-managed npm or npx user service.",
           install: { running_as_service: false, managed_service: false },
           apply_supported: false,
-          apply_unsupported_reason: "Kandev is not running as a managed service.",
+          apply_unsupported_reason: "Tadev is not running as a managed service.",
           manual_commands: ["kandev service install"],
         }),
       });

@@ -232,7 +232,7 @@ func validateKubernetesRecordedWorkspace(recorded kubernetesRecordedState) error
 			return errors.New("kubernetes lifecycle: managed PVC inventory does not record ownership")
 		}
 		if recorded.workspaceMode == kubeexecutor.WorkspaceModeExistingClaim && recorded.pvcCreated {
-			return errors.New("kubernetes lifecycle: existing PVC inventory records Kandev ownership")
+			return errors.New("kubernetes lifecycle: existing PVC inventory records Tadev ownership")
 		}
 	default:
 		return errors.New("kubernetes lifecycle: recorded workspace mode is invalid")

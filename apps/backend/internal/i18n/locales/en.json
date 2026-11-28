@@ -47,8 +47,8 @@
   "startup.page.progressUnavailable": "Progress cannot be measured for this step.",
   "startup.page.stalled": "Stalled for {{duration}}",
   "startup.page.timings": "Startup timings",
-  "startup.page.title": "Kandev is starting",
-  "startup.page.waiting": "Kandev is starting and not yet reachable.",
+  "startup.page.title": "Tadev is starting",
+  "startup.page.waiting": "Tadev is starting and not yet reachable.",
   "startup.phase.applying_migrations": "Applying migrations",
   "startup.phase.backing_up_database": "Backing up database",
   "startup.phase.initializing_services": "Initializing services",
@@ -81,5 +81,5 @@
   "startup.unit.turns_other": "turns",
   "webapp.assetReadFailed": "Could not read a web asset.",
   "webapp.devServerUnavailable": "The Vite dev server is unavailable.",
-  "webapp.shellUnavailable": "The Kandev web app is unavailable."
+  "webapp.shellUnavailable": "The Tadev web app is unavailable."
 }

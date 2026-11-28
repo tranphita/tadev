@@ -24,7 +24,7 @@ const WINDOWS_API = "SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
 // i18n-exempt: D-Bus method call shown verbatim as code; its arguments are
 // wire values the systemd API matches, not display copy.
 const LINUX_METHOD =
-  'org.freedesktop.login1.Manager.Inhibit("sleep", "Kandev", "A Kandev task is running", "block")';
+  'org.freedesktop.login1.Manager.Inhibit("sleep", "Tadev", "A Tadev task is running", "block")';
 const CODE_CLASS = "break-all rounded bg-muted px-1 py-0.5 font-mono text-[0.7rem]";
 
 function statusMessageKey(response: SleepInhibitionResponse): string {

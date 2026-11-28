@@ -49,7 +49,7 @@ func TestTriggerRegistry_GuardTest(t *testing.T) {
 
 	// 3. Byte-exact fields.
 	const wantLabel = "Pull request merged"
-	const wantDescription = "Triggers when a pull request linked to a task in this workspace is merged. Detected by Kandev's PR poller, so it can lag the merge by up to a minute."
+	const wantDescription = "Triggers when a pull request linked to a task in this workspace is merged. Detected by Tadev's PR poller, so it can lag the merge by up to a minute."
 	const wantCategory = "github"
 	const wantDefaultTaskTitle = "[Auto] PR merged — {{data.repo}}#{{data.pr_number}}"
 

@@ -1562,7 +1562,7 @@ func (s *Service) safeRepositoryIDForTaskWorktree(ctx context.Context, workspace
 		return "", false, nil
 	}
 	if repo.Provider == "" || repo.ProviderOwner == "" || repo.ProviderName == "" {
-		return "", false, fmt.Errorf("repository %q points at a Kandev task worktree; use the source repository or GitHub URL", repo.ID)
+		return "", false, fmt.Errorf("repository %q points at a Tadev task worktree; use the source repository or GitHub URL", repo.ID)
 	}
 	existing, err := s.findSafeReplacementRepository(ctx, workspaceID, repo)
 	if err != nil {
@@ -1729,7 +1729,7 @@ func (s *Service) resolveRepoInputLocal(
 	created := false
 	if repo == nil {
 		if isKandevTaskWorktreePath(lookupPath, s.discoveryConfig.TaskWorktreeRoots) {
-			return "", "", false, fmt.Errorf("local path %q points at a Kandev task worktree; use the source repository or GitHub URL", repoInput.LocalPath)
+			return "", "", false, fmt.Errorf("local path %q points at a Tadev task worktree; use the source repository or GitHub URL", repoInput.LocalPath)
 		}
 		name := strings.TrimSpace(repoInput.Name)
 		if name == "" {

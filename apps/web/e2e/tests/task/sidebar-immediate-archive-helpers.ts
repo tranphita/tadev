@@ -67,7 +67,7 @@ export async function checkImmediateArchive(options: {
     await expect(progressToast().locator("svg")).toHaveClass(/animate-spin/);
     await expect(page.getByTestId("toast-container")).toHaveAttribute("aria-live", "polite");
     await expect(progressToast()).toBeInViewport();
-    await expect(page.getByText("Kandev update available", { exact: true })).toBeHidden();
+    await expect(page.getByText("Tadev update available", { exact: true })).toBeHidden();
     await expect
       .poll(async () => {
         const currentViewport = page.viewportSize();

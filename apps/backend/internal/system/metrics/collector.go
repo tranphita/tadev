@@ -50,7 +50,7 @@ func (c *Collector) Sample(ctx context.Context, metricIDs []string, diskPath str
 	}
 	return SourceSnapshot{
 		ID:      "kandev-backend",
-		Label:   "Kandev backend",
+		Label:   "Tadev backend",
 		Kind:    "backend",
 		Metrics: samples,
 	}
@@ -92,7 +92,7 @@ func canceledBackendSnapshot(metricIDs []string, err error) SourceSnapshot {
 	}
 	return SourceSnapshot{
 		ID:      "kandev-backend",
-		Label:   "Kandev backend",
+		Label:   "Tadev backend",
 		Kind:    "backend",
 		Metrics: samples,
 	}

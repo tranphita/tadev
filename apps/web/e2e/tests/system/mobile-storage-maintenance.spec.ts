@@ -144,7 +144,7 @@ test.describe("Mobile storage maintenance", () => {
           status: 409,
           contentType: "application/json",
           body: JSON.stringify({
-            error: "storage cleanup is blocked by active Kandev work",
+            error: "storage cleanup is blocked by active Tadev work",
             busy_resources: [{ kind: "test_command", label: "A test command is running" }],
             force_available: true,
           }),

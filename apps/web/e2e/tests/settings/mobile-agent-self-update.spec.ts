@@ -52,7 +52,7 @@ test.describe("OMP harness-owned updates on phones", () => {
       "scrollWidth",
       await testPage.locator("html").evaluate((element) => element.clientWidth),
     );
-    await expect(testPage.getByText("Kandev update available", { exact: true })).toBeHidden();
+    await expect(testPage.getByText("Tadev update available", { exact: true })).toBeHidden();
     await prCapture.screenshot("mobile-omp-update-preview", {
       caption: "OMP drawer shows its own canary update check result",
     });

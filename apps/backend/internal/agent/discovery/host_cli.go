@@ -186,7 +186,7 @@ func (h *hostCLIResolver) detect(ctx context.Context, spec hostcli.Spec, path st
 
 func versionErrorMessage(err error) string {
 	if errors.Is(err, hostcli.ErrNotInstalled) {
-		return "executable is not available to the Kandev process"
+		return "executable is not available to the Tadev process"
 	}
 	return err.Error()
 }

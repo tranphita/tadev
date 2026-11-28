@@ -2,8 +2,8 @@
 import { test, expect } from "../../fixtures/test-base";
 import { SessionPage } from "../../pages/session-page";
 
-const DETACHED = "The turn ended while Kandev was unreachable.";
-const PAUSED = "The turn was paused because Kandev stayed unreachable beyond the offline budget.";
+const DETACHED = "The turn ended while Tadev was unreachable.";
+const PAUSED = "The turn was paused because Tadev stayed unreachable beyond the offline budget.";
 
 test.describe("Detached episode status records (desktop)", () => {
   test("renders the detached and budget-pause notices", async ({

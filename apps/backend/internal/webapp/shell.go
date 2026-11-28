@@ -25,7 +25,7 @@ var titleCloseTag = []byte("</title>")
 
 // ProductTitle is the browser tab title when no title prefix is configured.
 // It is a product name, not translatable copy.
-const ProductTitle = "Kandev"
+const ProductTitle = "Tadev"
 
 // DefaultLocale is the source locale shipped as the message catalog.
 const DefaultLocale = i18n.DefaultLocale

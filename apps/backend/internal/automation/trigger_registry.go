@@ -66,7 +66,7 @@ var triggerTypeRegistry = []TriggerTypeInfo{
 	{
 		Type:        TriggerTypeGitHubPRMerged,
 		Label:       "Pull request merged",
-		Description: "Triggers when a pull request linked to a task in this workspace is merged. Detected by Kandev's PR poller, so it can lag the merge by up to a minute.",
+		Description: "Triggers when a pull request linked to a task in this workspace is merged. Detected by Tadev's PR poller, so it can lag the merge by up to a minute.",
 		Category:    triggerCategoryGitHub,
 		Enabled:     true,
 		Placeholders: append([]PlaceholderInfo{

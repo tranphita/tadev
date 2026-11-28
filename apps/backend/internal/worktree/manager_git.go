@@ -680,11 +680,11 @@ func localBaseRefreshWarning(reason, selectedRef string) (string, string) {
 	return fmt.Sprintf(
 		"Remote refresh was incomplete (%s); using %s %q. Remote changes may be missing.",
 		reason, baseKind, selectedRef,
-	), fmt.Sprintf("The selected %s was verified before refresh. Kandev did not change Git refs.", baseKind)
+	), fmt.Sprintf("The selected %s was verified before refresh. Tadev did not change Git refs.", baseKind)
 }
 
 func localCheckoutBranchRefreshDetail(branch string) string {
-	return fmt.Sprintf("The local checkout branch %q was verified after refresh failed. Kandev did not change Git refs.", branch)
+	return fmt.Sprintf("The local checkout branch %q was verified after refresh failed. Tadev did not change Git refs.", branch)
 }
 
 func syncContextFailureReason(err error) string {

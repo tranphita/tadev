@@ -109,7 +109,7 @@ test("mobile: opening a native session menu owns the completed touch gesture", a
     // The update bridge can show this informational notice independently of session actions.
     const unexpectedToasts = testPage
       .getByTestId("toast-message")
-      .filter({ hasNotText: "Kandev update available" });
+      .filter({ hasNotText: "Tadev update available" });
     await expect(unexpectedToasts).toHaveCount(0);
     await expect(menu).toBeVisible();
     await waitForFiniteAnimations(menu);

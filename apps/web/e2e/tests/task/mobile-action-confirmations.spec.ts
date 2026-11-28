@@ -69,7 +69,7 @@ for (const presentation of presentations) {
       .filter({ has: testPage.getByTestId("mobile-action-confirmation") });
     await expect(dialog).toContainText(task.title);
     await waitForFiniteAnimations(dialog);
-    await expect(testPage.getByText("Kandev update available", { exact: true })).toBeHidden();
+    await expect(testPage.getByText("Tadev update available", { exact: true })).toBeHidden();
     await assertNoDocumentHorizontalOverflow(testPage);
     const confirm = dialog.getByRole("button", { name: presentation.archive, exact: true });
     const cancel = dialog.getByRole("button", { name: presentation.cancel, exact: true });

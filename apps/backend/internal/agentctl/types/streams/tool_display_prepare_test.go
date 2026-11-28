@@ -116,7 +116,7 @@ func allToolHasTruncationMarker(event AgentEvent) bool {
 		if item.Content == nil {
 			continue
 		}
-		if strings.Contains(item.Content.Text, "truncated by Kandev") ||
+		if strings.Contains(item.Content.Text, "truncated by Tadev") ||
 			strings.Contains(item.Content.Text, "omitted oversized") {
 			return true
 		}

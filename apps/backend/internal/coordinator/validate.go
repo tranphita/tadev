@@ -134,7 +134,7 @@ func (v *Validator) ValidateAgentProfileFor(ctx context.Context, workspaceID, id
 		}
 		return &FieldError{Field: field, Message: msg}
 	case ProfileStatusPassthrough:
-		msg := "the coordinator needs Kandev's MCP tools, and this agent profile uses CLI passthrough"
+		msg := "the coordinator needs Tadev's MCP tools, and this agent profile uses CLI passthrough"
 		if task {
 			msg = "this agent profile uses CLI passthrough, which created tasks cannot use here"
 		}

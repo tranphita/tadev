@@ -153,9 +153,9 @@ func runtimeUpdateMessage(payload map[string]string) (string, string) {
 	name, previous, target := payload["display_name"], payload["previous_version"], payload["version"]
 	switch payload["runtime_update_status"] {
 	case "succeeded":
-		return fmt.Sprintf("%s runtime updated", name), fmt.Sprintf("%s runtime updated from %s to %s for future sessions. Open Settings > Agents > Runtime updates to select another version or return to the Kandev default.", name, previous, target)
+		return fmt.Sprintf("%s runtime updated", name), fmt.Sprintf("%s runtime updated from %s to %s for future sessions. Open Settings > Agents > Runtime updates to select another version or return to the Tadev default.", name, previous, target)
 	case "interrupted":
-		return fmt.Sprintf("%s runtime update interrupted", name), fmt.Sprintf("%s runtime update from %s to %s could not be confirmed. Open Settings > Agents > Runtime updates to review the current selection before retrying or returning to the Kandev default.", name, previous, target)
+		return fmt.Sprintf("%s runtime update interrupted", name), fmt.Sprintf("%s runtime update from %s to %s could not be confirmed. Open Settings > Agents > Runtime updates to review the current selection before retrying or returning to the Tadev default.", name, previous, target)
 	case "failed":
 		return fmt.Sprintf("%s runtime update failed", name), fmt.Sprintf("%s runtime update from %s to %s did not activate. This attempt preserved your selection. Open Settings > Agents > Runtime updates to retry manually or disable automatic updates.", name, previous, target)
 	default:

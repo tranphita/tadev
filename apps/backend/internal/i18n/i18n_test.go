@@ -8,7 +8,7 @@ import (
 )
 
 // viShellUnavailable is the vi catalog value of webapp.shellUnavailable.
-const viShellUnavailable = "Ứng dụng web Kandev không khả dụng."
+const viShellUnavailable = "Ứng dụng web Tadev không khả dụng."
 
 func TestNormalize(t *testing.T) {
 	t.Parallel()

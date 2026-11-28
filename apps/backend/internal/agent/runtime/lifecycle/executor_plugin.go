@@ -465,13 +465,13 @@ func isPluginExecutorSharedWorkspace(metadata map[string]interface{}) bool {
 func validatePluginRuntimeAPIURL(raw string) (string, error) {
 	parsed, err := url.Parse(strings.TrimSpace(raw))
 	if err != nil || parsed == nil || parsed.Scheme != "https" || parsed.Hostname() == "" || parsed.User != nil || parsed.Fragment != "" {
-		return "", errors.New("plugin executor requires a reachable HTTPS Kandev API URL")
+		return "", errors.New("plugin executor requires a reachable HTTPS Tadev API URL")
 	}
 	if ip := net.ParseIP(parsed.Hostname()); ip != nil && (ip.IsLoopback() || ip.IsUnspecified() || ip.IsLinkLocalUnicast() || ip.IsPrivate()) {
-		return "", errors.New("plugin executor Kandev API URL cannot use a local or private address")
+		return "", errors.New("plugin executor Tadev API URL cannot use a local or private address")
 	}
 	if strings.EqualFold(parsed.Hostname(), "localhost") || strings.HasSuffix(strings.ToLower(parsed.Hostname()), ".localhost") {
-		return "", errors.New("plugin executor Kandev API URL cannot use localhost")
+		return "", errors.New("plugin executor Tadev API URL cannot use localhost")
 	}
 	return parsed.String(), nil
 }

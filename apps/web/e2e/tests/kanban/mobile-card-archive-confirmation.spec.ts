@@ -89,7 +89,7 @@ test.describe("Mobile Kanban card archive confirmation", () => {
     await expect(testPage.getByTestId(INLINE_CONFIRMATION_TEST_ID)).toHaveCount(0);
 
     await waitForFiniteAnimations(dialog);
-    await expect(testPage.getByText("Kandev update available", { exact: true })).toBeHidden();
+    await expect(testPage.getByText("Tadev update available", { exact: true })).toBeHidden();
     await prCapture.screenshot("after-dark", {
       caption: "Mobile Kanban uses a compact archive bottom sheet without changing card layout.",
     });

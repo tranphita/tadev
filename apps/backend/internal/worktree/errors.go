@@ -291,7 +291,7 @@ func ClassifyGitError(output string, _ error) error {
 	case strings.Contains(lowerOutput, "filename too long"):
 		return fmt.Errorf(
 			"%w: Git could not materialize the worktree and may have hit a path-length limit. "+
-				"Kandev enabled Git long paths for this command; on Windows, enable Win32 long paths "+
+				"Tadev enabled Git long paths for this command; on Windows, enable Win32 long paths "+
 				"or use a shorter checkout path. Git output: %s",
 			ErrGitCommandFailed, trimmed,
 		)

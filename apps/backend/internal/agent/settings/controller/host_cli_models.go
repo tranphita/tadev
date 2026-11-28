@@ -239,7 +239,7 @@ func (c *Controller) beginHostCLIRefresh(agentName string) (uint64, chan struct{
 func classifyHostCLIModelError(err error) (status, message string) {
 	switch {
 	case errors.Is(err, hostcli.ErrNotInstalled):
-		return hostCLIModelStatusNotInstalled, "the command-line tool is not available to the Kandev process"
+		return hostCLIModelStatusNotInstalled, "the command-line tool is not available to the Tadev process"
 	case errors.Is(err, hostcli.ErrNotLoggedIn):
 		return hostCLIModelStatusNotLoggedIn, "the command-line tool is not signed in"
 	case errors.Is(err, hostcli.ErrTimeout):

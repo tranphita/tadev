@@ -19,7 +19,7 @@ var (
 	ErrInstallNotApproved     = errors.New("canvas installation approval is required")
 	ErrInstallUnavailable     = errors.New("canvas installation is unavailable")
 	ErrInstallReceiptNotFound = errors.New("canvas installation receipt not found")
-	ErrInstallIncompatible    = errors.New("canvas package requires a newer Kandev version")
+	ErrInstallIncompatible    = errors.New("canvas package requires a newer Tadev version")
 )
 
 const (

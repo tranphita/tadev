@@ -98,7 +98,7 @@ export const cleanupJob = {
   started_at: "2026-07-15T00:00:00Z",
 };
 // i18n-exempt: test-only busy-error payload
-export const STORAGE_BUSY_ERROR_MESSAGE = "storage cleanup is blocked by active Kandev work";
+export const STORAGE_BUSY_ERROR_MESSAGE = "storage cleanup is blocked by active Tadev work";
 // i18n-exempt: test-only busy-resource label
 export const TEST_COMMAND_BUSY_LABEL = "A test command is running";
 

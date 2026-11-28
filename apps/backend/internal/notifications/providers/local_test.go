@@ -29,7 +29,7 @@ func TestLocalProviderReturnsNoEligibleSubscriberWhenUserHasNoWebSocketClient(t 
 		EventType:    "system.update_available",
 		OccurrenceID: "v1.2.3",
 		UserID:       "user-1",
-		Title:        "Kandev update available",
+		Title:        "Tadev update available",
 		Body:         "Kandev v1.2.3 is available.",
 		Payload:      map[string]string{"version": "v1.2.3", "url": "https://example.test/releases/v1.2.3"},
 	})

@@ -30,7 +30,7 @@ const (
 	ModeManual     = "manual"
 	ModeSupervisor = "supervisor"
 
-	unsupportedReason = "Automatic restart is not available for this launch mode. Restart Kandev from the terminal or service manager."
+	unsupportedReason = "Automatic restart is not available for this launch mode. Restart Tadev from the terminal or service manager."
 )
 
 var ErrUnsupported = errors.New("restart unsupported")
